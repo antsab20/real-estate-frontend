@@ -14,4 +14,10 @@ import { MapComponent } from '../map/map';
   templateUrl: './home-body.html',
   styleUrls: ['./home-body.scss'],
 })
-export class HomeBodyComponent {}
+export class HomeBodyComponent {
+  isSearching = false;
+
+  startSearching(): void {
+    this.isSearching = true;
+  }
+}
