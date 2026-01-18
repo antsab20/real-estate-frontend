@@ -1,0 +1,126 @@
+<div class="chat-shell" role="region" aria-label="RealEstate AI Chat">
+  <header class="chat-header">
+    <div class="chat-title">RealEstate AI Chat</div>
+  </header>
+
+  <section class="chat-top">
+    <div class="assistant-greeting">Hello! How can I assist you today?</div>
+
+    <div class="quick-actions">
+      <button
+        type="button"
+        class="quick-btn"
+        *ngFor="let a of quickActions; let i = index"
+        (click)="sendQuick(a)"
+        [class.quick-btn--wide]="i === 2"
+        [disabled]="sending"
+      >
+        {{ a }}
+      </button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <main class="chat-body" #scrollArea>
+    <ng-container *ngIf="state.messages$.value?.length; else emptyState">
+      <div
+        class="msg-row"
+        *ngFor="let m of state.messages$.value; trackBy: trackById"
+        [class.msg-row--user]="isUser(m)"
+        [class.msg-row--agent]="isAgent(m)"
+      >
+        <!-- USER (left) -->
+        <ng-container *ngIf="isUser(m)">
+          <div class="avatar avatar--user" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path
+                d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <div class="bubble bubble--user">
+            {{ m.text }}
+          </div>
+        </ng-container>
+
+        <!-- AGENT (right) -->
+        <ng-container *ngIf="isAgent(m)">
+          <div
+            class="bubble bubble--agent"
+            [class.bubble--thinking]="isThinking(m)"
+            [class.bubble--error]="m.status === 'error'"
+            aria-live="polite"
+          >
+            <ng-container *ngIf="!isThinking(m); else typing">
+              {{ m.text }}
+            </ng-container>
+
+            <ng-template #typing>
+              <span class="typing" aria-label="Agent is thinking">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </span>
+            </ng-template>
+          </div>
+
+          <div class="avatar avatar--agent" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path
+                d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+
+    <ng-template #emptyState>
+      <div class="empty">
+        Start by sending a message or using one of the suggestions above.
+      </div>
+    </ng-template>
+  </main>
+
+  <footer class="chat-input">
+  <input
+    class="input"
+    [(ngModel)]="input"
+    type="text"
+    placeholder="Type your message..."
+    (keydown.enter)="sending ? null : send()"
+    aria-label="Message input"
+    [disabled]="sending"
+  />
+
+  <button
+    class="send"
+    type="button"
+    [class.send--cancel]="sending"
+    (click)="sending ? cancel() : send()"
+    [attr.aria-label]="sending ? 'Cancel' : 'Send message'"
+    [disabled]="(!sending && !input.trim())"
+  >
+    <ng-container *ngIf="!sending; else cancelIcon">
+      <!-- send icon -->
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M2.3 11.3 21 3l-8.3 18.7-2.7-7.2-7.7-3.2Zm8.9 3.9 1.6 4.2L18.4 6.6l-7.2 8.6Z"
+          fill="currentColor"
+        />
+      </svg>
+    </ng-container>
+
+    <ng-template #cancelIcon>
+      <!-- stop/cancel icon -->
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M7 7h10v10H7z" fill="currentColor"></path>
+      </svg>
+    </ng-template>
+  </button>
+</footer>
+</div>

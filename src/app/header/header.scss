@@ -1,0 +1,144 @@
+/* Header wrapper spans full viewport width */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: #1e4fbf;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/*
+  Inner container controls content width on large screens
+  while still allowing full-width background
+*/
+.header-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+/* Buttons */
+.btn {
+  font-size: 0.9rem;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: #ff8a00;
+  color: #ffffff;
+
+  &:hover {
+    background-color: #e37800;
+  }
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.btn-link {
+  background: none;
+  color: #ffffff;
+  padding: 6px 8px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.icon {
+  margin-right: 4px;
+}
+
+/* User avatar */
+.user-menu {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  background-color: #ffffff;
+  color: #1e4fbf;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* -----------------------------
+   Responsive behavior
+--------------------------------*/
+
+/* Tablets and smaller */
+@media (max-width: 900px) {
+  .actions {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .header-container {
+    height: auto;
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}

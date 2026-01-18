@@ -1,0 +1,39 @@
+<header class="app-header">
+  <div class="header-container">
+    <!-- Left: Brand -->
+    <div class="brand" (click)="navigateHome()">
+      RealEstateAI
+    </div>
+
+    <!-- Right: Actions -->
+    <nav class="actions">
+      <button class="btn btn-primary" (click)="onAddProperty()">
+        + Add Property
+      </button>
+
+      <button class="btn btn-link" (click)="onSavedListings()">
+        <span class="icon">♥</span>
+        Saved
+      </button>
+
+      <button
+        class="btn btn-link"
+        (click)="onRegister()"
+      >
+        Create Account
+      </button>
+
+      <button
+        class="btn btn-outline"
+        (click)="onLogin()"
+      >
+        Login
+      </button>
+
+      <!-- Optional: User menu when logged in 
+        <span class="avatar">{{ userInitials }}</span>
+      </div>
+    -->
+    </nav>
+  </div>
+</header>

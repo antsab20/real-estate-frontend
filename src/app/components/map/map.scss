@@ -1,0 +1,276 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0; /* critical for nested flex layouts */
+}
+
+/* If you already have CSS variables globally, you can map these to them.
+   Keeping it self-contained inside the map component as requested. */
+$brand-blue: #1f4f9e;  /* align to your chat header blue */
+$brand-blue-dark: #163a76;
+$surface: #ffffff;
+$panel-bg: #eef3fb;
+$text-900: #1d2a3b;
+$text-600: #5c6b80;
+$border: rgba(28, 55, 96, 0.14);
+
+.map-card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 10px 30px rgba(19, 38, 66, 0.10),
+    0 2px 8px rgba(19, 38, 66, 0.06);
+}
+
+/* FULL HEIGHT: make card a column that fills its panel */
+.map-card--fullheight {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-card__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 16px;
+  background: linear-gradient(180deg, $brand-blue, $brand-blue-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.map-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.map-card__title-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.map-card__heading {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  font-weight: 700;
+
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid $border;
+  background: $surface;
+  color: $brand-blue;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(31, 79, 158, 0.06);
+    box-shadow: 0 6px 16px rgba(19, 38, 66, 0.10);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+/* Header variant: white icons like chat */
+.icon-btn--header {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.map-card__body {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  padding: 14px;
+  background: $panel-bg;
+
+  display: flex;
+}
+
+.map-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  border-radius: 14px;
+  overflow: hidden;
+
+  background: #dfe7f5;
+  border: 1px solid rgba(28, 55, 96, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.map-shell__canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+/* Floating zoom control */
+.map-fab {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid $border;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(19, 38, 66, 0.14);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.map-fab__btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: $brand-blue-dark;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 120ms ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: rgba(31, 79, 158, 0.08);
+  }
+}
+
+.map-fab__divider {
+  height: 1px;
+  background: $border;
+}
+
+/* Legend */
+.map-legend {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+
+  display: grid;
+  gap: 8px;
+
+  padding: 10px 12px;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid $border;
+  box-shadow: 0 12px 28px rgba(19, 38, 66, 0.14);
+  backdrop-filter: blur(6px);
+
+  font-size: 12px;
+  color: $text-600;
+}
+
+.map-legend__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.dot--bad { background: #ff0000; }
+.dot--mid { background: #ffff00; }
+.dot--good { background: #00ff00; }
+
+/* Pins overlay */
+.map-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
+}
+
+.pin__bubble {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(28, 55, 96, 0.20);
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.pin--home { color: #e74c3c; }
+.pin--money { color: #e74c3c; }
+.pin--poi { color: #2c3e50; }
+
+.pin--a { left: 40%; top: 35%; }
+.pin--b { left: 60%; top: 30%; }
+.pin--c { left: 80%; top: 52%; }
+.pin--d { left: 52%; top: 58%; }

@@ -1,0 +1,109 @@
+<section class="map-card map-card--fullheight" aria-label="Property Map">
+  <header class="map-card__header">
+    <div class="map-card__title">
+      <span class="map-card__title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M9 18 3 20V6l6-2 6 2 6-2v14l-6 2-6-2Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path d="M9 4v14" stroke="currentColor" stroke-width="1.8" />
+          <path d="M15 6v14" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+      </span>
+      <h2 class="map-card__heading">Property Map</h2>
+    </div>
+
+    <div class="map-card__actions">
+      <button class="icon-btn icon-btn--header" type="button" title="Locate" aria-label="Locate">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 2v3m0 14v3M2 12h3m14 0h3"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+      </button>
+
+      <button class="icon-btn icon-btn--header" type="button" title="Layers" aria-label="Layers">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 3 3 8l9 5 9-5-9-5Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path d="M3 12l9 5 9-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M3 16l9 5 9-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="map-card__body">
+    <div class="map-shell">
+      <!-- DO NOT CHANGE -->
+      <div id="map" class="map-shell__canvas"></div>
+
+      <div class="map-fab" role="group" aria-label="Map controls">
+        <button class="map-fab__btn" type="button" aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="map-fab__divider" aria-hidden="true"></div>
+        <button class="map-fab__btn" type="button" aria-label="Zoom out" title="Zoom out">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- optional mock pins + legend remain unchanged -->
+      <div class="map-pins" aria-hidden="true">
+        <div class="pin pin--home pin--a"><span class="pin__bubble">
+          <svg viewBox="0 0 24 24" fill="none"><path
+            d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+            fill="currentColor"
+          /></svg>
+        </span></div>
+
+        <div class="pin pin--money pin--b"><span class="pin__bubble">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z" fill="currentColor" opacity=".18"/>
+            <path
+              d="M13.8 7.8c-.5-.6-1.2-.9-2.1-.9-1.4 0-2.5.8-2.5 2.1 0 2.8 5.2 1.6 5.2 4.6 0 1.4-1.1 2.4-2.7 2.4-1.1 0-2.1-.4-2.8-1.1"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            />
+            <path d="M12 6v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 18v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span></div>
+
+        <div class="pin pin--poi pin--c"><span class="pin__bubble">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 22s7-6.1 7-12.2A7 7 0 0 0 5 9.8C5 15.9 12 22 12 22Z" fill="currentColor"/>
+            <circle cx="12" cy="10" r="2.6" fill="#ffffff" opacity=".95"/>
+          </svg>
+        </span></div>
+
+        <div class="pin pin--home pin--d"><span class="pin__bubble">
+          <svg viewBox="0 0 24 24" fill="none"><path
+            d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+            fill="currentColor"
+          /></svg>
+        </span></div>
+      </div>
+
+      <div class="map-legend" aria-label="Zone score legend">
+        <div class="map-legend__row"><span class="dot dot--bad" aria-hidden="true"></span><span>Low</span></div>
+        <div class="map-legend__row"><span class="dot dot--mid" aria-hidden="true"></span><span>Medium</span></div>
+        <div class="map-legend__row"><span class="dot dot--good" aria-hidden="true"></span><span>High</span></div>
+      </div>
+    </div>
+  </div>
+</section>
