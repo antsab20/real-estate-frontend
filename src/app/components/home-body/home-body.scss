@@ -29,8 +29,10 @@
   /* allow panels to shrink within grid (prevents overflow) */
   min-width: 0;
 
-  /* height behavior: keep your intent but avoid forcing huge height on small screens */
+  /* keep panels a consistent height so chat can scroll instead of growing */
+  height: clamp(520px, 62vh, 680px);
   min-height: clamp(420px, 55vh, 600px);
+  max-height: 72vh;
 
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   overflow: hidden;
@@ -40,6 +42,7 @@
 .panel-content {
   flex: 1;
   position: relative;
+  height: 100%;
 
   /* also important: allow content inside to shrink instead of pushing layout */
   min-width: 0;
@@ -64,7 +67,9 @@
   }
 
   .panel {
+    height: clamp(520px, 68vh, 640px);
     min-height: clamp(420px, 60vh, 520px);
+    max-height: 74vh;
   }
 }
 
@@ -72,6 +77,8 @@
 @media (max-width: 640px) {
   .panel {
     border-radius: 8px;
+    height: clamp(480px, 70vh, 560px);
     min-height: clamp(380px, 65vh, 480px);
+    max-height: 76vh;
   }
 }

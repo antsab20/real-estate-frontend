@@ -101,7 +101,8 @@
 .chat-body {
   flex: 1 1 auto;
   min-height: 0; // IMPORTANT for overflow area in flex column
-  overflow: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 
   padding: 14px;
   background: #f6f8fc;
