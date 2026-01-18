@@ -1,5 +1,5 @@
-<section class="body-wrapper">
-  <div class="hero">
+<section class="body-wrapper" [class.is-searching]="isSearching">
+  <div class="hero" [attr.aria-hidden]="isSearching">
     <div class="hero__content">
       <p class="hero__eyebrow">Generative AI real estate concierge</p>
       <h1 class="hero__title">
@@ -11,8 +11,7 @@
       </p>
 
       <div class="hero__actions">
-        <button class="action-btn action-btn--primary" type="button">Start searching</button>
-        <button class="action-btn action-btn--ghost" type="button">Talk to the AI assistant</button>
+        <button class="action-btn action-btn--primary" type="button" (click)="startSearching()">Start searching</button>
       </div>
 
       <div class="hero__highlights" role="list">
@@ -32,43 +31,69 @@
           <span class="highlight-meta">One-tap itineraries</span>
         </div>
       </div>
-    </div>
 
-    <aside class="hero__showcase" aria-label="Visual design options">
-      <div class="showcase-card showcase-card--aurora">
-        <div class="showcase-card__header">
-          <span class="tag">Version A</span>
-          <h3>Aurora Glass</h3>
+      <div class="hero__details">
+        <div class="detail-card">
+          <div class="detail-card__header">
+            <h3>Market snapshot</h3>
+            <span class="detail-pill">Live</span>
+          </div>
+          <ul class="detail-list">
+            <li>
+              <span>Median price</span>
+              <strong>$742K</strong>
+            </li>
+            <li>
+              <span>Avg. days on market</span>
+              <strong>18 days</strong>
+            </li>
+            <li>
+              <span>Buyer demand</span>
+              <strong>High</strong>
+            </li>
+          </ul>
         </div>
-        <p>Soft gradients, airy panels, and gentle motion.</p>
-        <div class="showcase-card__swatches">
-          <span></span><span></span><span></span>
+
+        <div class="detail-card detail-card--soft">
+          <div class="detail-card__header">
+            <h3>Featured neighborhoods</h3>
+            <span class="detail-pill">Curated</span>
+          </div>
+          <div class="neighborhoods">
+            <div class="neighborhood">
+              <h4>Riverfront</h4>
+              <p>Walkable cafes, greenways, skyline views.</p>
+            </div>
+            <div class="neighborhood">
+              <h4>Old Town</h4>
+              <p>Historic charm with upgraded townhomes.</p>
+            </div>
+            <div class="neighborhood">
+              <h4>North Park</h4>
+              <p>Top schools and relaxed, leafy streets.</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="showcase-card showcase-card--luxe">
-        <div class="showcase-card__header">
-          <span class="tag">Version B</span>
-          <h3>Urban Luxe</h3>
+
+      <div class="hero__gallery" aria-label="Featured homes">
+        <div class="gallery-card gallery-card--loft">
+          <span>SoHo Loft</span>
+          <p>2 bed · Sunlit terrace</p>
         </div>
-        <p>Deep navy, gold accents, and bold typography.</p>
-        <div class="showcase-card__swatches">
-          <span></span><span></span><span></span>
+        <div class="gallery-card gallery-card--modern">
+          <span>Harbor Modern</span>
+          <p>3 bed · Marina views</p>
         </div>
-      </div>
-      <div class="showcase-card showcase-card--fresh">
-        <div class="showcase-card__header">
-          <span class="tag">Version C</span>
-          <h3>Fresh Minimal</h3>
-        </div>
-        <p>Bright surfaces, soft shadows, and calm clarity.</p>
-        <div class="showcase-card__swatches">
-          <span></span><span></span><span></span>
+        <div class="gallery-card gallery-card--estate">
+          <span>Hillside Estate</span>
+          <p>4 bed · Private garden</p>
         </div>
       </div>
-    </aside>
+    </div>
   </div>
 
-  <div class="body-container">
+  <div class="body-container" [class.body-container--active]="isSearching" [attr.aria-hidden]="!isSearching">
     <div class="panel chat-panel">
       <div class="panel-content">
         <app-chat></app-chat>
