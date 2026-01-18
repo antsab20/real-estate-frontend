@@ -1,39 +1,44 @@
-/* Header wrapper spans full viewport width */
 .app-header {
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
-  background-color: #1e4fbf;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, rgba(22, 55, 125, 0.95), rgba(40, 99, 196, 0.92));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
 }
 
-/*
-  Inner container controls content width on large screens
-  while still allowing full-width background
-*/
 .header-container {
   width: 100%;
   max-width: var(--app-max-width);
   margin: 0 auto;
   padding: 0 var(--app-side-padding);
-  height: 64px;
-
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-/* Brand */
 .brand {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 800;
   color: #ffffff;
   cursor: pointer;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Actions */
+.brand::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffb04c;
+  box-shadow: 0 0 12px rgba(255, 176, 76, 0.8);
+}
+
 .actions {
   display: flex;
   align-items: center;
@@ -41,30 +46,32 @@
   flex-wrap: nowrap;
 }
 
-/* Buttons */
 .btn {
-  font-size: 0.9rem;
-  border-radius: 6px;
-  padding: 8px 14px;
+  font-size: 0.92rem;
+  border-radius: 999px;
+  padding: 8px 16px;
   cursor: pointer;
   border: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  font-weight: 600;
 }
 
 .btn-primary {
-  background-color: #ff8a00;
+  background: linear-gradient(135deg, #ff9f1c, #ff7a00);
   color: #ffffff;
+  box-shadow: 0 10px 18px rgba(255, 122, 0, 0.35);
 
   &:hover {
-    background-color: #e37800;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(255, 122, 0, 0.42);
   }
 }
 
 .btn-outline {
   background-color: transparent;
   color: #ffffff;
-  border: 1px solid #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.65);
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.15);
@@ -72,20 +79,19 @@
 }
 
 .btn-link {
-  background: none;
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  padding: 6px 8px;
+  padding: 8px 14px;
 
   &:hover {
-    text-decoration: underline;
+    background: rgba(255, 255, 255, 0.22);
   }
 }
 
 .icon {
-  margin-right: 4px;
+  margin-right: 6px;
 }
 
-/* User avatar */
 .user-menu {
   display: flex;
   align-items: center;
@@ -104,27 +110,21 @@
   cursor: pointer;
 }
 
-/* -----------------------------
-   Responsive behavior
---------------------------------*/
-
-/* Tablets and smaller */
 @media (max-width: 900px) {
   .actions {
     gap: 8px;
   }
 
   .btn {
-    padding: 6px 10px;
+    padding: 7px 12px;
     font-size: 0.85rem;
   }
 }
 
-/* Mobile */
 @media (max-width: 640px) {
   .header-container {
     height: auto;
-    padding: 12px var(--app-side-padding);
+    padding: 14px var(--app-side-padding);
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
