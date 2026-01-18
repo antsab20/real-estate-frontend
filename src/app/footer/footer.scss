@@ -19,15 +19,15 @@ $app-footer-icon-hover: #2a5aa8;
 }
 
 .footer-inner {
-  max-width: 1180px;
+  max-width: var(--app-max-width);
   margin: 0 auto;
-  padding: 18px 18px 22px;
+  padding: 18px var(--app-side-padding) 22px;
   display: grid;
   gap: 14px;
   justify-items: center;
 
   @media (min-width: 768px) {
-    padding: 20px 24px 24px;
+    padding: 20px var(--app-side-padding) 24px;
     gap: 16px;
   }
 }

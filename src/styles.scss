@@ -1,4 +1,10 @@
 
+:root {
+  --app-max-width: clamp(1120px, 90vw, 1600px);
+  --app-side-padding: clamp(16px, 3vw, 48px);
+  --app-section-gap: clamp(16px, 2.5vw, 28px);
+}
+
 .chat {
   padding: 1rem;
   border-right: 1px solid #ddd;

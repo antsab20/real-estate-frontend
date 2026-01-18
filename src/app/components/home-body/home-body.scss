@@ -1,12 +1,12 @@
 /* Page background */
 .body-wrapper {
   background-color: #f4f6fb;
-  padding: clamp(12px, 2vw, 24px);
+  padding: var(--app-side-padding);
   min-height: 0; /* allow flexbox to size properly */
 }
 /* Constrained layout */
 .body-container {
-  max-width: 1440px;
+  max-width: var(--app-max-width);
   margin: 0 auto;
 
   display: grid;
@@ -14,7 +14,7 @@
   /* Key: allow columns to shrink without forcing overflow */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
 
-  gap: clamp(16px, 2vw, 24px);
+  gap: var(--app-section-gap);
   align-items: stretch;
 }
 
