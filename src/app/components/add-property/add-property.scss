@@ -82,13 +82,15 @@
 
 .add-property__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(20px, 4vw, 32px);
 }
 
 .add-property__form {
   display: grid;
   gap: 20px;
+  width: min(100%, 980px);
+  margin: 0 auto;
 }
 
 .panel {
@@ -109,6 +111,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
+}
+
+.field-row--compact {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
 .field {
@@ -206,6 +212,17 @@
   background: rgba(248, 250, 252, 0.8);
 }
 
+.upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 .upload-area p {
   margin: 6px 0 0;
   color: #64748b;
@@ -248,42 +265,6 @@
   font-size: 0.85rem;
 }
 
-.add-property__aside {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-}
-
-.summary-card {
-  background: rgba(15, 23, 42, 0.92);
-  color: #f8fafc;
-  border-radius: 24px;
-  padding: 22px;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-}
-
-.summary-card--light {
-  background: rgba(255, 255, 255, 0.92);
-  color: #0f172a;
-}
-
-.summary-card h3 {
-  margin-top: 0;
-}
-
-.summary-block {
-  border-top: 1px solid rgba(148, 163, 184, 0.3);
-  padding-top: 12px;
-  margin-top: 12px;
-}
-
-.summary-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(148, 163, 184, 0.9);
-}
-
 @media (max-width: 960px) {
   .add-property__hero {
     grid-template-columns: 1fr;
@@ -291,10 +272,6 @@
 
   .add-property__grid {
     grid-template-columns: 1fr;
-  }
-
-  .add-property__aside {
-    grid-row: 1;
   }
 }
 
