@@ -9,8 +9,15 @@
 
       <form class="search-panel" (submit)="$event.preventDefault()">
         <label class="search-field">
+          <span>Looking for</span>
+          <select>
+            <option>Buy</option>
+            <option>Rent</option>
+          </select>
+        </label>
+        <label class="search-field">
           <span>Location</span>
-          <input type="text" placeholder="City, neighborhood, or ZIP" />
+          <input type="text" placeholder="City, neighborhood, or ZIP" value="Bucharest" />
         </label>
         <label class="search-field">
           <span>Price Range</span>
@@ -45,16 +52,8 @@
           <button class="action-btn action-btn--primary" type="button" (click)="startSearching()">
             Start Search
           </button>
-          <button class="action-btn action-btn--ghost" type="button">More Filters</button>
         </div>
       </form>
-
-      <div class="quick-filters" role="list">
-        <button class="filter-pill" type="button" role="listitem">Open houses</button>
-        <button class="filter-pill" type="button" role="listitem">Pet friendly</button>
-        <button class="filter-pill" type="button" role="listitem">Move-in ready</button>
-        <button class="filter-pill" type="button" role="listitem">New construction</button>
-      </div>
     </div>
   </div>
 
