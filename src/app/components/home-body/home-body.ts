@@ -17,7 +17,10 @@ import { MapComponent } from '../map/map';
 export class HomeBodyComponent implements OnInit {
   isSearching = false;
   currentStartIndex = 0;
+  currentNewStartIndex = 0;
+  itemsPerRow = 4;
   itemsPerPage = 4;
+  newItemsPerPage = 8;
 
   topProperties = [
     { id: 1, image: '/homes/home1.png', alt: 'Modern living room' },
@@ -30,10 +33,28 @@ export class HomeBodyComponent implements OnInit {
     { id: 8, image: '/homes/home8.png', alt: 'Minimalist bedroom' }
   ];
 
+  newlyAddedProperties = [
+    { id: 101, image: '/homes/home1.png', alt: 'Bright open living room' },
+    { id: 102, image: '/homes/home2.png', alt: 'Modern townhouse exterior' },
+    { id: 103, image: '/homes/home3.png', alt: 'Sunlit primary suite' },
+    { id: 104, image: '/homes/home4.png', alt: 'Open concept kitchen' },
+    { id: 105, image: '/homes/home5.png', alt: 'Contemporary city balcony' },
+    { id: 106, image: '/homes/home6.png', alt: 'Dining room with statement lighting' },
+    { id: 107, image: '/homes/home7.png', alt: 'Cozy den with soft lighting' },
+    { id: 108, image: '/homes/home8.png', alt: 'Minimalist bedroom styling' }
+  ];
+
   get visibleTopProperties() {
     return this.topProperties.slice(
       this.currentStartIndex,
       this.currentStartIndex + this.itemsPerPage
+    );
+  }
+
+  get visibleNewProperties() {
+    return this.newlyAddedProperties.slice(
+      this.currentNewStartIndex,
+      this.currentNewStartIndex + this.newItemsPerPage
     );
   }
 
@@ -62,20 +83,38 @@ export class HomeBodyComponent implements OnInit {
     this.currentStartIndex = prevIndex < 0 ? Math.max(0, total - this.itemsPerPage) : prevIndex;
   }
 
+  nextNewProperties(): void {
+    const total = this.newlyAddedProperties.length;
+    const nextIndex = this.currentNewStartIndex + this.newItemsPerPage;
+    this.currentNewStartIndex = nextIndex >= total ? 0 : nextIndex;
+  }
+
+  previousNewProperties(): void {
+    const total = this.newlyAddedProperties.length;
+    const prevIndex = this.currentNewStartIndex - this.newItemsPerPage;
+    this.currentNewStartIndex = prevIndex < 0 ? Math.max(0, total - this.newItemsPerPage) : prevIndex;
+  }
+
   private updateItemsPerPage(): void {
     const width = window.innerWidth;
-    let nextItemsPerPage = 4;
+    let nextItemsPerRow = 4;
 
     if (width < 640) {
-      nextItemsPerPage = 1;
+      nextItemsPerRow = 1;
     } else if (width < 1024) {
-      nextItemsPerPage = 2;
+      nextItemsPerRow = 2;
     }
 
-    if (nextItemsPerPage !== this.itemsPerPage) {
-      this.itemsPerPage = nextItemsPerPage;
+    if (nextItemsPerRow !== this.itemsPerRow) {
+      this.itemsPerRow = nextItemsPerRow;
+      this.itemsPerPage = this.itemsPerRow;
+      this.newItemsPerPage = this.itemsPerRow * 2;
+
       const maxStart = Math.max(0, this.topProperties.length - this.itemsPerPage);
       this.currentStartIndex = Math.min(this.currentStartIndex, maxStart);
+
+      const maxNewStart = Math.max(0, this.newlyAddedProperties.length - this.newItemsPerPage);
+      this.currentNewStartIndex = Math.min(this.currentNewStartIndex, maxNewStart);
     }
   }
 }
