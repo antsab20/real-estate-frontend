@@ -1,6 +1,6 @@
 .body-wrapper {
   background-color: #f5f6fa;
-  padding: clamp(24px, 4vw, 52px) var(--app-side-padding) 48px;
+  padding: clamp(18px, 3.5vw, 44px) var(--app-side-padding) 40px;
   min-height: 0;
   position: relative;
   overflow: hidden;
@@ -12,7 +12,7 @@
   position: relative;
   border-radius: clamp(20px, 4vw, 36px);
   overflow: hidden;
-  min-height: clamp(320px, 48vh, 520px);
+  min-height: clamp(360px, 54vh, 600px);
   background-image: url("/startingpage_bg.png");
   background-size: cover;
   background-position: center;
@@ -40,7 +40,7 @@
   z-index: 1;
   display: grid;
   gap: 16px;
-  padding: clamp(24px, 5vw, 48px);
+  padding: clamp(28px, 5.5vw, 56px);
   max-width: 720px;
   color: #f8fafc;
 }
@@ -56,13 +56,13 @@
 
 .hero__title {
   margin: 0;
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(34px, 4.4vw, 50px);
   line-height: 1.05;
 }
 
 .hero__subtitle {
   margin: 0;
-  font-size: clamp(15px, 1.6vw, 18px);
+  font-size: clamp(16px, 1.8vw, 19px);
   line-height: 1.6;
   color: rgba(248, 250, 252, 0.85);
 }
@@ -71,7 +71,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 16px;
-  padding: 18px;
+  padding: 20px;
   border-radius: 18px;
   background: rgba(15, 23, 42, 0.55);
   border: 1px solid rgba(248, 250, 252, 0.15);
