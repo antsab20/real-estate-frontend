@@ -42,6 +42,9 @@ export class AddPropertyComponent {
     listingTitle: '',
     desiredPrice: '',
     propertyType: '',
+    useMapLocation: false,
+    latitude: '',
+    longitude: '',
     rooms: null as number | null,
     bedrooms: null as number | null,
     bathrooms: null as number | null,
@@ -73,6 +76,9 @@ export class AddPropertyComponent {
     contactAgency: ''
   };
 
+  isMapPickerOpen = false;
+  mapPin = { x: 50, y: 50 };
+
   setListingIntent(intent: string): void {
     this.propertyData.listingIntent = intent;
   }
@@ -102,5 +108,37 @@ export class AddPropertyComponent {
   onMediaSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.propertyData.mediaFiles = input.files ? Array.from(input.files) : [];
+  }
+
+  openMapPicker(): void {
+    this.isMapPickerOpen = true;
+  }
+
+  closeMapPicker(): void {
+    this.isMapPickerOpen = false;
+  }
+
+  setMapPin(event: MouseEvent): void {
+    const target = event.currentTarget as HTMLElement;
+    const rect = target.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    this.mapPin = {
+      x: Math.min(100, Math.max(0, x)),
+      y: Math.min(100, Math.max(0, y))
+    };
+  }
+
+  confirmMapSelection(): void {
+    const latitude = (90 - this.mapPin.y * 1.8).toFixed(5);
+    const longitude = (-180 + this.mapPin.x * 3.6).toFixed(5);
+    this.propertyData.latitude = latitude;
+    this.propertyData.longitude = longitude;
+    this.propertyData.useMapLocation = true;
+    this.closeMapPicker();
+  }
+
+  switchToManualLocation(): void {
+    this.propertyData.useMapLocation = false;
   }
 }
