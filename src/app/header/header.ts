@@ -17,7 +17,7 @@ export class Header {
   }
 
   onAddProperty(): void {
-    this.router.navigate(['/properties/new']);
+    this.router.navigate(['/addproperty']);
   }
 
   onSavedListings(): void {
