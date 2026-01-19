@@ -58,6 +58,45 @@
     </div>
   </div>
 
+  <section class="top-properties" aria-label="Top properties">
+    <header class="top-properties__header">
+      <div>
+        <p class="top-properties__eyebrow">Top properties</p>
+        <h2 class="top-properties__title">Discover our featured homes</h2>
+      </div>
+      <div class="top-properties__controls" role="group" aria-label="Carousel controls">
+        <button
+          class="carousel-btn"
+          type="button"
+          (click)="previousProperties()"
+          aria-label="View previous properties"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          class="carousel-btn"
+          type="button"
+          (click)="nextProperties()"
+          aria-label="View next properties"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="top-properties__track">
+      <div class="top-properties__list" role="list">
+        <article class="property-card" role="listitem" *ngFor="let property of visibleTopProperties">
+          <img [src]="property.image" [alt]="property.alt" loading="lazy" />
+        </article>
+      </div>
+    </div>
+  </section>
+
   <div class="body-container" [class.body-container--active]="isSearching" [attr.aria-hidden]="!isSearching">
     <div class="panel chat-panel">
       <div class="panel-content">
