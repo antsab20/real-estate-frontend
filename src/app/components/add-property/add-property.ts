@@ -18,6 +18,8 @@ export class AddPropertyComponent {
   levelOptions = ['Demisol', 'Parter', 'Mansarda', ...Array.from({ length: 40 }, (_, index) => `${index + 1}`)];
   houseTypes = ['Individuala', 'Duplex', 'Trilex', 'Insiruita', 'Altele'];
   houseLevelOptions = ['Subsol', 'Demisol', 'Mansarda'];
+  landTypes = ['Constructii', 'Agricol', 'Padure', 'Livada', 'Faneata', 'Pasune', 'Helesteu'];
+  landClassifications = ['Intravilan', 'Extravilan'];
   constructionYearOptions = [
     'inainte 1941',
     '1941-1977',
@@ -38,6 +40,9 @@ export class AddPropertyComponent {
     squareFeet: null as number | null,
     houseSquareMeters: null as number | null,
     landSquareMeters: null as number | null,
+    landType: '',
+    landClassification: '',
+    landFrontage: null as number | null,
     houseType: '',
     levelsAboveParter: null as number | null,
     houseLevels: [] as string[],
