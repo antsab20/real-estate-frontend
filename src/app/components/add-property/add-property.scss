@@ -43,8 +43,13 @@
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-weight: 600;
-  color: #6366f1;
+  color: #4338ca;
   margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: rgba(99, 102, 241, 0.12);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
 }
 
 .add-property__steps {

@@ -13,17 +13,31 @@ export class AddPropertyComponent {
   listingIntents = ['Sell', 'Rent'];
   propertyTypes = ['Apartment', 'House', 'Commercial Space', 'Land'];
   highlightOptions = ['Pet friendly', 'Pool', 'EV charging', 'Garden', 'Smart home'];
+  compartmentalizations = ['Decomandat', 'Semidecomandat', 'Nedecomandat', 'Circular'];
+  confortOptions = ['1', '2', '3', 'Lux'];
+  levelOptions = ['Demisol', 'Parter', 'Mansarda', ...Array.from({ length: 40 }, (_, index) => `${index + 1}`)];
+  constructionYearOptions = [
+    'inainte 1941',
+    '1941-1977',
+    '1978-1990',
+    '1991-2000',
+    '2001-2010',
+    'dupa 2011'
+  ];
 
   propertyData = {
-    listingIntent: 'Sell',
+    listingIntent: '',
     listingTitle: '',
     desiredPrice: '',
-    propertyType: 'Apartment',
+    propertyType: '',
     bedrooms: null as number | null,
     bathrooms: null as number | null,
     squareFeet: null as number | null,
-    yearBuilt: null as number | null,
-    propertyCondition: 'Move-in ready',
+    compartmentalization: '',
+    confort: '',
+    level: '',
+    constructionYear: '',
+    propertyCondition: '',
     address: '',
     city: '',
     neighborhood: '',
