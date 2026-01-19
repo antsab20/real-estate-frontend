@@ -536,9 +536,7 @@
       <button class="icon-button" type="button" (click)="closeMapPicker()">✕</button>
     </div>
     <p class="panel__helper">Click anywhere on the map to drop a pin. Confirm to save the location.</p>
-    <div class="map-picker" (click)="setMapPin($event)">
-      <span class="map-picker__pin" [style.left.%]="mapPin.x" [style.top.%]="mapPin.y"></span>
-    </div>
+    <div class="map-picker" #mapPickerCanvas></div>
     <div class="map-modal__actions">
       <button class="btn btn-outline" type="button" (click)="closeMapPicker()">Cancel</button>
       <button class="btn btn-primary" type="button" (click)="confirmMapSelection()">Use this location</button>

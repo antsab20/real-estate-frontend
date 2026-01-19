@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import * as maplibregl from 'maplibre-gl';
 
 @Component({
   selector: 'app-add-property',
@@ -42,7 +43,7 @@ export class AddPropertyComponent {
     listingTitle: '',
     desiredPrice: '',
     propertyType: '',
-    useMapLocation: false,
+    useMapLocation: true,
     latitude: '',
     longitude: '',
     rooms: null as number | null,
@@ -77,7 +78,11 @@ export class AddPropertyComponent {
   };
 
   isMapPickerOpen = false;
-  mapPin = { x: 50, y: 50 };
+  private mapPicker?: maplibregl.Map;
+  private mapMarker?: maplibregl.Marker;
+  private selectedLocation?: maplibregl.LngLat;
+
+  @ViewChild('mapPickerCanvas') mapPickerCanvas?: ElementRef<HTMLDivElement>;
 
   setListingIntent(intent: string): void {
     this.propertyData.listingIntent = intent;
@@ -112,28 +117,65 @@ export class AddPropertyComponent {
 
   openMapPicker(): void {
     this.isMapPickerOpen = true;
+    setTimeout(() => this.initMapPicker(), 0);
   }
 
   closeMapPicker(): void {
     this.isMapPickerOpen = false;
+    this.mapPicker?.remove();
+    this.mapPicker = undefined;
+    this.mapMarker = undefined;
   }
 
-  setMapPin(event: MouseEvent): void {
-    const target = event.currentTarget as HTMLElement;
-    const rect = target.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    this.mapPin = {
-      x: Math.min(100, Math.max(0, x)),
-      y: Math.min(100, Math.max(0, y))
-    };
+  private initMapPicker(): void {
+    if (!this.mapPickerCanvas || this.mapPicker) {
+      return;
+    }
+
+    const center = this.getInitialCenter();
+    this.selectedLocation = new maplibregl.LngLat(center[0], center[1]);
+
+    this.mapPicker = new maplibregl.Map({
+      container: this.mapPickerCanvas.nativeElement,
+      style: 'https://api.maptiler.com/maps/hybrid-v4/style.json?key=BXcXJaLdS37XRX5LFpHl',
+      center,
+      zoom: 12
+    });
+
+    this.mapMarker = new maplibregl.Marker({ color: '#ff4d4f' })
+      .setLngLat(center)
+      .addTo(this.mapPicker);
+
+    this.mapPicker.on('click', (event) => {
+      this.updateMapLocation(event.lngLat);
+    });
+  }
+
+  private getInitialCenter(): [number, number] {
+    const fallback: [number, number] = [26.1025, 44.4268];
+    const lat = Number(this.propertyData.latitude);
+    const lng = Number(this.propertyData.longitude);
+
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      return [lng, lat];
+    }
+
+    return fallback;
+  }
+
+  private updateMapLocation(lngLat: maplibregl.LngLat): void {
+    this.selectedLocation = lngLat;
+    if (this.mapMarker) {
+      this.mapMarker.setLngLat(lngLat);
+    }
   }
 
   confirmMapSelection(): void {
-    const latitude = (90 - this.mapPin.y * 1.8).toFixed(5);
-    const longitude = (-180 + this.mapPin.x * 3.6).toFixed(5);
-    this.propertyData.latitude = latitude;
-    this.propertyData.longitude = longitude;
+    const location = this.selectedLocation ?? this.mapPicker?.getCenter();
+    if (location) {
+      this.propertyData.latitude = location.lat.toFixed(5);
+      this.propertyData.longitude = location.lng.toFixed(5);
+    }
     this.propertyData.useMapLocation = true;
     this.closeMapPicker();
   }
