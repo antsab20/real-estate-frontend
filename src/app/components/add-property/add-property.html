@@ -57,7 +57,7 @@
             <button class="chip" type="button">Condo</button>
             <button class="chip" type="button">Land</button>
           </div>
-          <div class="field-row">
+          <div class="field-row field-row--compact">
             <label class="field">
               <span>Bedrooms</span>
               <input type="number" placeholder="2" />
@@ -133,7 +133,8 @@
               <strong>Drag &amp; drop</strong>
               <p>Upload high-resolution photos, floor plans, or a video walkthrough.</p>
             </div>
-            <button class="btn btn-primary" type="button">Select files</button>
+            <input class="upload-input" id="property-media" type="file" multiple />
+            <label class="btn btn-primary" for="property-media">Select files</label>
           </div>
         </section>
 
@@ -165,32 +166,6 @@
           </div>
         </section>
       </form>
-
-      <aside class="add-property__aside">
-        <div class="summary-card">
-          <h3>Your listing preview</h3>
-          <div class="summary-block">
-            <span class="summary-label">Visibility</span>
-            <strong>High-intent buyers</strong>
-            <p>Listings with complete details receive 3x more inquiries.</p>
-          </div>
-          <div class="summary-block">
-            <span class="summary-label">AI polish</span>
-            <strong>Smart description assist</strong>
-            <p>We auto-generate on-brand copy from your highlights.</p>
-          </div>
-          <div class="summary-block">
-            <span class="summary-label">Next step</span>
-            <strong>Price guidance</strong>
-            <p>Get instant market insights after saving your draft.</p>
-          </div>
-        </div>
-        <div class="summary-card summary-card--light">
-          <h3>Need help?</h3>
-          <p>Schedule a concierge review and we'll optimize the listing for you.</p>
-          <button class="btn btn-outline" type="button">Book consult</button>
-        </div>
-      </aside>
     </div>
   </div>
 </section>
