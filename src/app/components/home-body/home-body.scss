@@ -126,6 +126,9 @@
   box-shadow: 0 16px 28px rgba(15, 23, 42, 0.08);
   display: grid;
   place-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 
   img {
     width: 100%;
@@ -133,6 +136,40 @@
     object-fit: cover;
     border-radius: 12px;
     display: block;
+    transition: transform 220ms ease, filter 220ms ease;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(79, 140, 255, 0.08), rgba(109, 220, 255, 0));
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  &:focus-within {
+    border-color: rgba(47, 102, 201, 0.35);
+    box-shadow: 0 20px 32px rgba(15, 23, 42, 0.14);
+  }
+}
+
+@media (hover: hover) {
+  .property-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(47, 102, 201, 0.35);
+    box-shadow: 0 24px 36px rgba(15, 23, 42, 0.18);
+
+    img {
+      transform: scale(1.06);
+      filter: saturate(1.05);
+    }
+
+    &::after {
+      opacity: 1;
+    }
   }
 }
 
