@@ -33,17 +33,41 @@
         <section class="panel">
           <h2>Listing intent</h2>
           <div class="pill-group">
-            <button class="pill" type="button">Sell</button>
-            <button class="pill pill--ghost" type="button">Rent</button>
+            <button
+              class="pill"
+              type="button"
+              [class.pill--ghost]="propertyData.listingIntent !== 'Sell'"
+              (click)="setListingIntent('Sell')"
+            >
+              Sell
+            </button>
+            <button
+              class="pill"
+              type="button"
+              [class.pill--ghost]="propertyData.listingIntent !== 'Rent'"
+              (click)="setListingIntent('Rent')"
+            >
+              Rent
+            </button>
           </div>
           <div class="field-row">
             <label class="field">
               <span>Listing title</span>
-              <input type="text" placeholder="Elegant loft with skyline views" />
+              <input
+                type="text"
+                name="listingTitle"
+                placeholder="Elegant loft with skyline views"
+                [(ngModel)]="propertyData.listingTitle"
+              />
             </label>
             <label class="field">
               <span>Desired price</span>
-              <input type="text" placeholder="$485,000" />
+              <input
+                type="text"
+                name="desiredPrice"
+                placeholder="$485,000"
+                [(ngModel)]="propertyData.desiredPrice"
+              />
             </label>
           </div>
         </section>
@@ -51,37 +75,84 @@
         <section class="panel">
           <h2>Property type</h2>
           <div class="chip-grid">
-            <button class="chip chip--active" type="button">Apartment</button>
-            <button class="chip" type="button">House</button>
-            <button class="chip" type="button">Townhome</button>
-            <button class="chip" type="button">Condo</button>
-            <button class="chip" type="button">Land</button>
+            <button
+              class="chip"
+              type="button"
+              [class.chip--active]="propertyData.propertyType === 'Apartment'"
+              (click)="setPropertyType('Apartment')"
+            >
+              Apartment
+            </button>
+            <button
+              class="chip"
+              type="button"
+              [class.chip--active]="propertyData.propertyType === 'House'"
+              (click)="setPropertyType('House')"
+            >
+              House
+            </button>
+            <button
+              class="chip"
+              type="button"
+              [class.chip--active]="propertyData.propertyType === 'Commercial Space'"
+              (click)="setPropertyType('Commercial Space')"
+            >
+              Commercial Space
+            </button>
+            <button
+              class="chip"
+              type="button"
+              [class.chip--active]="propertyData.propertyType === 'Land'"
+              (click)="setPropertyType('Land')"
+            >
+              Land
+            </button>
           </div>
           <div class="field-row field-row--compact">
             <label class="field">
               <span>Bedrooms</span>
-              <input type="number" placeholder="2" />
+              <input
+                type="number"
+                name="bedrooms"
+                placeholder="2"
+                [(ngModel)]="propertyData.bedrooms"
+              />
             </label>
             <label class="field">
               <span>Bathrooms</span>
-              <input type="number" placeholder="2" />
+              <input
+                type="number"
+                name="bathrooms"
+                placeholder="2"
+                [(ngModel)]="propertyData.bathrooms"
+              />
             </label>
             <label class="field">
               <span>Square feet</span>
-              <input type="number" placeholder="1,250" />
+              <input
+                type="number"
+                name="squareFeet"
+                placeholder="1,250"
+                [(ngModel)]="propertyData.squareFeet"
+              />
             </label>
           </div>
           <div class="field-row">
             <label class="field">
               <span>Year built</span>
-              <input type="number" placeholder="2019" />
+              <input
+                type="number"
+                name="yearBuilt"
+                placeholder="2019"
+                [(ngModel)]="propertyData.yearBuilt"
+              />
             </label>
             <label class="field">
               <span>Property condition</span>
-              <select>
-                <option>Move-in ready</option>
-                <option>Renovated</option>
-                <option>Needs updates</option>
+              <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
+                <option value="Move-in ready">Move-in ready</option>
+                <option value="Renovated">Renovated</option>
+                <option value="Needs updates">Needs updates</option>
               </select>
             </label>
           </div>
@@ -92,21 +163,41 @@
           <div class="field-row">
             <label class="field">
               <span>Street address</span>
-              <input type="text" placeholder="92 Sunset Ave" />
+              <input
+                type="text"
+                name="address"
+                placeholder="92 Sunset Ave"
+                [(ngModel)]="propertyData.address"
+              />
             </label>
             <label class="field">
               <span>City</span>
-              <input type="text" placeholder="San Diego" />
+              <input
+                type="text"
+                name="city"
+                placeholder="San Diego"
+                [(ngModel)]="propertyData.city"
+              />
             </label>
           </div>
           <div class="field-row">
             <label class="field">
               <span>Neighborhood</span>
-              <input type="text" placeholder="North Park" />
+              <input
+                type="text"
+                name="neighborhood"
+                placeholder="North Park"
+                [(ngModel)]="propertyData.neighborhood"
+              />
             </label>
             <label class="field">
               <span>Postal code</span>
-              <input type="text" placeholder="92104" />
+              <input
+                type="text"
+                name="postalCode"
+                placeholder="92104"
+                [(ngModel)]="propertyData.postalCode"
+              />
             </label>
           </div>
         </section>
@@ -114,15 +205,24 @@
         <section class="panel">
           <h2>Highlights</h2>
           <div class="feature-tags">
-            <span class="tag">Pet friendly</span>
-            <span class="tag">Pool</span>
-            <span class="tag">EV charging</span>
-            <span class="tag">Garden</span>
-            <span class="tag">Smart home</span>
+            <button
+              class="tag"
+              type="button"
+              *ngFor="let highlight of highlightOptions"
+              [class.tag--active]="propertyData.highlights.includes(highlight)"
+              (click)="toggleHighlight(highlight)"
+            >
+              {{ highlight }}
+            </button>
           </div>
           <label class="field">
             <span>Description</span>
-            <textarea rows="5" placeholder="Tell us about the ambiance, finishes, and lifestyle."></textarea>
+            <textarea
+              rows="5"
+              name="description"
+              placeholder="Tell us about the ambiance, finishes, and lifestyle."
+              [(ngModel)]="propertyData.description"
+            ></textarea>
           </label>
         </section>
 
@@ -133,7 +233,13 @@
               <strong>Drag &amp; drop</strong>
               <p>Upload high-resolution photos, floor plans, or a video walkthrough.</p>
             </div>
-            <input class="upload-input" id="property-media" type="file" multiple />
+            <input
+              class="upload-input"
+              id="property-media"
+              type="file"
+              multiple
+              (change)="onMediaSelected($event)"
+            />
             <label class="btn btn-primary" for="property-media">Select files</label>
           </div>
         </section>
@@ -143,21 +249,41 @@
           <div class="field-row">
             <label class="field">
               <span>Full name</span>
-              <input type="text" placeholder="Jamie Reynolds" />
+              <input
+                type="text"
+                name="contactName"
+                placeholder="Jamie Reynolds"
+                [(ngModel)]="propertyData.contactName"
+              />
             </label>
             <label class="field">
               <span>Email</span>
-              <input type="email" placeholder="jamie@email.com" />
+              <input
+                type="email"
+                name="contactEmail"
+                placeholder="jamie@email.com"
+                [(ngModel)]="propertyData.contactEmail"
+              />
             </label>
           </div>
           <div class="field-row">
             <label class="field">
               <span>Phone number</span>
-              <input type="tel" placeholder="(555) 123-4567" />
+              <input
+                type="tel"
+                name="contactPhone"
+                placeholder="(555) 123-4567"
+                [(ngModel)]="propertyData.contactPhone"
+              />
             </label>
             <label class="field">
               <span>Agency</span>
-              <input type="text" placeholder="Skyline Realty" />
+              <input
+                type="text"
+                name="contactAgency"
+                placeholder="Skyline Realty"
+                [(ngModel)]="propertyData.contactAgency"
+              />
             </label>
           </div>
           <div class="cta-row">
