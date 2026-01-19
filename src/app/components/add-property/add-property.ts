@@ -20,6 +20,14 @@ export class AddPropertyComponent {
   houseLevelOptions = ['Subsol', 'Demisol', 'Mansarda'];
   landTypes = ['Constructii', 'Agricol', 'Padure', 'Livada', 'Faneata', 'Pasune', 'Helesteu'];
   landClassifications = ['Intravilan', 'Extravilan'];
+  commercialCategories = [
+    'Birou',
+    'Comercial',
+    'Industrial',
+    'Teren investitii',
+    'Hotel/Pensiune',
+    'Proprietati speciale'
+  ];
   constructionYearOptions = [
     'inainte 1941',
     '1941-1977',
@@ -46,6 +54,7 @@ export class AddPropertyComponent {
     houseType: '',
     levelsAboveParter: null as number | null,
     houseLevels: [] as string[],
+    commercialCategory: '',
     compartmentalization: '',
     confort: '',
     level: '',
