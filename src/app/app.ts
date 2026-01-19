@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HomeBodyComponent } from './components/home-body/home-body';
+import { RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
 
@@ -9,14 +9,16 @@ import { Footer } from './footer/footer';
   standalone: true,
   imports: [
     CommonModule,
-    HomeBodyComponent,
+    RouterOutlet,
     Header,
     Footer
   ],
   template: `
     <div class="layout">
       <app-header></app-header>
-      <app-home-body></app-home-body>
+      <main class="app-main">
+        <router-outlet></router-outlet>
+      </main>
       <footer>
         <app-footer></app-footer>
       </footer>
