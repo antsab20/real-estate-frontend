@@ -7,7 +7,7 @@
 }
 
 .hero {
-  max-width: var(--app-max-width);
+  max-width: min(100%, calc(var(--app-max-width) + 160px));
   margin: 0 auto 32px;
   position: relative;
   border-radius: clamp(20px, 4vw, 36px);
@@ -169,6 +169,7 @@
 
 @media (min-width: 1280px) {
   .hero {
+    max-width: min(100%, calc(var(--app-max-width) + 280px));
     min-height: clamp(420px, 60vh, 700px);
   }
 
