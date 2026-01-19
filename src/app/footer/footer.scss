@@ -2,20 +2,22 @@
   display: block;
 }
 
-/* Palette kept in the “cool blue/grey” family like the mock.
-   Tweak these variables to perfectly match your app theme. */
-$app-footer-bg: #e9eff8;       // light blue-grey band
-$app-footer-border: #d6e0f1;   // subtle top border
-$app-footer-text: #2b3a55;     // deep blue text
-$app-footer-muted: #5a6a86;    // muted text
-$app-footer-hover: #1f4fa3;    // hover blue
-$app-footer-icon: #3d6fb9;     // icon base
-$app-footer-icon-hover: #2a5aa8;
+/* Palette aligned with the header UI. */
+$app-footer-bg: rgba(245, 246, 250, 0.9);
+$app-footer-border: rgba(47, 102, 201, 0.1);
+$app-footer-text: #14233c;
+$app-footer-muted: #3a4b61;
+$app-footer-hover: #2f66c9;
+$app-footer-icon: #2f66c9;
+$app-footer-icon-hover: #285bb7;
+$app-footer-surface: #e9eef7;
+$app-footer-surface-border: rgba(47, 102, 201, 0.3);
 
 .app-footer {
   background: $app-footer-bg;
   border-top: 1px solid $app-footer-border;
-  box-shadow: 0 -8px 24px rgba(9, 30, 66, 0.06);
+  box-shadow: 0 -10px 26px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px);
 }
 
 .footer-inner {
@@ -29,6 +31,10 @@ $app-footer-icon-hover: #2a5aa8;
   @media (min-width: 768px) {
     padding: 20px var(--app-side-padding) 24px;
     gap: 16px;
+  }
+
+  @media (max-width: 640px) {
+    gap: 12px;
   }
 }
 
@@ -56,7 +62,7 @@ $app-footer-icon-hover: #2a5aa8;
     display: inline-block;
     width: 1px;
     height: 14px;
-    background: rgba(43, 58, 85, 0.25);
+    background: rgba(29, 42, 59, 0.2);
     margin-left: 18px;
     transform: translateY(2px);
   }
@@ -67,7 +73,7 @@ $app-footer-icon-hover: #2a5aa8;
 
   &:focus-visible {
     border-radius: 8px;
-    box-shadow: 0 0 0 3px rgba(31, 79, 163, 0.25);
+    box-shadow: 0 0 0 3px rgba(47, 102, 201, 0.22);
   }
 }
 
@@ -77,24 +83,25 @@ $app-footer-icon-hover: #2a5aa8;
   justify-content: center;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .social-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(43, 58, 85, 0.12);
-  box-shadow: 0 8px 18px rgba(9, 30, 66, 0.06);
+  background: $app-footer-surface;
+  border: 1px solid $app-footer-surface-border;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
   text-decoration: none;
 
   &:hover {
     transform: translateY(-1px);
-    border-color: rgba(31, 79, 163, 0.35);
-    box-shadow: 0 10px 22px rgba(9, 30, 66, 0.10);
+    border-color: rgba(47, 102, 201, 0.45);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
 
     .social-icon {
       color: $app-footer-icon-hover;
@@ -107,19 +114,19 @@ $app-footer-icon-hover: #2a5aa8;
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(31, 79, 163, 0.25), 0 10px 22px rgba(9, 30, 66, 0.10);
+    box-shadow: 0 0 0 3px rgba(47, 102, 201, 0.22), 0 12px 26px rgba(15, 23, 42, 0.12);
   }
 }
 
 .social-icon {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   color: $app-footer-icon;
 
   /* Ensure inline SVG inherits color */
   :deep(svg) {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     display: block;
     fill: currentColor;
   }

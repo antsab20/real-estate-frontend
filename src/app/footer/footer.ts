@@ -48,15 +48,6 @@ export class Footer {
         `),
       },
       {
-        label: 'Twitter / X',
-        href: 'https://x.com/',
-        svg: this.svgSafe(`
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.6l-5.2-6.6L5.7 22H2.5l7.3-8.4L1 2h6.7l4.7 6L18.9 2zm-1.1 18h1.8L6.7 3.9H4.8L17.8 20z"/>
-          </svg>
-        `),
-      },
-      {
         label: 'Instagram',
         href: 'https://www.instagram.com/',
         svg: this.svgSafe(`
@@ -68,11 +59,11 @@ export class Footer {
         `),
       },
       {
-        label: 'LinkedIn',
-        href: 'https://www.linkedin.com/',
+        label: 'TikTok',
+        href: 'https://www.tiktok.com/',
         svg: this.svgSafe(`
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3.5 9h3v12h-3V9zm7 0h2.9v1.6h.04c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V21h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21h-3V9z"/>
+            <path d="M14.5 3c.3 2.6 2.1 4.2 4.5 4.4V10c-1.5-.1-3-.6-4.5-1.6v5.8c0 3.2-2.6 5.8-5.8 5.8S3 17.4 3 14.2s2.6-5.8 5.8-5.8c.4 0 .8 0 1.2.1v2.8c-.4-.1-.8-.2-1.2-.2-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V3h3.7z"/>
           </svg>
         `),
       },
