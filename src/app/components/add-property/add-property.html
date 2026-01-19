@@ -139,17 +139,47 @@
           </div>
           <div class="field-row">
             <label class="field">
-              <span>Year built</span>
-              <input
-                type="number"
-                name="yearBuilt"
-                placeholder="2019"
-                [(ngModel)]="propertyData.yearBuilt"
-              />
+              <span>Compartmentalization</span>
+              <select name="compartmentalization" [(ngModel)]="propertyData.compartmentalization">
+                <option value="" disabled>Select option</option>
+                <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
+                  {{ compartmentalization }}
+                </option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Confort</span>
+              <select name="confort" [(ngModel)]="propertyData.confort">
+                <option value="" disabled>Select option</option>
+                <option *ngFor="let confort of confortOptions" [value]="confort">
+                  {{ confort }}
+                </option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Level</span>
+              <select name="level" [(ngModel)]="propertyData.level">
+                <option value="" disabled>Select option</option>
+                <option *ngFor="let level of levelOptions" [value]="level">
+                  {{ level }}
+                </option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Construction year</span>
+              <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
+                <option value="" disabled>Select option</option>
+                <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
+                  {{ yearOption }}
+                </option>
+              </select>
             </label>
             <label class="field">
               <span>Property condition</span>
               <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
+                <option value="" disabled>Select condition</option>
                 <option value="Move-in ready">Move-in ready</option>
                 <option value="Renovated">Renovated</option>
                 <option value="Needs updates">Needs updates</option>
