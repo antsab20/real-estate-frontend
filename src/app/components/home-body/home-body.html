@@ -91,7 +91,14 @@
     <div class="top-properties__track">
       <div class="top-properties__list" role="list">
         <article class="property-card" role="listitem" *ngFor="let property of visibleTopProperties">
-          <img [src]="property.image" [alt]="property.alt" loading="lazy" />
+          <button
+            class="property-card__button"
+            type="button"
+            [attr.aria-label]="'View larger image of ' + property.alt"
+            (click)="openImage(property)"
+          >
+            <img [src]="property.image" [alt]="property.alt" loading="lazy" />
+          </button>
         </article>
       </div>
     </div>
@@ -130,11 +137,30 @@
     <div class="top-properties__track">
       <div class="top-properties__list" role="list">
         <article class="property-card" role="listitem" *ngFor="let property of visibleNewProperties">
-          <img [src]="property.image" [alt]="property.alt" loading="lazy" />
+          <button
+            class="property-card__button"
+            type="button"
+            [attr.aria-label]="'View larger image of ' + property.alt"
+            (click)="openImage(property)"
+          >
+            <img [src]="property.image" [alt]="property.alt" loading="lazy" />
+          </button>
         </article>
       </div>
     </div>
   </section>
+
+  <div
+    class="image-modal"
+    *ngIf="selectedImage"
+    role="dialog"
+    aria-modal="true"
+    (click)="closeImage()"
+  >
+    <div class="image-modal__content" (click)="$event.stopPropagation()">
+      <img [src]="selectedImage.image" [alt]="selectedImage.alt" />
+    </div>
+  </div>
 
   <div class="body-container" [class.body-container--active]="isSearching" [attr.aria-hidden]="!isSearching">
     <div class="panel chat-panel">
