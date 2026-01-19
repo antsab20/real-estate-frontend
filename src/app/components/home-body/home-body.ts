@@ -16,12 +16,15 @@ import { MapComponent } from '../map/map';
 })
 export class HomeBodyComponent implements OnInit {
   isSearching = false;
+  searchMode: 'buy' | 'rent' = 'buy';
   selectedImage: { image: string; alt: string } | null = null;
   currentStartIndex = 0;
   currentNewStartIndex = 0;
   itemsPerRow = 4;
   itemsPerPage = 4;
   newItemsPerPage = 8;
+  buyPriceRanges = ['Any price', '$250k - $500k', '$500k - $1M', '$1M+'];
+  rentPriceRanges = ['Any rent', '$1k - $2k', '$2k - $3.5k', '$3.5k+'];
 
   topProperties = [
     { id: 1, image: '/homes/home1.png', alt: 'Modern living room' },
@@ -59,6 +62,10 @@ export class HomeBodyComponent implements OnInit {
     );
   }
 
+  get activePriceRanges() {
+    return this.searchMode === 'buy' ? this.buyPriceRanges : this.rentPriceRanges;
+  }
+
   startSearching(): void {
     this.isSearching = true;
   }
@@ -83,6 +90,10 @@ export class HomeBodyComponent implements OnInit {
 
   closeImage(): void {
     this.selectedImage = null;
+  }
+
+  setSearchMode(mode: 'buy' | 'rent'): void {
+    this.searchMode = mode;
   }
 
   nextProperties(): void {

@@ -7,25 +7,38 @@
         Search by neighborhood, price, or features and let our concierge narrow down the perfect listings.
       </p>
 
+      <div class="search-tabs" role="tablist" aria-label="Search type">
+        <button
+          class="search-tab"
+          type="button"
+          role="tab"
+          [class.is-active]="searchMode === 'buy'"
+          [attr.aria-selected]="searchMode === 'buy'"
+          (click)="setSearchMode('buy')"
+        >
+          Buy
+        </button>
+        <button
+          class="search-tab"
+          type="button"
+          role="tab"
+          [class.is-active]="searchMode === 'rent'"
+          [attr.aria-selected]="searchMode === 'rent'"
+          (click)="setSearchMode('rent')"
+        >
+          Rent
+        </button>
+      </div>
+
       <form class="search-panel" (submit)="$event.preventDefault()">
-        <label class="search-field">
-          <span>Looking for</span>
-          <select>
-            <option>Buy</option>
-            <option>Rent</option>
-          </select>
-        </label>
         <label class="search-field">
           <span>Location</span>
           <input type="text" placeholder="City, neighborhood, or ZIP" value="Bucharest" />
         </label>
         <label class="search-field">
-          <span>Price Range</span>
+          <span>{{ searchMode === 'buy' ? 'Price Range' : 'Monthly Rent' }}</span>
           <select>
-            <option>Any price</option>
-            <option>$250k - $500k</option>
-            <option>$500k - $1M</option>
-            <option>$1M+</option>
+            <option *ngFor="let range of activePriceRanges">{{ range }}</option>
           </select>
         </label>
         <label class="search-field">
