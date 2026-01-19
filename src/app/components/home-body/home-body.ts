@@ -16,6 +16,7 @@ import { MapComponent } from '../map/map';
 })
 export class HomeBodyComponent implements OnInit {
   isSearching = false;
+  selectedImage: { image: string; alt: string } | null = null;
   currentStartIndex = 0;
   currentNewStartIndex = 0;
   itemsPerRow = 4;
@@ -69,6 +70,19 @@ export class HomeBodyComponent implements OnInit {
   @HostListener('window:resize')
   handleResize(): void {
     this.updateItemsPerPage();
+  }
+
+  @HostListener('document:keydown.escape')
+  handleEscape(): void {
+    this.closeImage();
+  }
+
+  openImage(property: { image: string; alt: string }): void {
+    this.selectedImage = property;
+  }
+
+  closeImage(): void {
+    this.selectedImage = null;
   }
 
   nextProperties(): void {
