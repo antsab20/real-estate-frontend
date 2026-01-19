@@ -16,6 +16,8 @@ export class AddPropertyComponent {
   compartmentalizations = ['Decomandat', 'Semidecomandat', 'Nedecomandat', 'Circular'];
   confortOptions = ['1', '2', '3', 'Lux'];
   levelOptions = ['Demisol', 'Parter', 'Mansarda', ...Array.from({ length: 40 }, (_, index) => `${index + 1}`)];
+  houseTypes = ['Individuala', 'Duplex', 'Trilex', 'Insiruita', 'Altele'];
+  houseLevelOptions = ['Subsol', 'Demisol', 'Mansarda'];
   constructionYearOptions = [
     'inainte 1941',
     '1941-1977',
@@ -30,9 +32,15 @@ export class AddPropertyComponent {
     listingTitle: '',
     desiredPrice: '',
     propertyType: '',
+    rooms: null as number | null,
     bedrooms: null as number | null,
     bathrooms: null as number | null,
     squareFeet: null as number | null,
+    houseSquareMeters: null as number | null,
+    landSquareMeters: null as number | null,
+    houseType: '',
+    levelsAboveParter: null as number | null,
+    houseLevels: [] as string[],
     compartmentalization: '',
     confort: '',
     level: '',
@@ -66,6 +74,15 @@ export class AddPropertyComponent {
     }
 
     this.propertyData.highlights = [...this.propertyData.highlights, option];
+  }
+
+  toggleHouseLevel(option: string): void {
+    if (this.propertyData.houseLevels.includes(option)) {
+      this.propertyData.houseLevels = this.propertyData.houseLevels.filter((item) => item !== option);
+      return;
+    }
+
+    this.propertyData.houseLevels = [...this.propertyData.houseLevels, option];
   }
 
   onMediaSelected(event: Event): void {
