@@ -1,94 +1,59 @@
 <section class="body-wrapper" [class.is-searching]="isSearching">
   <div class="hero" [attr.aria-hidden]="isSearching">
     <div class="hero__content">
-      <p class="hero__eyebrow">Generative AI real estate concierge</p>
-      <h1 class="hero__title">
-        Find homes that feel right—instantly.
-      </h1>
+      <p class="hero__eyebrow">Find your place</p>
+      <h1 class="hero__title">Discover homes that match your lifestyle.</h1>
       <p class="hero__subtitle">
-        A modern, welcoming experience for every age. Ask questions naturally, compare neighborhoods, and let
-        RealEstateAI curate listings that match your lifestyle.
+        Search by neighborhood, price, or features and let our concierge narrow down the perfect listings.
       </p>
 
-      <div class="hero__actions">
-        <button class="action-btn action-btn--primary" type="button" (click)="startSearching()">Start searching</button>
-      </div>
+      <form class="search-panel" (submit)="$event.preventDefault()">
+        <label class="search-field">
+          <span>Location</span>
+          <input type="text" placeholder="City, neighborhood, or ZIP" />
+        </label>
+        <label class="search-field">
+          <span>Price Range</span>
+          <select>
+            <option>Any price</option>
+            <option>$250k - $500k</option>
+            <option>$500k - $1M</option>
+            <option>$1M+</option>
+          </select>
+        </label>
+        <label class="search-field">
+          <span>Beds</span>
+          <select>
+            <option>Any</option>
+            <option>1+</option>
+            <option>2+</option>
+            <option>3+</option>
+            <option>4+</option>
+          </select>
+        </label>
+        <label class="search-field">
+          <span>Home Type</span>
+          <select>
+            <option>All types</option>
+            <option>House</option>
+            <option>Townhome</option>
+            <option>Condo</option>
+            <option>Multi-family</option>
+          </select>
+        </label>
+        <div class="search-actions">
+          <button class="action-btn action-btn--primary" type="button" (click)="startSearching()">
+            Start Search
+          </button>
+          <button class="action-btn action-btn--ghost" type="button">More Filters</button>
+        </div>
+      </form>
 
-      <div class="hero__highlights" role="list">
-        <div class="highlight-card" role="listitem">
-          <h3>Smart matches</h3>
-          <p>Personalized listings with explainable AI insights.</p>
-          <span class="highlight-meta">98% match confidence</span>
-        </div>
-        <div class="highlight-card" role="listitem">
-          <h3>Neighborhood intel</h3>
-          <p>Live scorecards for schools, transit, and safety.</p>
-          <span class="highlight-meta">Updated every 15 min</span>
-        </div>
-        <div class="highlight-card" role="listitem">
-          <h3>Guided tours</h3>
-          <p>Plan visits, routes, and open house schedules.</p>
-          <span class="highlight-meta">One-tap itineraries</span>
-        </div>
-      </div>
-
-      <div class="hero__details">
-        <div class="detail-card">
-          <div class="detail-card__header">
-            <h3>Market snapshot</h3>
-            <span class="detail-pill">Live</span>
-          </div>
-          <ul class="detail-list">
-            <li>
-              <span>Median price</span>
-              <strong>$742K</strong>
-            </li>
-            <li>
-              <span>Avg. days on market</span>
-              <strong>18 days</strong>
-            </li>
-            <li>
-              <span>Buyer demand</span>
-              <strong>High</strong>
-            </li>
-          </ul>
-        </div>
-
-        <div class="detail-card detail-card--soft">
-          <div class="detail-card__header">
-            <h3>Featured neighborhoods</h3>
-            <span class="detail-pill">Curated</span>
-          </div>
-          <div class="neighborhoods">
-            <div class="neighborhood">
-              <h4>Riverfront</h4>
-              <p>Walkable cafes, greenways, skyline views.</p>
-            </div>
-            <div class="neighborhood">
-              <h4>Old Town</h4>
-              <p>Historic charm with upgraded townhomes.</p>
-            </div>
-            <div class="neighborhood">
-              <h4>North Park</h4>
-              <p>Top schools and relaxed, leafy streets.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero__gallery" aria-label="Featured homes">
-        <div class="gallery-card gallery-card--loft">
-          <span>SoHo Loft</span>
-          <p>2 bed · Sunlit terrace</p>
-        </div>
-        <div class="gallery-card gallery-card--modern">
-          <span>Harbor Modern</span>
-          <p>3 bed · Marina views</p>
-        </div>
-        <div class="gallery-card gallery-card--estate">
-          <span>Hillside Estate</span>
-          <p>4 bed · Private garden</p>
-        </div>
+      <div class="quick-filters" role="list">
+        <button class="filter-pill" type="button" role="listitem">Open houses</button>
+        <button class="filter-pill" type="button" role="listitem">Pet friendly</button>
+        <button class="filter-pill" type="button" role="listitem">Move-in ready</button>
+        <button class="filter-pill" type="button" role="listitem">New construction</button>
       </div>
     </div>
   </div>
