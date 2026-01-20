@@ -209,7 +209,7 @@ export class AddPropertyComponent {
       }))
     };
 
-    this.http.post('/api/properties', payload).subscribe({
+    this.http.post('http://localhost:3000/api/properties', payload).subscribe({
       next: () => {
         this.isSubmitting = false;
         this.submitSuccess = true;
