@@ -1,7 +1,24 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { ChatComponent } from '../chat/chat';
 import { MapComponent } from '../map/map';
+
+type NewPropertyApi = {
+  id: number;
+  listing_intent: string;
+  desired_price: number;
+  property_type: string;
+  rooms: number | null;
+  square_feet: number | null;
+  media_files: string[] | null;
+};
+
+type PropertyCard = {
+  id: number;
+  image: string;
+  alt: string;
+};
 
 @Component({
   selector: 'app-home-body',
@@ -19,14 +36,14 @@ export class HomeBodyComponent implements OnInit {
   searchMode: 'buy' | 'rent' = 'buy';
   selectedImage: { image: string; alt: string } | null = null;
   currentStartIndex = 0;
-  currentNewStartIndex = 0;
+  currentNewOffset = 0;
   itemsPerRow = 4;
   itemsPerPage = 4;
   newItemsPerPage = 8;
   buyPriceRanges = ['Any price', '$250k - $500k', '$500k - $1M', '$1M+'];
   rentPriceRanges = ['Any rent', '$1k - $2k', '$2k - $3.5k', '$3.5k+'];
 
-  topProperties = [
+  topProperties: PropertyCard[] = [
     { id: 1, image: '/homes/home1.png', alt: 'Modern living room' },
     { id: 2, image: '/homes/home2.png', alt: 'Luxury apartment exterior' },
     { id: 3, image: '/homes/home3.png', alt: 'Bright bedroom interior' },
@@ -37,16 +54,9 @@ export class HomeBodyComponent implements OnInit {
     { id: 8, image: '/homes/home8.png', alt: 'Minimalist bedroom' }
   ];
 
-  newlyAddedProperties = [
-    { id: 101, image: '/homes/home1.png', alt: 'Bright open living room' },
-    { id: 102, image: '/homes/home2.png', alt: 'Modern townhouse exterior' },
-    { id: 103, image: '/homes/home3.png', alt: 'Sunlit primary suite' },
-    { id: 104, image: '/homes/home4.png', alt: 'Open concept kitchen' },
-    { id: 105, image: '/homes/home5.png', alt: 'Contemporary city balcony' },
-    { id: 106, image: '/homes/home6.png', alt: 'Dining room with statement lighting' },
-    { id: 107, image: '/homes/home7.png', alt: 'Cozy den with soft lighting' },
-    { id: 108, image: '/homes/home8.png', alt: 'Minimalist bedroom styling' }
-  ];
+  newlyAddedProperties: PropertyCard[] = [];
+
+  constructor(private http: HttpClient) {}
 
   get visibleTopProperties() {
     return this.topProperties.slice(
@@ -56,10 +66,7 @@ export class HomeBodyComponent implements OnInit {
   }
 
   get visibleNewProperties() {
-    return this.newlyAddedProperties.slice(
-      this.currentNewStartIndex,
-      this.currentNewStartIndex + this.newItemsPerPage
-    );
+    return this.newlyAddedProperties;
   }
 
   get activePriceRanges() {
@@ -71,7 +78,10 @@ export class HomeBodyComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.updateItemsPerPage();
+    const didUpdate = this.updateItemsPerPage();
+    if (!didUpdate) {
+      this.loadNewProperties(0);
+    }
   }
 
   @HostListener('window:resize')
@@ -109,18 +119,16 @@ export class HomeBodyComponent implements OnInit {
   }
 
   nextNewProperties(): void {
-    const total = this.newlyAddedProperties.length;
-    const nextIndex = this.currentNewStartIndex + this.newItemsPerPage;
-    this.currentNewStartIndex = nextIndex >= total ? 0 : nextIndex;
+    const nextOffset = this.currentNewOffset + this.newItemsPerPage;
+    this.loadNewProperties(nextOffset, true);
   }
 
   previousNewProperties(): void {
-    const total = this.newlyAddedProperties.length;
-    const prevIndex = this.currentNewStartIndex - this.newItemsPerPage;
-    this.currentNewStartIndex = prevIndex < 0 ? Math.max(0, total - this.newItemsPerPage) : prevIndex;
+    const prevOffset = Math.max(0, this.currentNewOffset - this.newItemsPerPage);
+    this.loadNewProperties(prevOffset);
   }
 
-  private updateItemsPerPage(): void {
+  private updateItemsPerPage(): boolean {
     const width = window.innerWidth;
     let nextItemsPerRow = 4;
 
@@ -130,16 +138,53 @@ export class HomeBodyComponent implements OnInit {
       nextItemsPerRow = 2;
     }
 
-    if (nextItemsPerRow !== this.itemsPerRow) {
-      this.itemsPerRow = nextItemsPerRow;
-      this.itemsPerPage = this.itemsPerRow;
-      this.newItemsPerPage = this.itemsPerRow * 2;
-
-      const maxStart = Math.max(0, this.topProperties.length - this.itemsPerPage);
-      this.currentStartIndex = Math.min(this.currentStartIndex, maxStart);
-
-      const maxNewStart = Math.max(0, this.newlyAddedProperties.length - this.newItemsPerPage);
-      this.currentNewStartIndex = Math.min(this.currentNewStartIndex, maxNewStart);
+    if (nextItemsPerRow === this.itemsPerRow) {
+      return false;
     }
+
+    this.itemsPerRow = nextItemsPerRow;
+    this.itemsPerPage = this.itemsPerRow;
+    this.newItemsPerPage = this.itemsPerRow * 2;
+
+    const maxStart = Math.max(0, this.topProperties.length - this.itemsPerPage);
+    this.currentStartIndex = Math.min(this.currentStartIndex, maxStart);
+    this.loadNewProperties(0);
+    return true;
+  }
+
+  private loadNewProperties(offset: number, allowWrap = false): void {
+    this.http
+      .get<NewPropertyApi[]>('/api/properties/new', {
+        params: {
+          limit: this.newItemsPerPage.toString(),
+          offset: offset.toString()
+        }
+      })
+      .subscribe({
+        next: (rows) => {
+          if (!rows.length && allowWrap && offset > 0) {
+            this.loadNewProperties(0);
+            return;
+          }
+
+          this.currentNewOffset = offset;
+          this.newlyAddedProperties = rows.map((property) => {
+            const image = property.media_files?.[0] ?? '/homes/home1.png';
+            const detailParts = [
+              property.property_type,
+              property.rooms ? `${property.rooms} rooms` : null
+            ].filter((value): value is string => Boolean(value));
+            const details = detailParts.length ? ` - ${detailParts.join(' • ')}` : '';
+            return {
+              id: property.id,
+              image,
+              alt: `${property.listing_intent} listing${details}`
+            };
+          });
+        },
+        error: () => {
+          this.newlyAddedProperties = [];
+        }
+      });
   }
 }
