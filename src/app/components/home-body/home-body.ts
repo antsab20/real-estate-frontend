@@ -154,7 +154,7 @@ export class HomeBodyComponent implements OnInit {
 
   private loadNewProperties(offset: number, allowWrap = false): void {
     this.http
-      .get<NewPropertyApi[]>('/api/properties/new', {
+      .get<NewPropertyApi[]>('http://localhost:3000/api/properties/new', {
         params: {
           limit: this.newItemsPerPage.toString(),
           offset: offset.toString()
