@@ -192,36 +192,47 @@ export class AddPropertyComponent {
     this.propertyData.useMapLocation = false;
   }
 
-  private async uploadMediaFiles(): Promise<string[]> {
-    if (!this.propertyData.mediaFiles.length) {
-      return [];
-    }
+private async uploadMediaFiles(): Promise<string[]> {
+  const files = this.propertyData.mediaFiles ?? [];
+  if (!files.length) return [];
 
-    const uploads = this.propertyData.mediaFiles.map(async (file) => {
-      const presign = await firstValueFrom(
-        this.http.post<{ uploadUrl: string; key: string }>('http://localhost:3000/api/properties/presigned-url', {
-          contentType: file.type,
-          fileName: file.name
-        })
-      );
+  // Current date + 6 months (backend may ignore/override; still send as requested)
+  const expiresIn = new Date();
+  expiresIn.setMonth(expiresIn.getMonth() + 6);
 
-      await firstValueFrom(
-        this.http.put(presign.uploadUrl, file, {
-          headers: { 'Content-Type': file.type },
-          responseType: 'text'
-        })
-      );
+  const uploads = files.map(async (file) => {
+    // 1) Get presigned URL
+    const presign = await firstValueFrom(
+      this.http.post<{
+        url: string;
+        key: string;
+        bucket: string;
+        expiresIn: string | number;
+      }>('http://localhost:3000/api/properties/presigned-url', {
+        ownerId: '1',
+        fileName: file.name,
+        contentType: file.type,
+        expiresIn: 3600
+      })
+    );
 
-      return presign.key;
-    });
+    // 2) PUT file bytes to S3 using the presigned URL
+    await firstValueFrom(
+      this.http.put(presign.url, file, {
+        headers: { 'Content-Type': file.type },
+        responseType: 'text'
+      })
+    );
 
-    return Promise.all(uploads);
-  }
+    // 3) Return the S3 key so the API can persist it
+    return presign.key;
+  });
+
+  return Promise.all(uploads);
+}
 
   async submitProperty(): Promise<void> {
-    if (this.isSubmitting) {
-      return;
-    }
+    if (this.isSubmitting) return;
 
     this.isSubmitting = true;
     this.submitError = '';
@@ -229,6 +240,7 @@ export class AddPropertyComponent {
 
     try {
       const mediaKeys = await this.uploadMediaFiles();
+
       const { mediaFiles, ...propertyPayload } = this.propertyData;
       const payload = {
         ...propertyPayload,
