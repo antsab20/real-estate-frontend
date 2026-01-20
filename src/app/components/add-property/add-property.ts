@@ -200,7 +200,8 @@ export class AddPropertyComponent {
     const uploads = this.propertyData.mediaFiles.map(async (file) => {
       const presign = await firstValueFrom(
         this.http.post<{ uploadUrl: string; key: string }>('http://localhost:3000/api/properties/presigned-url', {
-          contentType: file.type
+          contentType: file.type,
+          fileName: file.name
         })
       );
 
