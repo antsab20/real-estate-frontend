@@ -254,6 +254,32 @@
   color: #64748b;
 }
 
+.upload-summary {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.upload-summary p {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.upload-summary ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #475569;
+  display: grid;
+  gap: 4px;
+}
+
+.upload-summary li {
+  word-break: break-word;
+}
+
 .btn {
   border: none;
   cursor: pointer;

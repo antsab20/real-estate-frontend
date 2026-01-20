@@ -475,6 +475,12 @@
             />
             <label class="btn btn-primary" for="property-media">Select files</label>
           </div>
+          <div class="upload-summary" *ngIf="propertyData.mediaFiles.length">
+            <p>Selected files</p>
+            <ul>
+              <li *ngFor="let file of propertyData.mediaFiles">{{ file.name }}</li>
+            </ul>
+          </div>
         </section>
 
         <section class="panel panel--contact">
