@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import * as maplibregl from 'maplibre-gl';
 
 @Component({
@@ -77,12 +78,18 @@ export class AddPropertyComponent {
     contactAgency: ''
   };
 
+  isSubmitting = false;
+  submitError = '';
+  submitSuccess = false;
+
   isMapPickerOpen = false;
   private mapPicker?: maplibregl.Map;
   private mapMarker?: maplibregl.Marker;
   private selectedLocation?: maplibregl.LngLat;
 
   @ViewChild('mapPickerCanvas') mapPickerCanvas?: ElementRef<HTMLDivElement>;
+
+  constructor(private http: HttpClient) {}
 
   setListingIntent(intent: string): void {
     this.propertyData.listingIntent = intent;
@@ -182,5 +189,36 @@ export class AddPropertyComponent {
 
   switchToManualLocation(): void {
     this.propertyData.useMapLocation = false;
+  }
+
+  submitProperty(): void {
+    if (this.isSubmitting) {
+      return;
+    }
+
+    this.isSubmitting = true;
+    this.submitError = '';
+    this.submitSuccess = false;
+
+    const payload = {
+      ...this.propertyData,
+      mediaFiles: this.propertyData.mediaFiles.map((file) => ({
+        name: file.name,
+        size: file.size,
+        type: file.type
+      }))
+    };
+
+    this.http.post('/api/properties', payload).subscribe({
+      next: () => {
+        this.isSubmitting = false;
+        this.submitSuccess = true;
+      },
+      error: (error) => {
+        console.error('Failed to submit property listing', error);
+        this.isSubmitting = false;
+        this.submitError = 'Unable to save the property listing. Please try again.';
+      }
+    });
   }
 }

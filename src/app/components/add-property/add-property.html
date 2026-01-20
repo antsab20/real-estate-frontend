@@ -520,9 +520,13 @@
             </label>
           </div>
           <div class="cta-row">
-            <button class="btn btn-primary" type="button">Continue</button>
-            <span class="helper">You can save and finish later.</span>
+            <button class="btn btn-primary" type="button" (click)="submitProperty()" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Saving...' : 'Continue' }}
+            </button>
+            <span class="helper" *ngIf="!submitSuccess">You can save and finish later.</span>
+            <span class="helper helper--success" *ngIf="submitSuccess">Listing saved! We'll move you to the next step.</span>
           </div>
+          <p class="form-error" *ngIf="submitError">{{ submitError }}</p>
         </section>
       </form>
     </div>
