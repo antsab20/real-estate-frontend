@@ -2,6 +2,7 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import * as maplibregl from 'maplibre-gl';
 
 @Component({
@@ -191,7 +192,32 @@ export class AddPropertyComponent {
     this.propertyData.useMapLocation = false;
   }
 
-  submitProperty(): void {
+  private async uploadMediaFiles(): Promise<string[]> {
+    if (!this.propertyData.mediaFiles.length) {
+      return [];
+    }
+
+    const uploads = this.propertyData.mediaFiles.map(async (file) => {
+      const presign = await firstValueFrom(
+        this.http.post<{ uploadUrl: string; key: string }>('http://localhost:3000/api/uploads/presign', {
+          contentType: file.type
+        })
+      );
+
+      await firstValueFrom(
+        this.http.put(presign.uploadUrl, file, {
+          headers: { 'Content-Type': file.type },
+          responseType: 'text'
+        })
+      );
+
+      return presign.key;
+    });
+
+    return Promise.all(uploads);
+  }
+
+  async submitProperty(): Promise<void> {
     if (this.isSubmitting) {
       return;
     }
@@ -200,25 +226,21 @@ export class AddPropertyComponent {
     this.submitError = '';
     this.submitSuccess = false;
 
-    const payload = {
-      ...this.propertyData,
-      mediaFiles: this.propertyData.mediaFiles.map((file) => ({
-        name: file.name,
-        size: file.size,
-        type: file.type
-      }))
-    };
+    try {
+      const mediaKeys = await this.uploadMediaFiles();
+      const { mediaFiles, ...propertyPayload } = this.propertyData;
+      const payload = {
+        ...propertyPayload,
+        mediaKeys
+      };
 
-    this.http.post('http://localhost:3000/api/properties', payload).subscribe({
-      next: () => {
-        this.isSubmitting = false;
-        this.submitSuccess = true;
-      },
-      error: (error) => {
-        console.error('Failed to submit property listing', error);
-        this.isSubmitting = false;
-        this.submitError = 'Unable to save the property listing. Please try again.';
-      }
-    });
+      await firstValueFrom(this.http.post('http://localhost:3000/api/properties', payload));
+      this.submitSuccess = true;
+    } catch (error) {
+      console.error('Failed to submit property listing', error);
+      this.submitError = 'Unable to save the property listing. Please try again.';
+    } finally {
+      this.isSubmitting = false;
+    }
   }
 }
