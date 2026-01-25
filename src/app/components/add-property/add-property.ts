@@ -176,7 +176,14 @@ export class AddPropertyComponent implements OnDestroy {
     const lat = Number(this.propertyData.latitude);
     const lng = Number(this.propertyData.longitude);
 
-    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    const hasValidCoords =
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      Math.abs(lat) <= 90 &&
+      Math.abs(lng) <= 180 &&
+      !(lat === 0 && lng === 0);
+
+    if (hasValidCoords) {
       return [lng, lat];
     }
 
