@@ -27,13 +27,6 @@
   background: linear-gradient(120deg, rgba(9, 20, 40, 0.7), rgba(9, 20, 40, 0.2));
 }
 
-.body-wrapper.is-searching .hero {
-  opacity: 0;
-  transform: translateY(-16px);
-  max-height: 0;
-  margin: 0 auto;
-  pointer-events: none;
-}
 
 .top-properties {
   max-width: min(100%, calc(var(--app-max-width) + 160px));
@@ -423,62 +416,6 @@
     font-size: 13px;
   }
 
-  .panel {
-    height: clamp(560px, 68vh, 760px);
-    min-height: clamp(480px, 60vh, 660px);
-    max-height: 80vh;
-  }
-}
-
-.body-container {
-  max-width: var(--app-max-width);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--app-section-gap);
-  align-items: stretch;
-  opacity: 0;
-  transform: translateY(20px);
-  max-height: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.5s ease;
-}
-
-.body-container--active {
-  opacity: 1;
-  transform: translateY(0);
-  max-height: 2000px;
-  pointer-events: auto;
-  transition-delay: 0.15s;
-}
-
-.panel {
-  background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  height: clamp(520px, 62vh, 700px);
-  min-height: clamp(440px, 55vh, 620px);
-  max-height: 74vh;
-  box-shadow: 0 22px 38px rgba(15, 23, 42, 0.12);
-  overflow: hidden;
-  border: 1px solid rgba(47, 102, 201, 0.12);
-  backdrop-filter: blur(12px);
-}
-
-.panel-content {
-  flex: 1;
-  position: relative;
-  height: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.chat-panel,
-.map-panel {
-  min-width: 0;
 }
 
 @media (max-width: 1024px) {
@@ -498,15 +435,6 @@
     grid-template-columns: 1fr;
   }
 
-  .body-container {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    height: clamp(520px, 68vh, 660px);
-    min-height: clamp(420px, 60vh, 560px);
-    max-height: 76vh;
-  }
 }
 
 @media (max-width: 640px) {
@@ -535,10 +463,4 @@
     align-items: stretch;
   }
 
-  .panel {
-    border-radius: 14px;
-    height: clamp(480px, 70vh, 600px);
-    min-height: clamp(380px, 65vh, 520px);
-    max-height: 78vh;
-  }
 }
