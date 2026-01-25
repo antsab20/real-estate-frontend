@@ -1,6 +1,8 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { ChatComponent } from '../chat/chat';
 import { MapComponent } from '../map/map';
 
@@ -25,6 +27,7 @@ type PropertyCard = {
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     ChatComponent,
     MapComponent
   ],
@@ -40,8 +43,8 @@ export class HomeBodyComponent implements OnInit {
   itemsPerRow = 4;
   itemsPerPage = 4;
   newItemsPerPage = 8;
-  buyPriceRanges = ['Any price', '$250k - $500k', '$500k - $1M', '$1M+'];
-  rentPriceRanges = ['Any rent', '$1k - $2k', '$2k - $3.5k', '$3.5k+'];
+  searchLocation = 'Bucharest';
+  propertyType = 'Apartment';
 
   topProperties: PropertyCard[] = [
     { id: 1, image: '/homes/home1.png', alt: 'Modern living room' },
@@ -56,7 +59,10 @@ export class HomeBodyComponent implements OnInit {
 
   newlyAddedProperties: PropertyCard[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {}
 
   get visibleTopProperties() {
     return this.topProperties.slice(
@@ -69,12 +75,13 @@ export class HomeBodyComponent implements OnInit {
     return this.newlyAddedProperties;
   }
 
-  get activePriceRanges() {
-    return this.searchMode === 'buy' ? this.buyPriceRanges : this.rentPriceRanges;
-  }
-
   startSearching(): void {
-    this.isSearching = true;
+    this.router.navigate(['/search'], {
+      queryParams: {
+        location: this.searchLocation,
+        propertyType: this.propertyType
+      }
+    });
   }
 
   ngOnInit(): void {
