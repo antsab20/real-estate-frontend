@@ -152,7 +152,7 @@ export class SearchBodyComponent {
 
   private fetchProperties(params: Params): void {
     this.http
-      .get<PropertyApi[]>('http://localhost:3000/api/properties', {
+      .get<PropertyApi[]>('http://localhost:3000/api/properties/search', {
         params
       })
       .subscribe({
