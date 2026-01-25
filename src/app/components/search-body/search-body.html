@@ -1,28 +1,130 @@
 <section class="search-wrapper">
-  <header class="search-header">
-    <div>
-      <p class="search-header__eyebrow">Search session</p>
-      <h1 class="search-header__title">Map & chat results</h1>
+  <header class="search-controls">
+    <div class="search-controls__intro">
+      <p class="search-controls__eyebrow">Search results</p>
+      <h1 class="search-controls__title">Find the right home</h1>
+      <p class="search-controls__count">
+        {{ filteredProperties.length }} listings matching your filters
+      </p>
     </div>
 
-    <div class="search-header__params" *ngIf="searchParams.length">
-      <span class="param-pill" *ngFor="let param of searchParams">
-        {{ param.label }}: <strong>{{ param.value }}</strong>
-      </span>
-    </div>
+    <form class="filter-bar" (submit)="$event.preventDefault()">
+      <label class="filter-field">
+        <span>Intent</span>
+        <select
+          name="actionType"
+          [(ngModel)]="filters.actionType"
+          (ngModelChange)="updateQueryParams()"
+        >
+          <option *ngFor="let action of actionTypes" [value]="action.value">
+            {{ action.label }}
+          </option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>Location</span>
+        <input
+          type="search"
+          name="location"
+          placeholder="City or district"
+          [(ngModel)]="filters.location"
+          (ngModelChange)="updateQueryParams()"
+        />
+      </label>
+
+      <label class="filter-field">
+        <span>Property type</span>
+        <select
+          name="propertyType"
+          [(ngModel)]="filters.propertyType"
+          (ngModelChange)="updateQueryParams()"
+        >
+          <option value="">All types</option>
+          <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>Min price</span>
+        <input
+          type="number"
+          name="minPrice"
+          placeholder="0"
+          [(ngModel)]="filters.minPrice"
+          (ngModelChange)="updateQueryParams()"
+        />
+      </label>
+
+      <label class="filter-field">
+        <span>Max price</span>
+        <input
+          type="number"
+          name="maxPrice"
+          placeholder="Any"
+          [(ngModel)]="filters.maxPrice"
+          (ngModelChange)="updateQueryParams()"
+        />
+      </label>
+
+      <label class="filter-field">
+        <span>Bedrooms</span>
+        <input
+          type="number"
+          name="bedrooms"
+          min="0"
+          placeholder="Any"
+          [(ngModel)]="filters.bedrooms"
+          (ngModelChange)="updateQueryParams()"
+        />
+      </label>
+    </form>
   </header>
 
-  <div class="body-container">
-    <div class="panel chat-panel">
-      <div class="panel-content">
-        <app-chat></app-chat>
+  <div class="search-layout">
+    <div class="results-column">
+      <div class="results-list" *ngIf="filteredProperties.length; else emptyResults">
+        <article
+          class="result-card"
+          *ngFor="let property of filteredProperties; trackBy: trackByPropertyId"
+        >
+          <div class="result-card__image">
+            <img [src]="property.image" [alt]="property.title" loading="lazy" />
+            <span class="result-card__tag">{{ property.propertyType }}</span>
+          </div>
+          <div class="result-card__details">
+            <div class="result-card__meta">
+              <span>{{ property.location }}</span>
+              <span class="result-card__intent">
+                {{ property.actionType === 'BUY' ? 'For sale' : 'For rent' }}
+              </span>
+            </div>
+            <h2>{{ property.title }}</h2>
+            <p class="result-card__price">
+              {{ property.price | currency:'EUR':'symbol':'1.0-0' }}
+            </p>
+            <div class="result-card__features">
+              <span>{{ property.bedrooms }} bed</span>
+              <span>{{ property.bathrooms }} bath</span>
+            </div>
+          </div>
+        </article>
       </div>
+
+      <ng-template #emptyResults>
+        <div class="results-empty">
+          <h3>No listings match these filters</h3>
+          <p>Try loosening the price range or changing the property type.</p>
+        </div>
+      </ng-template>
     </div>
 
-    <div class="panel map-panel">
-      <div class="panel-content">
-        <app-map></app-map>
+    <aside class="map-column">
+      <div class="panel map-panel">
+        <div class="panel-content">
+          <app-map></app-map>
+        </div>
       </div>
-    </div>
+    </aside>
   </div>
 </section>
