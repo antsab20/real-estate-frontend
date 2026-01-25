@@ -406,7 +406,7 @@
           <div class="upload-summary" *ngIf="mediaPreviews.length">
             <p>Selected files</p>
             <div class="upload-preview-grid">
-              <div class="upload-preview-card" *ngFor="let preview of mediaPreviews">
+              <div class="upload-preview-card" *ngFor="let preview of mediaPreviews; let index = index">
                 <div class="upload-preview-thumb">
                   <img
                     *ngIf="isImageFile(preview.file)"
@@ -417,6 +417,14 @@
                 </div>
                 <div class="upload-preview-meta">
                   <span class="upload-preview-name">{{ preview.file.name }}</span>
+                  <button
+                    class="upload-preview-remove"
+                    type="button"
+                    (click)="removeMediaFile(index)"
+                    aria-label="Remove {{ preview.file.name }}"
+                  >
+                    Remove
+                  </button>
                 </div>
               </div>
             </div>

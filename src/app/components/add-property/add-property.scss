@@ -356,7 +356,10 @@
 .upload-preview-meta {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
+  flex: 1;
 }
 
 .upload-preview-name {
@@ -364,6 +367,25 @@
   font-weight: 600;
   color: #1e293b;
   word-break: break-word;
+}
+
+.upload-preview-remove {
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.upload-preview-remove:hover {
+  background: rgba(248, 250, 252, 0.9);
+  color: #0f172a;
+  border-color: rgba(71, 85, 105, 0.6);
 }
 
 .btn {
