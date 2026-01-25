@@ -76,12 +76,16 @@ export class HomeBodyComponent implements OnInit {
   }
 
   startSearching(): void {
-    this.router.navigate(['/search'], {
+    const actionType = this.searchMode === 'buy' ? 'BUY' : 'RENT';
+    const searchUrl = this.router.createUrlTree(['/search'], {
       queryParams: {
+        actionType,
         location: this.searchLocation,
         propertyType: this.propertyType
       }
     });
+
+    this.router.navigateByUrl(searchUrl);
   }
 
   ngOnInit(): void {
