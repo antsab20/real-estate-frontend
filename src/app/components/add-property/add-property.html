@@ -369,6 +369,9 @@
           <p class="panel__helper" *ngIf="propertyData.latitude && propertyData.longitude">
             Location selected. You can reopen the map to adjust the pin.
           </p>
+          <div class="map-shell map-shell--preview" *ngIf="propertyData.latitude && propertyData.longitude">
+            <div #mapPreviewCanvas class="map-shell__canvas map-shell__canvas--preview"></div>
+          </div>
         </section>
 
         <section class="panel">
