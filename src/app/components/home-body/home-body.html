@@ -1,5 +1,5 @@
-<section class="body-wrapper" [class.is-searching]="isSearching">
-  <div class="hero" [attr.aria-hidden]="isSearching">
+<section class="body-wrapper">
+  <div class="hero">
     <div class="hero__content">
       <p class="hero__eyebrow">Find your place</p>
       <h1 class="hero__title">Discover homes that match your lifestyle.</h1>
@@ -162,17 +162,4 @@
     </div>
   </div>
 
-  <div class="body-container" [class.body-container--active]="isSearching" [attr.aria-hidden]="!isSearching">
-    <div class="panel chat-panel">
-      <div class="panel-content">
-        <app-chat></app-chat>
-      </div>
-    </div>
-
-    <div class="panel map-panel">
-      <div class="panel-content">
-        <app-map></app-map>
-      </div>
-    </div>
-  </div>
 </section>

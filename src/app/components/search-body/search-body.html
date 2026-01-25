@@ -1,0 +1,28 @@
+<section class="search-wrapper">
+  <header class="search-header">
+    <div>
+      <p class="search-header__eyebrow">Search session</p>
+      <h1 class="search-header__title">Map & chat results</h1>
+    </div>
+
+    <div class="search-header__params" *ngIf="searchParams.length">
+      <span class="param-pill" *ngFor="let param of searchParams">
+        {{ param.label }}: <strong>{{ param.value }}</strong>
+      </span>
+    </div>
+  </header>
+
+  <div class="body-container">
+    <div class="panel chat-panel">
+      <div class="panel-content">
+        <app-chat></app-chat>
+      </div>
+    </div>
+
+    <div class="panel map-panel">
+      <div class="panel-content">
+        <app-map></app-map>
+      </div>
+    </div>
+  </div>
+</section>

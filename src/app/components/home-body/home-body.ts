@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { ChatComponent } from '../chat/chat';
-import { MapComponent } from '../map/map';
 
 type NewPropertyApi = {
   id: number;
@@ -27,15 +25,12 @@ type PropertyCard = {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
-    ChatComponent,
-    MapComponent
+    FormsModule
   ],
   templateUrl: './home-body.html',
   styleUrls: ['./home-body.scss'],
 })
 export class HomeBodyComponent implements OnInit {
-  isSearching = false;
   searchMode: 'buy' | 'rent' = 'buy';
   selectedImage: { image: string; alt: string } | null = null;
   currentStartIndex = 0;

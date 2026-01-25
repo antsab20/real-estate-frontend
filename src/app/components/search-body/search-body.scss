@@ -1,0 +1,113 @@
+.search-wrapper {
+  background-color: #f5f6fa;
+  padding: clamp(18px, 3.5vw, 44px) var(--app-side-padding) 40px;
+  min-height: 0;
+}
+
+.search-header {
+  max-width: min(100%, calc(var(--app-max-width) + 160px));
+  margin: 0 auto clamp(24px, 3.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-header__eyebrow {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c6b80;
+}
+
+.search-header__title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 32px);
+  color: #1d2a3b;
+}
+
+.search-header__params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.param-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(47, 102, 201, 0.08);
+  border: 1px solid rgba(47, 102, 201, 0.15);
+  color: #1d2a3b;
+  font-size: 13px;
+  font-weight: 500;
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.body-container {
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-section-gap);
+  align-items: stretch;
+}
+
+.panel {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: clamp(520px, 62vh, 700px);
+  min-height: clamp(440px, 55vh, 620px);
+  max-height: 74vh;
+  box-shadow: 0 22px 38px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  border: 1px solid rgba(47, 102, 201, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.panel-content {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chat-panel,
+.map-panel {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .body-container {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    height: clamp(520px, 68vh, 660px);
+    min-height: clamp(420px, 60vh, 560px);
+    max-height: 76vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .search-wrapper {
+    padding: 20px var(--app-side-padding) 36px;
+  }
+
+  .panel {
+    border-radius: 14px;
+    height: clamp(480px, 70vh, 600px);
+    min-height: clamp(380px, 65vh, 520px);
+    max-height: 78vh;
+  }
+}
