@@ -30,39 +30,27 @@
         </button>
       </div>
 
-      <form class="search-panel" (submit)="$event.preventDefault()">
+      <form class="search-panel" (ngSubmit)="startSearching()">
         <label class="search-field">
           <span>Location</span>
-          <input type="text" placeholder="City, neighborhood, or ZIP" value="Bucharest" />
+          <input
+            type="text"
+            name="location"
+            placeholder="City, neighborhood, or ZIP"
+            [(ngModel)]="searchLocation"
+          />
         </label>
         <label class="search-field">
-          <span>{{ searchMode === 'buy' ? 'Price Range' : 'Monthly Rent' }}</span>
-          <select>
-            <option *ngFor="let range of activePriceRanges">{{ range }}</option>
-          </select>
-        </label>
-        <label class="search-field">
-          <span>Beds</span>
-          <select>
-            <option>Any</option>
-            <option>1+</option>
-            <option>2+</option>
-            <option>3+</option>
-            <option>4+</option>
-          </select>
-        </label>
-        <label class="search-field">
-          <span>Home Type</span>
-          <select>
-            <option>All types</option>
-            <option>House</option>
-            <option>Townhome</option>
-            <option>Condo</option>
-            <option>Multi-family</option>
+          <span>Property type</span>
+          <select name="propertyType" [(ngModel)]="propertyType">
+            <option>Apartment</option>
+            <option>Home</option>
+            <option>Land</option>
+            <option>Commercial Space</option>
           </select>
         </label>
         <div class="search-actions">
-          <button class="action-btn action-btn--primary" type="button" (click)="startSearching()">
+          <button class="action-btn action-btn--primary" type="submit">
             Start Search
           </button>
         </div>
