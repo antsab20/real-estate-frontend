@@ -393,7 +393,7 @@
 }
 
 .map-modal__content {
-  width: min(640px, 100%);
+  width: min(760px, 100%);
   background: #ffffff;
   border-radius: 24px;
   padding: 24px;
@@ -436,7 +436,7 @@
 }
 
 .map-shell--picker {
-  min-height: 280px;
+  min-height: 360px;
   cursor: crosshair;
 }
 
@@ -485,90 +485,6 @@
 .map-fab__divider {
   height: 1px;
   background: rgba(28, 55, 96, 0.14);
-}
-
-.map-legend {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  display: grid;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(28, 55, 96, 0.14);
-  box-shadow: 0 12px 28px rgba(19, 38, 66, 0.14);
-  backdrop-filter: blur(6px);
-  font-size: 12px;
-  color: #5c6b80;
-}
-
-.map-legend__row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
-}
-
-.dot--bad { background: #ff6b6b; }
-.dot--mid { background: #facc15; }
-.dot--good { background: #22c55e; }
-
-.map-pins {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.pin {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
-  animation: floatPin 3s ease-in-out infinite;
-}
-
-.pin:nth-child(2) { animation-delay: 0.4s; }
-.pin:nth-child(3) { animation-delay: 0.8s; }
-.pin:nth-child(4) { animation-delay: 1.2s; }
-
-.pin__bubble {
-  width: 54px;
-  height: 54px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(28, 55, 96, 0.2);
-
-  svg {
-    width: 26px;
-    height: 26px;
-  }
-}
-
-.pin--home { color: #e74c3c; }
-.pin--money { color: #e74c3c; }
-.pin--poi { color: #2c3e50; }
-
-.pin--a { left: 40%; top: 35%; }
-.pin--b { left: 60%; top: 30%; }
-.pin--c { left: 80%; top: 52%; }
-.pin--d { left: 52%; top: 58%; }
-
-@keyframes floatPin {
-  0%,
-  100% {
-    transform: translate(-50%, -100%) translateY(0);
-  }
-  50% {
-    transform: translate(-50%, -100%) translateY(-6px);
-  }
 }
 
 .map-modal__actions {
