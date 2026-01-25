@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MapComponent } from '../map/map';
 
@@ -17,6 +18,23 @@ interface PropertyListing {
   actionType: 'BUY' | 'RENT';
 }
 
+interface PropertyApi {
+  id: string;
+  title?: string;
+  location?: string;
+  address?: string;
+  city?: string;
+  desired_price?: number;
+  price?: number;
+  bedrooms?: number;
+  bathrooms?: number;
+  media_files?: string[];
+  property_type?: string;
+  propertyType?: string;
+  listing_intent?: string;
+  actionType?: 'BUY' | 'RENT' | string;
+}
+
 @Component({
   selector: 'app-search-body',
   standalone: true,
@@ -27,6 +45,7 @@ interface PropertyListing {
 export class SearchBodyComponent {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private http = inject(HttpClient);
   private destroyRef = inject(DestroyRef);
 
   filters = {
@@ -45,107 +64,19 @@ export class SearchBodyComponent {
 
   propertyTypes = ['Apartment', 'House', 'Townhouse', 'Villa', 'Studio'];
 
-  properties: PropertyListing[] = [
-    {
-      id: 'listing-1',
-      title: 'Sunlit marina apartment',
-      location: 'Barceloneta, Barcelona',
-      price: 420000,
-      bedrooms: 2,
-      bathrooms: 2,
-      image: '/homes/home1.png',
-      propertyType: 'Apartment',
-      actionType: 'BUY'
-    },
-    {
-      id: 'listing-2',
-      title: 'Modern courtyard loft',
-      location: 'Eixample, Barcelona',
-      price: 1850,
-      bedrooms: 1,
-      bathrooms: 1,
-      image: '/homes/home2.png',
-      propertyType: 'Studio',
-      actionType: 'RENT'
-    },
-    {
-      id: 'listing-3',
-      title: 'Panoramic city penthouse',
-      location: 'Gràcia, Barcelona',
-      price: 685000,
-      bedrooms: 3,
-      bathrooms: 2,
-      image: '/homes/home3.png',
-      propertyType: 'Apartment',
-      actionType: 'BUY'
-    },
-    {
-      id: 'listing-4',
-      title: 'Garden terrace home',
-      location: 'Sant Gervasi, Barcelona',
-      price: 3200,
-      bedrooms: 3,
-      bathrooms: 2,
-      image: '/homes/home4.png',
-      propertyType: 'Townhouse',
-      actionType: 'RENT'
-    },
-    {
-      id: 'listing-5',
-      title: 'Sea breeze villa',
-      location: 'Sarria, Barcelona',
-      price: 1250000,
-      bedrooms: 4,
-      bathrooms: 3,
-      image: '/homes/home5.png',
-      propertyType: 'Villa',
-      actionType: 'BUY'
-    },
-    {
-      id: 'listing-6',
-      title: 'Rooftop artist studio',
-      location: 'El Born, Barcelona',
-      price: 1400,
-      bedrooms: 1,
-      bathrooms: 1,
-      image: '/homes/home6.png',
-      propertyType: 'Studio',
-      actionType: 'RENT'
-    },
-    {
-      id: 'listing-7',
-      title: 'Family-ready house',
-      location: 'Sant Andreu, Barcelona',
-      price: 740000,
-      bedrooms: 4,
-      bathrooms: 3,
-      image: '/homes/home7.png',
-      propertyType: 'House',
-      actionType: 'BUY'
-    },
-    {
-      id: 'listing-8',
-      title: 'Cozy city apartment',
-      location: 'Poble-sec, Barcelona',
-      price: 2100,
-      bedrooms: 2,
-      bathrooms: 2,
-      image: '/homes/home8.png',
-      propertyType: 'Apartment',
-      actionType: 'RENT'
-    }
-  ];
+  properties: PropertyListing[] = [];
 
   constructor() {
-    this.route.queryParamMap
+    this.route.queryParams
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((params) => {
-        this.filters.actionType = (params.get('actionType') as 'BUY' | 'RENT') ?? 'BUY';
-        this.filters.location = params.get('location') ?? '';
-        this.filters.propertyType = params.get('propertyType') ?? '';
-        this.filters.minPrice = this.parseNumberParam(params.get('minPrice'));
-        this.filters.maxPrice = this.parseNumberParam(params.get('maxPrice'));
-        this.filters.bedrooms = this.parseNumberParam(params.get('bedrooms'));
+        this.filters.actionType = (params['actionType'] as 'BUY' | 'RENT') ?? 'BUY';
+        this.filters.location = params['location'] ?? '';
+        this.filters.propertyType = params['propertyType'] ?? '';
+        this.filters.minPrice = this.parseNumberParam(params['minPrice'] ?? null);
+        this.filters.maxPrice = this.parseNumberParam(params['maxPrice'] ?? null);
+        this.filters.bedrooms = this.parseNumberParam(params['bedrooms'] ?? null);
+        this.fetchProperties(params);
       });
   }
 
@@ -217,5 +148,41 @@ export class SearchBodyComponent {
     }
     const parsed = Number(value);
     return Number.isNaN(parsed) ? null : parsed;
+  }
+
+  private fetchProperties(params: Params): void {
+    this.http
+      .get<PropertyApi[]>('http://localhost:3000/api/properties', {
+        params
+      })
+      .subscribe({
+        next: (rows) => {
+          this.properties = rows.map((property) => {
+            const location = property.location ?? property.address ?? property.city ?? 'Barcelona';
+            const propertyType = property.property_type ?? property.propertyType ?? 'Home';
+            const actionTypeRaw = (property.listing_intent ?? property.actionType ?? 'BUY').toString();
+            const actionType = actionTypeRaw.toUpperCase() === 'RENT' ? 'RENT' : 'BUY';
+            const price = property.desired_price ?? property.price ?? 0;
+            const image = property.media_files?.[0] ?? '/homes/home1.png';
+            const title =
+              property.title ?? `${propertyType} in ${location}`;
+
+            return {
+              id: property.id,
+              title,
+              location,
+              price,
+              bedrooms: property.bedrooms ?? 0,
+              bathrooms: property.bathrooms ?? 0,
+              image,
+              propertyType,
+              actionType
+            };
+          });
+        },
+        error: () => {
+          this.properties = [];
+        }
+      });
   }
 }
