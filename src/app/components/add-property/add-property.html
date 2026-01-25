@@ -407,13 +407,16 @@
             <p>Selected files</p>
             <div class="upload-preview-grid">
               <div class="upload-preview-card" *ngFor="let preview of mediaPreviews">
-                <img
-                  *ngIf="isImageFile(preview.file)"
-                  [src]="preview.url"
-                  [alt]="preview.file.name"
-                />
-                <div class="upload-preview-fallback" *ngIf="!isImageFile(preview.file)">
-                  <span>{{ preview.file.name }}</span>
+                <div class="upload-preview-thumb">
+                  <img
+                    *ngIf="isImageFile(preview.file)"
+                    [src]="preview.url"
+                    [alt]="preview.file.name"
+                  />
+                  <div class="upload-preview-fallback" *ngIf="!isImageFile(preview.file)">No preview</div>
+                </div>
+                <div class="upload-preview-meta">
+                  <span class="upload-preview-name">{{ preview.file.name }}</span>
                 </div>
               </div>
             </div>
