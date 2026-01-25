@@ -70,6 +70,7 @@
               class="chip"
               type="button"
               [class.chip--active]="propertyData.propertyType === 'Apartment'"
+              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Apartment'"
               (click)="setPropertyType('Apartment')"
             >
               Apartment
@@ -78,6 +79,7 @@
               class="chip"
               type="button"
               [class.chip--active]="propertyData.propertyType === 'House'"
+              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'House'"
               (click)="setPropertyType('House')"
             >
               House
@@ -86,6 +88,7 @@
               class="chip"
               type="button"
               [class.chip--active]="propertyData.propertyType === 'Commercial Space'"
+              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Commercial Space'"
               (click)="setPropertyType('Commercial Space')"
             >
               Commercial Space
@@ -94,63 +97,64 @@
               class="chip"
               type="button"
               [class.chip--active]="propertyData.propertyType === 'Land'"
+              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Land'"
               (click)="setPropertyType('Land')"
             >
               Land
             </button>
           </div>
-          <ng-container *ngIf="propertyData.propertyType === 'Land'; else nonLandFields">
-            <div class="field-row">
-              <label class="field">
-                <span>Type of land</span>
-                <select name="landType" [(ngModel)]="propertyData.landType">
-                  <option value="" disabled>Select type</option>
-                  <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
-                </select>
-              </label>
-              <label class="field">
-                <span>Land classification</span>
-                <select name="landClassification" [(ngModel)]="propertyData.landClassification">
-                  <option value="" disabled>Select classification</option>
-                  <option *ngFor="let classification of landClassifications" [value]="classification">
-                    {{ classification }}
-                  </option>
-                </select>
-              </label>
+          <div class="property-details" [ngSwitch]="propertyData.propertyType">
+            <div *ngSwitchCase="'Land'" class="property-details__grid">
+              <div class="property-details__column">
+                <label class="field">
+                  <span>Type of land</span>
+                  <select name="landType" [(ngModel)]="propertyData.landType">
+                    <option value="" disabled>Select type</option>
+                    <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Land classification</span>
+                  <select name="landClassification" [(ngModel)]="propertyData.landClassification">
+                    <option value="" disabled>Select classification</option>
+                    <option *ngFor="let classification of landClassifications" [value]="classification">
+                      {{ classification }}
+                    </option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Land size (mp)</span>
+                  <input
+                    type="number"
+                    name="landSquareMeters"
+                    placeholder="3200"
+                    [(ngModel)]="propertyData.landSquareMeters"
+                  />
+                </label>
+              </div>
+              <div class="property-details__column">
+                <label class="field">
+                  <span>Front stradal (m)</span>
+                  <input
+                    type="number"
+                    name="landFrontage"
+                    placeholder="18"
+                    [(ngModel)]="propertyData.landFrontage"
+                  />
+                </label>
+                <label class="field field--price">
+                  <span>Price</span>
+                  <input
+                    type="text"
+                    name="desiredPrice"
+                    placeholder="$485,000"
+                    [(ngModel)]="propertyData.desiredPrice"
+                  />
+                </label>
+              </div>
             </div>
-            <div class="field-row field-row--compact">
-              <label class="field">
-                <span>Land size (mp)</span>
-                <input
-                  type="number"
-                  name="landSquareMeters"
-                  placeholder="3200"
-                  [(ngModel)]="propertyData.landSquareMeters"
-                />
-              </label>
-              <label class="field">
-                <span>Front stradal (m)</span>
-                <input
-                  type="number"
-                  name="landFrontage"
-                  placeholder="18"
-                  [(ngModel)]="propertyData.landFrontage"
-                />
-              </label>
-              <label class="field">
-                <span>Price</span>
-                <input
-                  type="text"
-                  name="desiredPrice"
-                  placeholder="$485,000"
-                  [(ngModel)]="propertyData.desiredPrice"
-                />
-              </label>
-            </div>
-          </ng-container>
-          <ng-template #nonLandFields>
-            <ng-container *ngIf="propertyData.propertyType === 'Commercial Space'; else standardFields">
-              <div class="field-row field-row--compact">
+            <div *ngSwitchCase="'Commercial Space'" class="property-details__grid">
+              <div class="property-details__column">
                 <label class="field">
                   <span>Category</span>
                   <select name="commercialCategory" [(ngModel)]="propertyData.commercialCategory">
@@ -167,7 +171,9 @@
                     [(ngModel)]="propertyData.squareFeet"
                   />
                 </label>
-                <label class="field">
+              </div>
+              <div class="property-details__column">
+                <label class="field field--price">
                   <span>Price</span>
                   <input
                     type="text"
@@ -177,192 +183,195 @@
                   />
                 </label>
               </div>
-            </ng-container>
-            <ng-template #standardFields>
-              <ng-container *ngIf="propertyData.propertyType !== 'House'; else houseFields">
-                <div class="field-row field-row--compact">
+            </div>
+            <div *ngSwitchCase="'House'" class="property-details__grid">
+              <div class="property-details__column">
+                <label class="field">
+                  <span>Bedrooms</span>
+                  <input
+                    type="number"
+                    name="bedrooms"
+                    placeholder="4"
+                    step="1"
+                    min="0"
+                    [(ngModel)]="propertyData.bedrooms"
+                  />
+                </label>
+                <label class="field">
+                  <span>Bathrooms</span>
+                  <input
+                    type="number"
+                    name="bathrooms"
+                    placeholder="2"
+                    step="1"
+                    min="0"
+                    [(ngModel)]="propertyData.bathrooms"
+                  />
+                </label>
+                <div class="field-group">
                   <label class="field">
-                    <span>Bedrooms</span>
+                    <span>House size (sqm)</span>
                     <input
                       type="number"
-                      name="bedrooms"
-                      placeholder="2"
-                      [(ngModel)]="propertyData.bedrooms"
+                      name="houseSquareMeters"
+                      placeholder="180"
+                      [(ngModel)]="propertyData.houseSquareMeters"
                     />
                   </label>
                   <label class="field">
-                    <span>Bathrooms</span>
+                    <span>Land size (sqm)</span>
                     <input
                       type="number"
-                      name="bathrooms"
-                      placeholder="2"
-                      [(ngModel)]="propertyData.bathrooms"
-                    />
-                  </label>
-                  <label class="field">
-                    <span>Square feet</span>
-                    <input
-                      type="number"
-                      name="squareFeet"
-                      placeholder="1,250"
-                      [(ngModel)]="propertyData.squareFeet"
+                      name="landSquareMeters"
+                      placeholder="320"
+                      [(ngModel)]="propertyData.landSquareMeters"
                     />
                   </label>
                 </div>
-                <div class="field-row">
-                  <label class="field">
-                    <span>Price</span>
-                    <input
-                      type="text"
-                      name="desiredPrice"
-                      placeholder="$485,000"
-                      [(ngModel)]="propertyData.desiredPrice"
-                    />
-                  </label>
-                </div>
-                <div class="field-row">
-                  <label class="field">
-                    <span>Compartmentalization</span>
-                    <select name="compartmentalization" [(ngModel)]="propertyData.compartmentalization">
-                      <option value="" disabled>Select option</option>
-                      <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
-                        {{ compartmentalization }}
-                      </option>
-                    </select>
-                  </label>
-                  <label class="field">
-                    <span>Confort</span>
-                    <select name="confort" [(ngModel)]="propertyData.confort">
-                      <option value="" disabled>Select option</option>
-                      <option *ngFor="let confort of confortOptions" [value]="confort">
-                        {{ confort }}
-                      </option>
-                    </select>
-                  </label>
-                  <label class="field">
-                    <span>Level</span>
-                    <select name="level" [(ngModel)]="propertyData.level">
-                      <option value="" disabled>Select option</option>
-                      <option *ngFor="let level of levelOptions" [value]="level">
-                        {{ level }}
-                      </option>
-                    </select>
-                  </label>
-                </div>
-                <div class="field-row">
-                  <label class="field">
-                    <span>Construction year</span>
-                    <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
-                      <option value="" disabled>Select option</option>
-                      <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
-                        {{ yearOption }}
-                      </option>
-                    </select>
-                  </label>
-                  <label class="field">
-                    <span>Property condition</span>
-                    <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
-                      <option value="" disabled>Select condition</option>
-                      <option value="Move-in ready">Move-in ready</option>
-                      <option value="Renovated">Renovated</option>
-                      <option value="Needs updates">Needs updates</option>
-                    </select>
-                  </label>
-                </div>
-              </ng-container>
-            </ng-template>
-          </ng-template>
-          <ng-template #houseFields>
-            <div class="field-row field-row--compact">
-              <label class="field">
-                <span>Number of rooms</span>
-                <input type="number" name="rooms" placeholder="4" [(ngModel)]="propertyData.rooms" />
-              </label>
-              <label class="field">
-                <span>Number of bathrooms</span>
-                <input type="number" name="bathrooms" placeholder="2" [(ngModel)]="propertyData.bathrooms" />
-              </label>
-              <label class="field">
-                <span>House size (sqm)</span>
-                <input
-                  type="number"
-                  name="houseSquareMeters"
-                  placeholder="180"
-                  [(ngModel)]="propertyData.houseSquareMeters"
-                />
-              </label>
-            </div>
-            <div class="field-row">
-              <label class="field">
-                <span>House type</span>
-                <select name="houseType" [(ngModel)]="propertyData.houseType">
-                  <option value="" disabled>Select type</option>
-                  <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
-                </select>
-              </label>
-              <label class="field">
-                <span>Land size (sqm)</span>
-                <input
-                  type="number"
-                  name="landSquareMeters"
-                  placeholder="320"
-                  [(ngModel)]="propertyData.landSquareMeters"
-                />
-              </label>
-              <label class="field">
-                <span>Price</span>
-                <input
-                  type="text"
-                  name="desiredPrice"
-                  placeholder="$485,000"
-                  [(ngModel)]="propertyData.desiredPrice"
-                />
-              </label>
-            </div>
-            <div class="field-row">
-              <label class="field">
-                <span>Construction year</span>
-                <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
-                  <option value="" disabled>Select option</option>
-                  <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
-                    {{ yearOption }}
-                  </option>
-                </select>
-              </label>
-              <label class="field">
-                <span>Number of levels above Parter</span>
-                <input
-                  type="number"
-                  name="levelsAboveParter"
-                  placeholder="2"
-                  [(ngModel)]="propertyData.levelsAboveParter"
-                />
-              </label>
-              <label class="field">
-                <span>Property condition</span>
-                <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
-                  <option value="" disabled>Select condition</option>
-                  <option value="Move-in ready">Move-in ready</option>
-                  <option value="Renovated">Renovated</option>
-                  <option value="Needs updates">Needs updates</option>
-                </select>
-              </label>
-            </div>
-            <div class="field">
-              <span>Subsol, Demisol, Mansarda</span>
-              <div class="feature-tags">
-                <button
-                  class="tag"
-                  type="button"
-                  *ngFor="let levelOption of houseLevelOptions"
-                  [class.tag--active]="propertyData.houseLevels.includes(levelOption)"
-                  (click)="toggleHouseLevel(levelOption)"
-                >
-                  {{ levelOption }}
-                </button>
+                <label class="field">
+                  <span>Construction year</span>
+                  <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
+                    <option value="" disabled>Select option</option>
+                    <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
+                      {{ yearOption }}
+                    </option>
+                  </select>
+                </label>
+              </div>
+              <div class="property-details__column">
+                <label class="field field--price">
+                  <span>Price</span>
+                  <input
+                    type="text"
+                    name="desiredPrice"
+                    placeholder="$485,000"
+                    [(ngModel)]="propertyData.desiredPrice"
+                  />
+                </label>
+                <label class="field">
+                  <span>House type</span>
+                  <select name="houseType" [(ngModel)]="propertyData.houseType">
+                    <option value="" disabled>Select type</option>
+                    <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">
+                    Number of levels above Parter
+                    <span class="field__tooltip" title="Parter refers to the ground floor level.">?</span>
+                  </span>
+                  <input
+                    type="number"
+                    name="levelsAboveParter"
+                    placeholder="2"
+                    step="1"
+                    min="0"
+                    [(ngModel)]="propertyData.levelsAboveParter"
+                  />
+                </label>
+                <label class="field">
+                  <span>Property condition</span>
+                  <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
+                    <option value="" disabled>Select condition</option>
+                    <option value="Move-in ready">Move-in ready</option>
+                    <option value="Renovated">Renovated</option>
+                    <option value="Needs updates">Needs updates</option>
+                  </select>
+                </label>
               </div>
             </div>
-          </ng-template>
+            <div *ngSwitchDefault class="property-details__grid">
+              <div class="property-details__column">
+                <label class="field">
+                  <span>Bedrooms</span>
+                  <input
+                    type="number"
+                    name="bedrooms"
+                    placeholder="2"
+                    step="1"
+                    min="0"
+                    [(ngModel)]="propertyData.bedrooms"
+                  />
+                </label>
+                <label class="field">
+                  <span>Bathrooms</span>
+                  <input
+                    type="number"
+                    name="bathrooms"
+                    placeholder="2"
+                    step="1"
+                    min="0"
+                    [(ngModel)]="propertyData.bathrooms"
+                  />
+                </label>
+                <label class="field">
+                  <span>Square feet</span>
+                  <input
+                    type="number"
+                    name="squareFeet"
+                    placeholder="1,250"
+                    [(ngModel)]="propertyData.squareFeet"
+                  />
+                </label>
+                <label class="field">
+                  <span>Construction year</span>
+                  <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
+                    <option value="" disabled>Select option</option>
+                    <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
+                      {{ yearOption }}
+                    </option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Level</span>
+                  <select name="level" [(ngModel)]="propertyData.level">
+                    <option value="" disabled>Select option</option>
+                    <option *ngFor="let level of levelOptions" [value]="level">
+                      {{ level }}
+                    </option>
+                  </select>
+                </label>
+              </div>
+              <div class="property-details__column">
+                <label class="field field--price">
+                  <span>Price</span>
+                  <input
+                    type="text"
+                    name="desiredPrice"
+                    placeholder="$485,000"
+                    [(ngModel)]="propertyData.desiredPrice"
+                  />
+                </label>
+                <label class="field">
+                  <span>Compartmentalization</span>
+                  <select name="compartmentalization" [(ngModel)]="propertyData.compartmentalization">
+                    <option value="" disabled>Select option</option>
+                    <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
+                      {{ compartmentalization }}
+                    </option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Comfort</span>
+                  <select name="confort" [(ngModel)]="propertyData.confort">
+                    <option value="" disabled>Select option</option>
+                    <option *ngFor="let confort of confortOptions" [value]="confort">
+                      {{ confort }}
+                    </option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Property condition</span>
+                  <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
+                    <option value="" disabled>Select condition</option>
+                    <option value="Move-in ready">Move-in ready</option>
+                    <option value="Renovated">Renovated</option>
+                    <option value="Needs updates">Needs updates</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section class="panel">
