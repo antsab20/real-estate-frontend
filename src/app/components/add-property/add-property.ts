@@ -118,8 +118,14 @@ export class AddPropertyComponent implements OnDestroy {
 
   onMediaSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.propertyData.mediaFiles = input.files ? Array.from(input.files) : [];
+    const newFiles = input.files ? Array.from(input.files) : [];
+    if (!newFiles.length) {
+      return;
+    }
+
+    this.propertyData.mediaFiles = [...this.propertyData.mediaFiles, ...newFiles];
     this.refreshMediaPreviews();
+    input.value = '';
   }
 
   isImageFile(file: File): boolean {
