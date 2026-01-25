@@ -127,7 +127,6 @@
                   <input
                     type="number"
                     name="landSquareMeters"
-                    placeholder="3200"
                     [(ngModel)]="propertyData.landSquareMeters"
                   />
                 </label>
@@ -138,11 +137,10 @@
                   <input
                     type="number"
                     name="landFrontage"
-                    placeholder="18"
                     [(ngModel)]="propertyData.landFrontage"
                   />
                 </label>
-                <label class="field field--price">
+                <label class="field">
                   <span>Price</span>
                   <input
                     type="text"
@@ -167,13 +165,12 @@
                   <input
                     type="number"
                     name="squareFeet"
-                    placeholder="1,250"
                     [(ngModel)]="propertyData.squareFeet"
                   />
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field field--price">
+                <label class="field">
                   <span>Price</span>
                   <input
                     type="text"
@@ -191,7 +188,6 @@
                   <input
                     type="number"
                     name="bedrooms"
-                    placeholder="4"
                     step="1"
                     min="0"
                     [(ngModel)]="propertyData.bedrooms"
@@ -202,32 +198,27 @@
                   <input
                     type="number"
                     name="bathrooms"
-                    placeholder="2"
                     step="1"
                     min="0"
                     [(ngModel)]="propertyData.bathrooms"
                   />
                 </label>
-                <div class="field-group">
-                  <label class="field">
-                    <span>House size (sqm)</span>
-                    <input
-                      type="number"
-                      name="houseSquareMeters"
-                      placeholder="180"
-                      [(ngModel)]="propertyData.houseSquareMeters"
-                    />
-                  </label>
-                  <label class="field">
-                    <span>Land size (sqm)</span>
-                    <input
-                      type="number"
-                      name="landSquareMeters"
-                      placeholder="320"
-                      [(ngModel)]="propertyData.landSquareMeters"
-                    />
-                  </label>
-                </div>
+                <label class="field">
+                  <span>House size (sqm)</span>
+                  <input
+                    type="number"
+                    name="houseSquareMeters"
+                    [(ngModel)]="propertyData.houseSquareMeters"
+                  />
+                </label>
+                <label class="field">
+                  <span>Land size (sqm)</span>
+                  <input
+                    type="number"
+                    name="landSquareMeters"
+                    [(ngModel)]="propertyData.landSquareMeters"
+                  />
+                </label>
                 <label class="field">
                   <span>Construction year</span>
                   <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
@@ -239,7 +230,7 @@
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field field--price">
+                <label class="field">
                   <span>Price</span>
                   <input
                     type="text"
@@ -256,14 +247,10 @@
                   </select>
                 </label>
                 <label class="field">
-                  <span class="field__label">
-                    Number of levels above Parter
-                    <span class="field__tooltip" title="Parter refers to the ground floor level.">?</span>
-                  </span>
+                  <span>Number of levels above Parter</span>
                   <input
                     type="number"
                     name="levelsAboveParter"
-                    placeholder="2"
                     step="1"
                     min="0"
                     [(ngModel)]="propertyData.levelsAboveParter"
@@ -287,7 +274,6 @@
                   <input
                     type="number"
                     name="bedrooms"
-                    placeholder="2"
                     step="1"
                     min="0"
                     [(ngModel)]="propertyData.bedrooms"
@@ -298,7 +284,6 @@
                   <input
                     type="number"
                     name="bathrooms"
-                    placeholder="2"
                     step="1"
                     min="0"
                     [(ngModel)]="propertyData.bathrooms"
@@ -309,7 +294,6 @@
                   <input
                     type="number"
                     name="squareFeet"
-                    placeholder="1,250"
                     [(ngModel)]="propertyData.squareFeet"
                   />
                 </label>
@@ -333,7 +317,7 @@
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field field--price">
+                <label class="field">
                   <span>Price</span>
                   <input
                     type="text"
