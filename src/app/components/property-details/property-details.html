@@ -6,14 +6,34 @@
       </div>
       <div class="property-details__thumbnails" *ngIf="images.length > 1">
         <button
-          class="thumbnail"
+          class="thumbnail-nav"
           type="button"
-          *ngFor="let image of images; let i = index"
-          [class.is-active]="i === selectedImageIndex"
-          (click)="selectImage(i)"
-          [attr.aria-label]="'View image ' + (i + 1)"
+          (click)="scrollThumbnails('prev')"
+          [disabled]="!canScrollPrev"
+          aria-label="Show previous images"
         >
-          <img [src]="image" [alt]="titleText + ' thumbnail ' + (i + 1)" />
+          &#10094;
+        </button>
+        <div class="thumbnail-track">
+          <button
+            class="thumbnail"
+            type="button"
+            *ngFor="let image of visibleImages; let i = index"
+            [class.is-active]="thumbnailStart + i === selectedImageIndex"
+            (click)="selectImage(thumbnailStart + i)"
+            [attr.aria-label]="'View image ' + (thumbnailStart + i + 1)"
+          >
+            <img [src]="image" [alt]="titleText + ' thumbnail ' + (thumbnailStart + i + 1)" />
+          </button>
+        </div>
+        <button
+          class="thumbnail-nav"
+          type="button"
+          (click)="scrollThumbnails('next')"
+          [disabled]="!canScrollNext"
+          aria-label="Show next images"
+        >
+          &#10095;
         </button>
       </div>
     </div>
