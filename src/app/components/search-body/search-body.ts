@@ -147,6 +147,10 @@ export class SearchBodyComponent {
     return property.id;
   }
 
+  goToPropertyDetails(propertyId: string): void {
+    this.router.navigate(['/properties', propertyId]);
+  }
+
   private parseNumberParam(value: string | null): number | null {
     if (!value) {
       return null;
