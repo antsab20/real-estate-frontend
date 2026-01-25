@@ -118,7 +118,7 @@
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 16px 28px rgba(15, 23, 42, 0.08);
   display: grid;
-  place-items: center;
+  gap: 12px;
   overflow: hidden;
   position: relative;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -155,14 +155,42 @@
   padding: 0;
   width: 100%;
   cursor: pointer;
-  display: grid;
-  place-items: center;
 
   &:focus-visible {
     outline: 3px solid rgba(47, 102, 201, 0.5);
     outline-offset: 4px;
     border-radius: 12px;
   }
+}
+
+.property-card__details {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  color: #1d2a3b;
+}
+
+.property-card__price {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+  color: #2f66c9;
+}
+
+.property-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.property-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #5c6b80;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 @media (hover: hover) {

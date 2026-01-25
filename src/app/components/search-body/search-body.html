@@ -104,6 +104,7 @@
               {{ property.price | currency:'EUR':'symbol':'1.0-0' }}
             </p>
             <div class="result-card__features">
+              <span *ngIf="property.rooms">{{ property.rooms }} rooms</span>
               <span>{{ property.bedrooms }} bed</span>
               <span>{{ property.bathrooms }} bath</span>
             </div>
