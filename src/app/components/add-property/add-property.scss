@@ -440,11 +440,20 @@
   cursor: crosshair;
 }
 
+.map-shell--preview {
+  margin-top: 16px;
+  min-height: 200px;
+}
+
 .map-shell__canvas {
   position: absolute;
   inset: 0;
   height: 100%;
   width: 100%;
+}
+
+.map-shell__canvas--preview {
+  pointer-events: none;
 }
 
 .map-fab {

@@ -86,13 +86,17 @@ export class AddPropertyComponent implements OnDestroy {
   private mapPicker?: maplibregl.Map;
   private mapMarker?: maplibregl.Marker;
   private selectedLocation?: maplibregl.LngLat;
+  private mapPreview?: maplibregl.Map;
+  private mapPreviewMarker?: maplibregl.Marker;
 
   @ViewChild('mapPickerCanvas') mapPickerCanvas?: ElementRef<HTMLDivElement>;
+  @ViewChild('mapPreviewCanvas') mapPreviewCanvas?: ElementRef<HTMLDivElement>;
 
   constructor(private http: HttpClient) {}
 
   ngOnDestroy(): void {
     this.clearMediaPreviews();
+    this.mapPreview?.remove();
   }
 
   setListingIntent(intent: string): void {
@@ -202,8 +206,35 @@ export class AddPropertyComponent implements OnDestroy {
     if (location) {
       this.propertyData.latitude = location.lat.toFixed(5);
       this.propertyData.longitude = location.lng.toFixed(5);
+      this.selectedLocation = location;
+      setTimeout(() => this.initMapPreview(location), 0);
     }
     this.closeMapPicker();
+  }
+
+  private initMapPreview(lngLat: maplibregl.LngLat): void {
+    if (!this.mapPreviewCanvas) {
+      return;
+    }
+
+    if (this.mapPreview) {
+      this.mapPreview.setCenter(lngLat);
+      this.mapPreviewMarker?.setLngLat(lngLat);
+      this.mapPreview.resize();
+      return;
+    }
+
+    this.mapPreview = new maplibregl.Map({
+      container: this.mapPreviewCanvas.nativeElement,
+      style: 'https://api.maptiler.com/maps/hybrid-v4/style.json?key=BXcXJaLdS37XRX5LFpHl',
+      center: lngLat,
+      zoom: 14,
+      interactive: false
+    });
+
+    this.mapPreviewMarker = new maplibregl.Marker({ color: '#ff4d4f' })
+      .setLngLat(lngLat)
+      .addTo(this.mapPreview);
   }
 
 private async uploadMediaFiles(): Promise<string[]> {
