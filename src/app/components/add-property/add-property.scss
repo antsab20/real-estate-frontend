@@ -156,6 +156,16 @@
   box-sizing: border-box;
 }
 
+.field input[type='number'] {
+  appearance: textfield;
+}
+
+.field input[type='number']::-webkit-outer-spin-button,
+.field input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
@@ -225,43 +235,6 @@
   display: grid;
   gap: 16px;
   align-content: start;
-}
-
-.field--price input {
-  font-weight: 700;
-  font-size: 1rem;
-  border-color: rgba(99, 102, 241, 0.6);
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.2);
-}
-
-.field-group {
-  display: grid;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 18px;
-  border: 1px dashed rgba(148, 163, 184, 0.6);
-  background: rgba(248, 250, 252, 0.8);
-}
-
-.field__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.field__tooltip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #4338ca;
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  cursor: help;
 }
 
 .feature-tags {
