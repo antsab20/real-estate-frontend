@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -12,10 +12,9 @@ import * as maplibregl from 'maplibre-gl';
   templateUrl: './add-property.html',
   styleUrls: ['./add-property.scss']
 })
-export class AddPropertyComponent {
+export class AddPropertyComponent implements OnDestroy {
   listingIntents = ['Sell', 'Rent'];
   propertyTypes = ['Apartment', 'House', 'Commercial Space', 'Land'];
-  highlightOptions = ['Pet friendly', 'Pool', 'EV charging', 'Garden', 'Smart home'];
   compartmentalizations = ['Decomandat', 'Semidecomandat', 'Nedecomandat', 'Circular'];
   confortOptions = ['1', '2', '3', 'Lux'];
   levelOptions = ['Demisol', 'Parter', 'Mansarda', ...Array.from({ length: 40 }, (_, index) => `${index + 1}`)];
@@ -41,11 +40,10 @@ export class AddPropertyComponent {
   ];
 
   propertyData = {
-    listingIntent: '',
+    listingIntent: 'Sell',
     listingTitle: '',
     desiredPrice: '',
-    propertyType: '',
-    useMapLocation: true,
+    propertyType: 'Apartment',
     latitude: '',
     longitude: '',
     rooms: null as number | null,
@@ -70,7 +68,6 @@ export class AddPropertyComponent {
     city: '',
     neighborhood: '',
     postalCode: '',
-    highlights: [] as string[],
     description: '',
     mediaFiles: [] as File[],
     contactName: '',
@@ -78,6 +75,8 @@ export class AddPropertyComponent {
     contactPhone: '',
     contactAgency: ''
   };
+
+  mediaPreviews: Array<{ file: File; url: string }> = [];
 
   isSubmitting = false;
   submitError = '';
@@ -92,21 +91,16 @@ export class AddPropertyComponent {
 
   constructor(private http: HttpClient) {}
 
+  ngOnDestroy(): void {
+    this.clearMediaPreviews();
+  }
+
   setListingIntent(intent: string): void {
     this.propertyData.listingIntent = intent;
   }
 
   setPropertyType(type: string): void {
     this.propertyData.propertyType = type;
-  }
-
-  toggleHighlight(option: string): void {
-    if (this.propertyData.highlights.includes(option)) {
-      this.propertyData.highlights = this.propertyData.highlights.filter((item) => item !== option);
-      return;
-    }
-
-    this.propertyData.highlights = [...this.propertyData.highlights, option];
   }
 
   toggleHouseLevel(option: string): void {
@@ -121,6 +115,24 @@ export class AddPropertyComponent {
   onMediaSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.propertyData.mediaFiles = input.files ? Array.from(input.files) : [];
+    this.refreshMediaPreviews();
+  }
+
+  isImageFile(file: File): boolean {
+    return file.type.startsWith('image/');
+  }
+
+  private refreshMediaPreviews(): void {
+    this.clearMediaPreviews();
+    this.mediaPreviews = (this.propertyData.mediaFiles ?? []).map((file) => ({
+      file,
+      url: URL.createObjectURL(file)
+    }));
+  }
+
+  private clearMediaPreviews(): void {
+    this.mediaPreviews.forEach((preview) => URL.revokeObjectURL(preview.url));
+    this.mediaPreviews = [];
   }
 
   openMapPicker(): void {
@@ -184,12 +196,7 @@ export class AddPropertyComponent {
       this.propertyData.latitude = location.lat.toFixed(5);
       this.propertyData.longitude = location.lng.toFixed(5);
     }
-    this.propertyData.useMapLocation = true;
     this.closeMapPicker();
-  }
-
-  switchToManualLocation(): void {
-    this.propertyData.useMapLocation = false;
   }
 
 private async uploadMediaFiles(): Promise<string[]> {

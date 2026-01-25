@@ -364,83 +364,15 @@
             <div>
               <p class="panel__helper">Pin the exact spot on the map instead of typing the address.</p>
             </div>
-            <button class="btn btn-outline" type="button" (click)="openMapPicker()">Choose on map</button>
+            <button class="btn btn-neutral" type="button" (click)="openMapPicker()">Choose on map</button>
           </div>
-          <div class="field-row" *ngIf="propertyData.useMapLocation">
-            <label class="field">
-              <span>Latitude</span>
-              <input type="text" name="latitude" [value]="propertyData.latitude" readonly />
-            </label>
-            <label class="field">
-              <span>Longitude</span>
-              <input type="text" name="longitude" [value]="propertyData.longitude" readonly />
-            </label>
-          </div>
-          <button
-            class="link-button"
-            type="button"
-            *ngIf="propertyData.useMapLocation"
-            (click)="switchToManualLocation()"
-          >
-            Enter address manually
-          </button>
-          <ng-container *ngIf="!propertyData.useMapLocation">
-            <div class="field-row">
-              <label class="field">
-                <span>Street address</span>
-                <input
-                  type="text"
-                  name="address"
-                  placeholder="92 Sunset Ave"
-                  [(ngModel)]="propertyData.address"
-                />
-              </label>
-              <label class="field">
-                <span>City</span>
-                <input
-                  type="text"
-                  name="city"
-                  placeholder="San Diego"
-                  [(ngModel)]="propertyData.city"
-                />
-              </label>
-            </div>
-            <div class="field-row">
-              <label class="field">
-                <span>Neighborhood</span>
-                <input
-                  type="text"
-                  name="neighborhood"
-                  placeholder="North Park"
-                  [(ngModel)]="propertyData.neighborhood"
-                />
-              </label>
-              <label class="field">
-                <span>Postal code</span>
-                <input
-                  type="text"
-                  name="postalCode"
-                  placeholder="92104"
-                  [(ngModel)]="propertyData.postalCode"
-                />
-              </label>
-            </div>
-          </ng-container>
+          <p class="panel__helper" *ngIf="propertyData.latitude && propertyData.longitude">
+            Location selected. You can reopen the map to adjust the pin.
+          </p>
         </section>
 
         <section class="panel">
-          <h2>Highlights</h2>
-          <div class="feature-tags">
-            <button
-              class="tag"
-              type="button"
-              *ngFor="let highlight of highlightOptions"
-              [class.tag--active]="propertyData.highlights.includes(highlight)"
-              (click)="toggleHighlight(highlight)"
-            >
-              {{ highlight }}
-            </button>
-          </div>
+          <h2>Description</h2>
           <label class="field">
             <span>Description</span>
             <textarea
@@ -466,13 +398,22 @@
               multiple
               (change)="onMediaSelected($event)"
             />
-            <label class="btn btn-primary" for="property-media">Select files</label>
+            <label class="btn btn-neutral" for="property-media">Select files</label>
           </div>
-          <div class="upload-summary" *ngIf="propertyData.mediaFiles.length">
+          <div class="upload-summary" *ngIf="mediaPreviews.length">
             <p>Selected files</p>
-            <ul>
-              <li *ngFor="let file of propertyData.mediaFiles">{{ file.name }}</li>
-            </ul>
+            <div class="upload-preview-grid">
+              <div class="upload-preview-card" *ngFor="let preview of mediaPreviews">
+                <img
+                  *ngIf="isImageFile(preview.file)"
+                  [src]="preview.url"
+                  [alt]="preview.file.name"
+                />
+                <div class="upload-preview-fallback" *ngIf="!isImageFile(preview.file)">
+                  <span>{{ preview.file.name }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -598,8 +539,8 @@
       </div>
     </div>
     <div class="map-modal__actions">
-      <button class="btn btn-outline" type="button" (click)="closeMapPicker()">Cancel</button>
-      <button class="btn btn-primary" type="button" (click)="confirmMapSelection()">Use this location</button>
+      <button class="btn btn-neutral" type="button" (click)="closeMapPicker()">Cancel</button>
+      <button class="btn btn-neutral" type="button" (click)="confirmMapSelection()">Use this location</button>
     </div>
   </div>
 </div>
