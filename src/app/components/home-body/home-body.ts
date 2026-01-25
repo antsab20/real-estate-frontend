@@ -185,6 +185,10 @@ export class HomeBodyComponent implements OnInit {
     this.selectedImage = property;
   }
 
+  goToPropertyDetails(propertyId: number): void {
+    this.router.navigate(['/properties', propertyId]);
+  }
+
   closeImage(): void {
     this.selectedImage = null;
   }

@@ -140,8 +140,8 @@
           <button
             class="property-card__button"
             type="button"
-            [attr.aria-label]="'View larger image of ' + property.alt"
-            (click)="openImage(property)"
+            [attr.aria-label]="'View details for ' + property.title"
+            (click)="goToPropertyDetails(property.id)"
           >
             <img [src]="property.image" [alt]="property.alt" loading="lazy" />
           </button>
