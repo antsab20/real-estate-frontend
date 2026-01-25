@@ -84,31 +84,35 @@
   <div class="search-layout">
     <div class="results-column">
       <div class="results-list" *ngIf="filteredProperties.length; else emptyResults">
-        <article
-          class="result-card"
-          *ngFor="let property of filteredProperties; trackBy: trackByPropertyId"
-        >
-          <div class="result-card__image">
-            <img [src]="property.image" [alt]="property.title" loading="lazy" />
-            <span class="result-card__tag">{{ property.propertyType }}</span>
-          </div>
-          <div class="result-card__details">
-            <div class="result-card__meta">
-              <span>{{ property.location }}</span>
-              <span class="result-card__intent">
-                {{ property.actionType === 'BUY' ? 'For sale' : 'For rent' }}
-              </span>
+        <article *ngFor="let property of filteredProperties; trackBy: trackByPropertyId">
+          <button
+            class="result-card"
+            type="button"
+            (click)="goToPropertyDetails(property.id)"
+            [attr.aria-label]="'View details for ' + property.title"
+          >
+            <div class="result-card__image">
+              <img [src]="property.image" [alt]="property.title" loading="lazy" />
+              <span class="result-card__tag">{{ property.propertyType }}</span>
             </div>
-            <h2>{{ property.title }}</h2>
-            <p class="result-card__price">
-              {{ property.price | currency:'EUR':'symbol':'1.0-0' }}
-            </p>
-            <div class="result-card__features">
-              <span *ngIf="property.rooms">{{ property.rooms }} rooms</span>
-              <span>{{ property.bedrooms }} bed</span>
-              <span>{{ property.bathrooms }} bath</span>
+            <div class="result-card__details">
+              <div class="result-card__meta">
+                <span>{{ property.location }}</span>
+                <span class="result-card__intent">
+                  {{ property.actionType === 'BUY' ? 'For sale' : 'For rent' }}
+                </span>
+              </div>
+              <h2>{{ property.title }}</h2>
+              <p class="result-card__price">
+                {{ property.price | currency:'EUR':'symbol':'1.0-0' }}
+              </p>
+              <div class="result-card__features">
+                <span *ngIf="property.rooms">{{ property.rooms }} rooms</span>
+                <span>{{ property.bedrooms }} bed</span>
+                <span>{{ property.bathrooms }} bath</span>
+              </div>
             </div>
-          </div>
+          </button>
         </article>
       </div>
 
