@@ -88,6 +88,10 @@ export class AddPropertyComponent implements OnDestroy {
   private selectedLocation?: maplibregl.LngLat;
   private mapPreview?: maplibregl.Map;
   private mapPreviewMarker?: maplibregl.Marker;
+  mapSearchQuery = '';
+  mapSearchResults: Array<{ id: string; place_name: string; center: [number, number] }> = [];
+  mapSearchStatus: 'idle' | 'loading' | 'error' | 'empty' = 'idle';
+  private readonly maptilerKey = 'BXcXJaLdS37XRX5LFpHl';
 
   @ViewChild('mapPickerCanvas') mapPickerCanvas?: ElementRef<HTMLDivElement>;
   @ViewChild('mapPreviewCanvas') mapPreviewCanvas?: ElementRef<HTMLDivElement>;
@@ -147,6 +151,7 @@ export class AddPropertyComponent implements OnDestroy {
 
   openMapPicker(): void {
     this.isMapPickerOpen = true;
+    this.resetMapSearch();
     setTimeout(() => this.initMapPicker(), 0);
   }
 
@@ -155,6 +160,7 @@ export class AddPropertyComponent implements OnDestroy {
     this.mapPicker?.remove();
     this.mapPicker = undefined;
     this.mapMarker = undefined;
+    this.resetMapSearch();
   }
 
   private initMapPicker(): void {
@@ -167,7 +173,7 @@ export class AddPropertyComponent implements OnDestroy {
 
     this.mapPicker = new maplibregl.Map({
       container: this.mapPickerCanvas.nativeElement,
-      style: 'https://api.maptiler.com/maps/hybrid-v4/style.json?key=BXcXJaLdS37XRX5LFpHl',
+      style: `https://api.maptiler.com/maps/hybrid-v4/style.json?key=${this.maptilerKey}`,
       center,
       zoom: 12
     });
@@ -207,6 +213,47 @@ export class AddPropertyComponent implements OnDestroy {
     }
   }
 
+  async searchMapLocations(): Promise<void> {
+    const query = this.mapSearchQuery.trim();
+    if (!query) {
+      this.mapSearchResults = [];
+      this.mapSearchStatus = 'idle';
+      return;
+    }
+
+    this.mapSearchStatus = 'loading';
+
+    try {
+      const response = await firstValueFrom(
+        this.http.get<{ features?: Array<{ id: string; place_name: string; center: [number, number] }> }>(
+          `https://api.maptiler.com/geocoding/${encodeURIComponent(query)}.json?key=${this.maptilerKey}`
+        )
+      );
+
+      this.mapSearchResults = response.features ?? [];
+      this.mapSearchStatus = this.mapSearchResults.length ? 'idle' : 'empty';
+    } catch (error) {
+      console.error('Unable to search map locations', error);
+      this.mapSearchResults = [];
+      this.mapSearchStatus = 'error';
+    }
+  }
+
+  selectMapSearchResult(result: { center: [number, number] }): void {
+    const [lng, lat] = result.center;
+    const location = new maplibregl.LngLat(lng, lat);
+    if (this.mapPicker) {
+      this.mapPicker.flyTo({ center: [lng, lat], zoom: 14 });
+    }
+    this.updateMapLocation(location);
+  }
+
+  private resetMapSearch(): void {
+    this.mapSearchQuery = '';
+    this.mapSearchResults = [];
+    this.mapSearchStatus = 'idle';
+  }
+
   confirmMapSelection(): void {
     const location = this.selectedLocation ?? this.mapPicker?.getCenter();
     if (location) {
@@ -232,7 +279,7 @@ export class AddPropertyComponent implements OnDestroy {
 
     this.mapPreview = new maplibregl.Map({
       container: this.mapPreviewCanvas.nativeElement,
-      style: 'https://api.maptiler.com/maps/hybrid-v4/style.json?key=BXcXJaLdS37XRX5LFpHl',
+      style: `https://api.maptiler.com/maps/hybrid-v4/style.json?key=${this.maptilerKey}`,
       center: lngLat,
       zoom: 14,
       interactive: false
