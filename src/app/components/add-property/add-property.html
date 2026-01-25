@@ -485,7 +485,34 @@
       <h3>Select property location</h3>
       <button class="icon-button" type="button" (click)="closeMapPicker()">✕</button>
     </div>
-    <p class="panel__helper">Click anywhere on the map to drop a pin. Confirm to save the location.</p>
+    <p class="panel__helper">Search for an address or click anywhere on the map to drop a pin. Confirm to save the location.</p>
+    <form class="map-search" (ngSubmit)="searchMapLocations()">
+      <label class="map-search__field">
+        <span class="sr-only">Search location</span>
+        <input
+          type="search"
+          name="mapSearch"
+          placeholder="Search address, city, or neighborhood"
+          [(ngModel)]="mapSearchQuery"
+        />
+      </label>
+      <button class="btn btn-neutral map-search__btn" type="submit">Search</button>
+    </form>
+    <div class="map-search__status" *ngIf="mapSearchStatus === 'loading'">Searching locations…</div>
+    <div class="map-search__status map-search__status--error" *ngIf="mapSearchStatus === 'error'">
+      Unable to search locations right now. Please try again.
+    </div>
+    <div class="map-search__status" *ngIf="mapSearchStatus === 'empty'">No matches found. Try a different query.</div>
+    <div class="map-search__results" *ngIf="mapSearchResults.length">
+      <button
+        class="map-search__result"
+        type="button"
+        *ngFor="let result of mapSearchResults"
+        (click)="selectMapSearchResult(result)"
+      >
+        {{ result.place_name }}
+      </button>
+    </div>
     <div class="map-shell map-shell--picker">
       <div #mapPickerCanvas class="map-shell__canvas"></div>
 
