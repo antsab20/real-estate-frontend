@@ -63,7 +63,15 @@
       <p>{{ property.description }}</p>
     </section>
 
-    <section class="content__panel" *ngIf="property.latitude && property.longitude">
+    <section
+      class="content__panel"
+      *ngIf="
+        property.latitude !== null &&
+        property.latitude !== undefined &&
+        property.longitude !== null &&
+        property.longitude !== undefined
+      "
+    >
       <h2>Location</h2>
       <div class="map-shell">
         <div #mapCanvas class="map-shell__canvas"></div>
