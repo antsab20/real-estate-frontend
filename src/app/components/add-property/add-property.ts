@@ -136,6 +136,15 @@ export class AddPropertyComponent implements OnDestroy {
     return file.type.startsWith('image/');
   }
 
+  removeMediaFile(index: number): void {
+    if (!this.propertyData.mediaFiles.length) {
+      return;
+    }
+
+    this.propertyData.mediaFiles = this.propertyData.mediaFiles.filter((_, fileIndex) => fileIndex !== index);
+    this.refreshMediaPreviews();
+  }
+
   private refreshMediaPreviews(): void {
     this.clearMediaPreviews();
     this.mediaPreviews = (this.propertyData.mediaFiles ?? []).map((file) => ({
