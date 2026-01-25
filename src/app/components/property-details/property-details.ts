@@ -79,6 +79,8 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
   images: string[] = [];
   selectedImageIndex = 0;
+  thumbnailStart = 0;
+  readonly thumbnailsToShow = 6;
 
   stats: StatItem[] = [];
   details: DetailItem[] = [];
@@ -128,8 +130,35 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     return this.images[this.selectedImageIndex] ?? this.images[0];
   }
 
+  get visibleImages(): string[] {
+    return this.images.slice(this.thumbnailStart, this.thumbnailStart + this.thumbnailsToShow);
+  }
+
+  get canScrollPrev(): boolean {
+    return this.thumbnailStart > 0;
+  }
+
+  get canScrollNext(): boolean {
+    return this.thumbnailStart + this.thumbnailsToShow < this.images.length;
+  }
+
   selectImage(index: number): void {
     this.selectedImageIndex = index;
+    this.ensureThumbnailWindow(index);
+  }
+
+  scrollThumbnails(direction: 'prev' | 'next'): void {
+    if (direction === 'prev' && this.canScrollPrev) {
+      this.thumbnailStart = Math.max(0, this.thumbnailStart - 1);
+      return;
+    }
+
+    if (direction === 'next' && this.canScrollNext) {
+      this.thumbnailStart = Math.min(
+        this.images.length - this.thumbnailsToShow,
+        this.thumbnailStart + 1
+      );
+    }
   }
 
   private fetchProperty(id: string): void {
@@ -180,7 +209,20 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     this.resolveMediaUrls(mediaFiles).subscribe((urls) => {
       this.images = urls.length ? urls : ['/homes/home1.png'];
       this.selectedImageIndex = 0;
+      this.thumbnailStart = 0;
     });
+  }
+
+  private ensureThumbnailWindow(index: number): void {
+    if (index < this.thumbnailStart) {
+      this.thumbnailStart = index;
+      return;
+    }
+
+    const end = this.thumbnailStart + this.thumbnailsToShow - 1;
+    if (index > end) {
+      this.thumbnailStart = Math.min(index - this.thumbnailsToShow + 1, this.images.length - 1);
+    }
   }
 
   private resolveMediaUrls(mediaFiles: string[]): Observable<string[]> {
