@@ -152,6 +152,8 @@
   font-family: inherit;
   background: rgba(255, 255, 255, 0.9);
   transition: border 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .field input:focus,
@@ -202,6 +204,64 @@
   border-color: rgba(99, 102, 241, 0.6);
   background: rgba(99, 102, 241, 0.12);
   color: #4338ca;
+}
+
+.chip--inactive {
+  opacity: 0.45;
+}
+
+.property-details {
+  display: grid;
+  gap: 16px;
+}
+
+.property-details__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.property-details__column {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.field--price input {
+  font-weight: 700;
+  font-size: 1rem;
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.2);
+}
+
+.field-group {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field__tooltip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  cursor: help;
 }
 
 .feature-tags {
@@ -539,6 +599,10 @@
   }
 
   .add-property__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-details__grid {
     grid-template-columns: 1fr;
   }
 }
