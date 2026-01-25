@@ -81,6 +81,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   selectedImageIndex = 0;
   thumbnailStart = 0;
   readonly thumbnailsToShow = 6;
+  isImageModalOpen = false;
 
   stats: StatItem[] = [];
   details: DetailItem[] = [];
@@ -145,6 +146,14 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   selectImage(index: number): void {
     this.selectedImageIndex = index;
     this.ensureThumbnailWindow(index);
+  }
+
+  openImageModal(): void {
+    this.isImageModalOpen = true;
+  }
+
+  closeImageModal(): void {
+    this.isImageModalOpen = false;
   }
 
   scrollThumbnails(direction: 'prev' | 'next'): void {

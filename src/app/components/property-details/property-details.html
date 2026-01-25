@@ -1,9 +1,9 @@
 <section class="property-details">
   <div class="property-details__hero" *ngIf="!isLoading && !hasError && property">
     <div class="property-details__gallery">
-      <div class="property-details__main-image">
+      <button class="property-details__main-image" type="button" (click)="openImageModal()">
         <img [src]="selectedImage" [alt]="titleText" />
-      </div>
+      </button>
       <div class="property-details__thumbnails" *ngIf="images.length > 1">
         <button
           class="thumbnail-nav"
@@ -64,6 +64,18 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div
+    class="image-modal"
+    *ngIf="isImageModalOpen"
+    role="dialog"
+    aria-modal="true"
+    (click)="closeImageModal()"
+  >
+    <div class="image-modal__content" (click)="$event.stopPropagation()">
+      <img [src]="selectedImage" [alt]="titleText" />
     </div>
   </div>
 
