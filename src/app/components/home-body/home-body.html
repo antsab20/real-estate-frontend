@@ -145,6 +145,17 @@
           >
             <img [src]="property.image" [alt]="property.alt" loading="lazy" />
           </button>
+          <div class="property-card__details">
+            <p class="property-card__price">
+              {{ property.price | currency:'EUR':'symbol':'1.0-0' }}
+            </p>
+            <h3 class="property-card__title">{{ property.title }}</h3>
+            <div class="property-card__meta">
+              <span *ngIf="property.rooms">{{ property.rooms }} rooms</span>
+              <span *ngIf="property.bedrooms">{{ property.bedrooms }} bed</span>
+              <span *ngIf="property.bathrooms">{{ property.bathrooms }} bath</span>
+            </div>
+          </div>
         </article>
       </div>
     </div>

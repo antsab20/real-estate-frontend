@@ -4,6 +4,7 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, forkJoin, map, of } from 'rxjs';
 import { MapComponent } from '../map/map';
 
 interface PropertyListing {
@@ -11,6 +12,7 @@ interface PropertyListing {
   title: string;
   location: string;
   price: number;
+  rooms: number;
   bedrooms: number;
   bathrooms: number;
   image: string;
@@ -21,11 +23,14 @@ interface PropertyListing {
 interface PropertyApi {
   id: string;
   title?: string;
+  listing_title?: string;
   location?: string;
   address?: string;
   city?: string;
+  neighborhood?: string;
   desired_price?: number;
   price?: number;
+  rooms?: number;
   bedrooms?: number;
   bathrooms?: number;
   media_files?: string[];
@@ -150,6 +155,33 @@ export class SearchBodyComponent {
     return Number.isNaN(parsed) ? null : parsed;
   }
 
+  private resolvePrimaryImage(mediaFiles?: string[] | null) {
+    const candidate = mediaFiles?.[0];
+    if (!candidate) {
+      return of('/homes/home1.png');
+    }
+    if (candidate.startsWith('http')) {
+      return of(candidate);
+    }
+
+    return this.http
+      .get<{ url: string }>('http://localhost:3000/api/properties/presigned-url', {
+        params: { key: candidate }
+      })
+      .pipe(
+        map((response) => response.url),
+        catchError(() => of('/homes/home1.png'))
+      );
+  }
+
+  private parsePrice(value?: number | string): number {
+    if (value === undefined || value === null) {
+      return 0;
+    }
+    const parsed = typeof value === 'string' ? Number(value) : value;
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
   private fetchProperties(params: Params): void {
     this.http
       .get<PropertyApi[]>('http://localhost:3000/api/properties/search', {
@@ -157,27 +189,48 @@ export class SearchBodyComponent {
       })
       .subscribe({
         next: (rows) => {
-          this.properties = rows.map((property) => {
-            const location = property.location ?? property.address ?? property.city ?? 'Barcelona';
-            const propertyType = property.property_type ?? property.propertyType ?? 'Home';
-            const actionTypeRaw = (property.listing_intent ?? property.actionType ?? 'BUY').toString();
-            const actionType = actionTypeRaw.toUpperCase() === 'RENT' ? 'RENT' : 'BUY';
-            const price = property.desired_price ?? property.price ?? 0;
-            const image = property.media_files?.[0] ?? '/homes/home1.png';
-            const title =
-              property.title ?? `${propertyType} in ${location}`;
+          if (!rows.length) {
+            this.properties = [];
+            return;
+          }
 
-            return {
-              id: property.id,
-              title,
-              location,
-              price,
-              bedrooms: property.bedrooms ?? 0,
-              bathrooms: property.bathrooms ?? 0,
-              image,
-              propertyType,
-              actionType
-            };
+          const fallbackLocation = params['location'] ?? 'Barcelona';
+          forkJoin(
+            rows.map((property) => {
+              const location =
+                property.location ??
+                property.address ??
+                property.city ??
+                property.neighborhood ??
+                fallbackLocation;
+              const propertyType = property.property_type ?? property.propertyType ?? 'Home';
+              const actionTypeRaw = (property.listing_intent ?? property.actionType ?? 'BUY').toString();
+              const actionType: 'BUY' | 'RENT' =
+                actionTypeRaw.toUpperCase() === 'RENT' ? 'RENT' : 'BUY';
+              const price = this.parsePrice(property.desired_price ?? property.price);
+              const title =
+                property.listing_title ?? property.title ?? `${propertyType} in ${location}`;
+              const rooms = property.rooms ?? 0;
+              const bedrooms = property.bedrooms ?? 0;
+              const bathrooms = property.bathrooms ?? 0;
+
+              return this.resolvePrimaryImage(property.media_files).pipe(
+                map((image) => ({
+                  id: property.id,
+                  title,
+                  location,
+                  price,
+                  rooms,
+                  bedrooms,
+                  bathrooms,
+                  image,
+                  propertyType,
+                  actionType
+                }))
+              );
+            })
+          ).subscribe((properties) => {
+            this.properties = properties;
           });
         },
         error: () => {

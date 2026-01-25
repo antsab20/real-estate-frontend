@@ -2,6 +2,7 @@ import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { catchError, forkJoin, map, of } from 'rxjs';
 import { Router } from '@angular/router';
 
 type NewPropertyApi = {
@@ -10,14 +11,22 @@ type NewPropertyApi = {
   desired_price: number;
   property_type: string;
   rooms: number | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
   square_feet: number | null;
   media_files: string[] | null;
+  listing_title?: string;
 };
 
 type PropertyCard = {
   id: number;
   image: string;
   alt: string;
+  title: string;
+  price: number;
+  rooms: number;
+  bedrooms: number;
+  bathrooms: number;
 };
 
 @Component({
@@ -42,14 +51,86 @@ export class HomeBodyComponent implements OnInit {
   propertyType = 'Apartment';
 
   topProperties: PropertyCard[] = [
-    { id: 1, image: '/homes/home1.png', alt: 'Modern living room' },
-    { id: 2, image: '/homes/home2.png', alt: 'Luxury apartment exterior' },
-    { id: 3, image: '/homes/home3.png', alt: 'Bright bedroom interior' },
-    { id: 4, image: '/homes/home4.png', alt: 'Contemporary kitchen' },
-    { id: 5, image: '/homes/home5.png', alt: 'Modern townhouse balcony' },
-    { id: 6, image: '/homes/home6.png', alt: 'Elegant dining space' },
-    { id: 7, image: '/homes/home7.png', alt: 'Cozy living area' },
-    { id: 8, image: '/homes/home8.png', alt: 'Minimalist bedroom' }
+    {
+      id: 1,
+      image: '/homes/home1.png',
+      alt: 'Modern living room',
+      title: 'Modern living room',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 2,
+      image: '/homes/home2.png',
+      alt: 'Luxury apartment exterior',
+      title: 'Luxury apartment exterior',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 3,
+      image: '/homes/home3.png',
+      alt: 'Bright bedroom interior',
+      title: 'Bright bedroom interior',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 4,
+      image: '/homes/home4.png',
+      alt: 'Contemporary kitchen',
+      title: 'Contemporary kitchen',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 5,
+      image: '/homes/home5.png',
+      alt: 'Modern townhouse balcony',
+      title: 'Modern townhouse balcony',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 6,
+      image: '/homes/home6.png',
+      alt: 'Elegant dining space',
+      title: 'Elegant dining space',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 7,
+      image: '/homes/home7.png',
+      alt: 'Cozy living area',
+      title: 'Cozy living area',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    },
+    {
+      id: 8,
+      image: '/homes/home8.png',
+      alt: 'Minimalist bedroom',
+      title: 'Minimalist bedroom',
+      price: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0
+    }
   ];
 
   newlyAddedProperties: PropertyCard[] = [];
@@ -158,6 +239,34 @@ export class HomeBodyComponent implements OnInit {
     return true;
   }
 
+  private resolvePrimaryImage(mediaFiles: string[] | null) {
+    const candidate = mediaFiles?.[0];
+    if (!candidate) {
+      return of('/homes/home1.png');
+    }
+
+    if (candidate.startsWith('http')) {
+      return of(candidate);
+    }
+
+    return this.http
+      .get<{ url: string }>('http://localhost:3000/api/properties/presigned-url', {
+        params: { key: candidate }
+      })
+      .pipe(
+        map((response) => response.url),
+        catchError(() => of('/homes/home1.png'))
+      );
+  }
+
+  private parsePrice(value?: number | string | null): number {
+    if (value === undefined || value === null) {
+      return 0;
+    }
+    const parsed = typeof value === 'string' ? Number(value) : value;
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
   private loadNewProperties(offset: number, allowWrap = false): void {
     this.http
       .get<NewPropertyApi[]>('http://localhost:3000/api/properties/new', {
@@ -174,18 +283,37 @@ export class HomeBodyComponent implements OnInit {
           }
 
           this.currentNewOffset = offset;
-          this.newlyAddedProperties = rows.map((property) => {
-            const image = property.media_files?.[0] ?? '/homes/home1.png';
-            const detailParts = [
-              property.property_type,
-              property.rooms ? `${property.rooms} rooms` : null
-            ].filter((value): value is string => Boolean(value));
-            const details = detailParts.length ? ` - ${detailParts.join(' • ')}` : '';
-            return {
-              id: property.id,
-              image,
-              alt: `${property.listing_intent} listing${details}`
-            };
+          if (!rows.length) {
+            this.newlyAddedProperties = [];
+            return;
+          }
+
+          forkJoin(
+            rows.map((property) =>
+              this.resolvePrimaryImage(property.media_files).pipe(
+                map((image) => {
+                  const detailParts = [
+                    property.property_type,
+                    property.rooms ? `${property.rooms} rooms` : null
+                  ].filter((value): value is string => Boolean(value));
+                  const details = detailParts.length ? ` - ${detailParts.join(' • ')}` : '';
+
+                  return {
+                    id: property.id,
+                    image,
+                    alt: `${property.listing_intent} listing${details}`,
+                    title:
+                      property.listing_title ?? `${property.property_type ?? 'Home'} listing`,
+                    price: this.parsePrice(property.desired_price),
+                    rooms: property.rooms ?? 0,
+                    bedrooms: property.bedrooms ?? 0,
+                    bathrooms: property.bathrooms ?? 0
+                  };
+                })
+              )
+            )
+          ).subscribe((properties) => {
+            this.newlyAddedProperties = properties;
           });
         },
         error: () => {
