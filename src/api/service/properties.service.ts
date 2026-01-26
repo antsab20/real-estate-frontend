@@ -2,7 +2,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../environment/environment';
-import { PropertyApi } from '../model/model';
+import {
+  PropertyApi,
+  PropertyCreateRequest,
+  PropertyPresignRequest,
+  PropertyPresignResponse
+} from '../model/model';
 
 @Injectable({ providedIn: 'root' })
 export class PropertiesService {
@@ -16,6 +21,21 @@ export class PropertiesService {
         params: { key }
       })
       .pipe(map((response) => response.url));
+  }
+
+  public createPresignedUpload(request: PropertyPresignRequest): Observable<PropertyPresignResponse> {
+    return this.httpClient.post<PropertyPresignResponse>(`${this.basePath}/properties/presigned-url`, request);
+  }
+
+  public uploadMediaFile(url: string, file: File): Observable<string> {
+    return this.httpClient.put(url, file, {
+      headers: { 'Content-Type': file.type },
+      responseType: 'text'
+    });
+  }
+
+  public createProperty(payload: PropertyCreateRequest): Observable<PropertyApi> {
+    return this.httpClient.post<PropertyApi>(`${this.basePath}/properties`, payload);
   }
 
   public getProperty(id: string): Observable<PropertyApi> {

@@ -63,3 +63,57 @@ export interface PropertyApi {
   mediaFiles?: string[] | null;
   actionType?: 'BUY' | 'RENT' | string;
 }
+
+export interface PropertyPresignRequest {
+  ownerId: string;
+  fileName: string;
+  contentType: string;
+  expiresIn: number;
+}
+
+export interface PropertyPresignResponse {
+  url: string;
+  key: string;
+  bucket: string;
+  expiresIn: string | number;
+}
+
+export interface PropertyCreatePayload {
+  listingIntent: string;
+  listingTitle: string;
+  desiredPrice: string;
+  propertyType: string;
+  latitude: string;
+  longitude: string;
+  rooms: number | null;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  squareFeet: number | null;
+  houseSquareMeters: number | null;
+  landSquareMeters: number | null;
+  landType: string;
+  landClassification: string;
+  landFrontage: number | null;
+  houseType: string;
+  levelsAboveParter: number | null;
+  houseLevels: string[];
+  commercialCategory: string;
+  compartmentalization: string;
+  confort: string;
+  level: string;
+  constructionYear: string;
+  propertyCondition: string;
+  address: string;
+  city: string;
+  neighborhood: string;
+  postalCode: string;
+  description: string;
+  contactName: string;
+  contactEmail: string;
+  contactPhone: string;
+  contactAgency: string;
+}
+
+export interface PropertyCreateRequest extends PropertyCreatePayload {
+  mediaKeys: string[];
+}

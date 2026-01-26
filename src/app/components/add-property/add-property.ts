@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import * as maplibregl from 'maplibre-gl';
+import { PropertiesService } from '../../../api/service/properties.service';
+import { PropertyCreatePayload } from '../../../api/model/model';
 
 @Component({
   selector: 'app-add-property',
@@ -39,7 +41,7 @@ export class AddPropertyComponent implements OnDestroy {
     'dupa 2011'
   ];
 
-  propertyData = {
+  propertyData: PropertyCreatePayload & { mediaFiles: File[] } = {
     listingIntent: 'Sell',
     listingTitle: '',
     desiredPrice: '',
@@ -96,7 +98,10 @@ export class AddPropertyComponent implements OnDestroy {
   @ViewChild('mapPickerCanvas') mapPickerCanvas?: ElementRef<HTMLDivElement>;
   @ViewChild('mapPreviewCanvas') mapPreviewCanvas?: ElementRef<HTMLDivElement>;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private propertiesService: PropertiesService
+  ) {}
 
   ngOnDestroy(): void {
     this.clearMediaPreviews();
@@ -299,44 +304,29 @@ export class AddPropertyComponent implements OnDestroy {
       .addTo(this.mapPreview);
   }
 
-private async uploadMediaFiles(): Promise<string[]> {
-  const files = this.propertyData.mediaFiles ?? [];
-  if (!files.length) return [];
+  private async uploadMediaFiles(): Promise<string[]> {
+    const files = this.propertyData.mediaFiles ?? [];
+    if (!files.length) {
+      return [];
+    }
 
-  // Current date + 6 months (backend may ignore/override; still send as requested)
-  const expiresIn = new Date();
-  expiresIn.setMonth(expiresIn.getMonth() + 6);
+    const uploads = files.map(async (file) => {
+      const presign = await firstValueFrom(
+        this.propertiesService.createPresignedUpload({
+          ownerId: '1',
+          fileName: file.name,
+          contentType: file.type,
+          expiresIn: 3600
+        })
+      );
 
-  const uploads = files.map(async (file) => {
-    // 1) Get presigned URL
-    const presign = await firstValueFrom(
-      this.http.post<{
-        url: string;
-        key: string;
-        bucket: string;
-        expiresIn: string | number;
-      }>('http://localhost:3000/api/properties/presigned-url', {
-        ownerId: '1',
-        fileName: file.name,
-        contentType: file.type,
-        expiresIn: 3600
-      })
-    );
+      await firstValueFrom(this.propertiesService.uploadMediaFile(presign.url, file));
 
-    // 2) PUT file bytes to S3 using the presigned URL
-    await firstValueFrom(
-      this.http.put(presign.url, file, {
-        headers: { 'Content-Type': file.type },
-        responseType: 'text'
-      })
-    );
+      return presign.key;
+    });
 
-    // 3) Return the S3 key so the API can persist it
-    return presign.key;
-  });
-
-  return Promise.all(uploads);
-}
+    return Promise.all(uploads);
+  }
 
   async submitProperty(): Promise<void> {
     if (this.isSubmitting) return;
@@ -354,7 +344,7 @@ private async uploadMediaFiles(): Promise<string[]> {
         mediaKeys
       };
 
-      await firstValueFrom(this.http.post('http://localhost:3000/api/properties', payload));
+      await firstValueFrom(this.propertiesService.createProperty(payload));
       this.submitSuccess = true;
     } catch (error) {
       console.error('Failed to submit property listing', error);
