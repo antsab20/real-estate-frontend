@@ -125,6 +125,91 @@ export class AddPropertyComponent implements OnDestroy {
     this.propertyData.houseLevels = [...this.propertyData.houseLevels, option];
   }
 
+  isFormComplete(): boolean {
+    return this.getRequiredFields().every((field) => !this.isFieldMissing(field));
+  }
+
+  isFieldMissing(field: string): boolean {
+    if (!this.getRequiredFields().includes(field)) {
+      return false;
+    }
+
+    const value = (this.propertyData as unknown as Record<string, unknown>)[field];
+    return !this.isFilledValue(value);
+  }
+
+  private isFilledValue(value: unknown): boolean {
+    if (value === null || value === undefined) {
+      return false;
+    }
+
+    if (Array.isArray(value)) {
+      return value.length > 0;
+    }
+
+    if (typeof value === 'number') {
+      return !Number.isNaN(value);
+    }
+
+    if (typeof value === 'string') {
+      return value.trim().length > 0;
+    }
+
+    return true;
+  }
+
+  private getRequiredFields(): string[] {
+    const baseFields = [
+      'listingTitle',
+      'desiredPrice',
+      'latitude',
+      'longitude',
+      'description',
+      'mediaFiles',
+      'contactName',
+      'contactEmail',
+      'contactPhone',
+      'contactAgency'
+    ];
+
+    switch (this.propertyData.propertyType) {
+      case 'Land':
+        return [
+          ...baseFields,
+          'landType',
+          'landClassification',
+          'landSquareMeters',
+          'landFrontage'
+        ];
+      case 'Commercial Space':
+        return [...baseFields, 'commercialCategory', 'squareFeet'];
+      case 'House':
+        return [
+          ...baseFields,
+          'bedrooms',
+          'bathrooms',
+          'houseSquareMeters',
+          'landSquareMeters',
+          'constructionYear',
+          'houseType',
+          'levelsAboveParter',
+          'propertyCondition'
+        ];
+      default:
+        return [
+          ...baseFields,
+          'bedrooms',
+          'bathrooms',
+          'squareFeet',
+          'constructionYear',
+          'level',
+          'compartmentalization',
+          'confort',
+          'propertyCondition'
+        ];
+    }
+  }
+
   onMediaSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const newFiles = input.files ? Array.from(input.files) : [];
@@ -330,6 +415,12 @@ export class AddPropertyComponent implements OnDestroy {
 
   async submitProperty(): Promise<void> {
     if (this.isSubmitting) return;
+
+    if (!this.isFormComplete()) {
+      this.submitError = 'Please fill out all required fields before continuing.';
+      this.submitSuccess = false;
+      return;
+    }
 
     this.isSubmitting = true;
     this.submitError = '';
