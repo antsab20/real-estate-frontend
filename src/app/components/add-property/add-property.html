@@ -1,496 +1,511 @@
 <section class="add-property">
   <div class="add-property__shell">
-    <header class="add-property__hero">
-      <div>
-        <span class="add-property__eyebrow">Create listing</span>
-        <h1>Add your property</h1>
-        <p>
-          Share the essentials and highlight what makes your place special. We'll
-          help craft a polished listing that matches the RealEstateAI experience.
-        </p>
-      </div>
-      <div class="add-property__steps">
-        <div class="step step--active">
-          <span>01</span>
-          <strong>Property details</strong>
-          <small>Basics &amp; features</small>
-        </div>
-        <div class="step">
-          <span>02</span>
-          <strong>Media &amp; pricing</strong>
-          <small>Photos, price, availability</small>
-        </div>
-        <div class="step">
-          <span>03</span>
-          <strong>Publish</strong>
-          <small>Confirm &amp; launch</small>
-        </div>
-      </div>
-    </header>
-
     <div class="add-property__grid">
-      <form class="add-property__form">
-        <section class="panel">
-          <h2>Listing intent</h2>
-          <div class="pill-group">
-            <button
-              class="pill"
-              type="button"
-              [class.pill--ghost]="propertyData.listingIntent !== 'Sell'"
-              (click)="setListingIntent('Sell')"
-            >
-              Sell
-            </button>
-            <button
-              class="pill"
-              type="button"
-              [class.pill--ghost]="propertyData.listingIntent !== 'Rent'"
-              (click)="setListingIntent('Rent')"
-            >
-              Rent
-            </button>
-          </div>
-          <div class="field-row">
-            <label class="field" [class.field--error]="shouldShowFieldError('listingTitle')">
-              <span>Listing title</span>
-              <input
-                type="text"
-                name="listingTitle"
-                placeholder="Elegant loft with skyline views"
-                [(ngModel)]="propertyData.listingTitle"
-              />
-            </label>
-          </div>
-        </section>
+      <div class="add-property__tabs">
+        <button
+          class="tab"
+          type="button"
+          [class.tab--active]="activeTab === 'details'"
+          (click)="setActiveTab('details')"
+        >
+          Property details
+        </button>
+        <button
+          class="tab"
+          type="button"
+          [class.tab--active]="activeTab === 'media'"
+          (click)="setActiveTab('media')"
+        >
+          Media &amp; pricing
+        </button>
+        <button
+          class="tab"
+          type="button"
+          [class.tab--active]="activeTab === 'publish'"
+          (click)="setActiveTab('publish')"
+        >
+          Publish
+        </button>
+      </div>
 
-        <section class="panel">
-          <h2>Property type</h2>
-          <div class="chip-grid">
-            <button
-              class="chip"
-              type="button"
-              [class.chip--active]="propertyData.propertyType === 'Apartment'"
-              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Apartment'"
-              (click)="setPropertyType('Apartment')"
-            >
-              Apartment
-            </button>
-            <button
-              class="chip"
-              type="button"
-              [class.chip--active]="propertyData.propertyType === 'House'"
-              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'House'"
-              (click)="setPropertyType('House')"
-            >
-              House
-            </button>
-            <button
-              class="chip"
-              type="button"
-              [class.chip--active]="propertyData.propertyType === 'Commercial Space'"
-              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Commercial Space'"
-              (click)="setPropertyType('Commercial Space')"
-            >
-              Commercial Space
-            </button>
-            <button
-              class="chip"
-              type="button"
-              [class.chip--active]="propertyData.propertyType === 'Land'"
-              [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Land'"
-              (click)="setPropertyType('Land')"
-            >
-              Land
-            </button>
-          </div>
-          <div class="property-details" [ngSwitch]="propertyData.propertyType">
-            <div *ngSwitchCase="'Land'" class="property-details__grid">
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('landType')">
-                  <span>Type of land</span>
-                  <select name="landType" [(ngModel)]="propertyData.landType">
-                    <option value="" disabled>Select type</option>
-                    <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('landClassification')">
-                  <span>Land classification</span>
-                  <select name="landClassification" [(ngModel)]="propertyData.landClassification">
-                    <option value="" disabled>Select classification</option>
-                    <option *ngFor="let classification of landClassifications" [value]="classification">
-                      {{ classification }}
-                    </option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('landSquareMeters')">
-                  <span>Land size (mp)</span>
-                  <input
-                    type="number"
-                    name="landSquareMeters"
-                    [(ngModel)]="propertyData.landSquareMeters"
-                  />
-                </label>
-              </div>
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('landFrontage')">
-                  <span>Front stradal (m)</span>
-                  <input
-                    type="number"
-                    name="landFrontage"
-                    [(ngModel)]="propertyData.landFrontage"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
-                  <span>Price</span>
-                  <input
-                    type="text"
-                    name="desiredPrice"
-                    placeholder="$485,000"
-                    [(ngModel)]="propertyData.desiredPrice"
-                  />
-                </label>
-              </div>
+      <div class="add-property__tab-panel" *ngIf="activeTab === 'details'">
+        <form class="add-property__form">
+          <section class="panel">
+            <h2>Listing intent</h2>
+            <div class="pill-group">
+              <button
+                class="pill"
+                type="button"
+                [class.pill--ghost]="propertyData.listingIntent !== 'Sell'"
+                (click)="setListingIntent('Sell')"
+              >
+                Sell
+              </button>
+              <button
+                class="pill"
+                type="button"
+                [class.pill--ghost]="propertyData.listingIntent !== 'Rent'"
+                (click)="setListingIntent('Rent')"
+              >
+                Rent
+              </button>
             </div>
-            <div *ngSwitchCase="'Commercial Space'" class="property-details__grid">
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('commercialCategory')">
-                  <span>Category</span>
-                  <select name="commercialCategory" [(ngModel)]="propertyData.commercialCategory">
-                    <option value="" disabled>Select category</option>
-                    <option *ngFor="let category of commercialCategories" [value]="category">{{ category }}</option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('squareFeet')">
-                  <span>Square feet</span>
-                  <input
-                    type="number"
-                    name="squareFeet"
-                    [(ngModel)]="propertyData.squareFeet"
-                  />
-                </label>
-              </div>
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
-                  <span>Price</span>
-                  <input
-                    type="text"
-                    name="desiredPrice"
-                    placeholder="$485,000"
-                    [(ngModel)]="propertyData.desiredPrice"
-                  />
-                </label>
-              </div>
+            <div class="field-row">
+              <label class="field" [class.field--error]="shouldShowFieldError('listingTitle')">
+                <span>Listing title</span>
+                <input
+                  type="text"
+                  name="listingTitle"
+                  placeholder="Elegant loft with skyline views"
+                  [(ngModel)]="propertyData.listingTitle"
+                />
+              </label>
             </div>
-            <div *ngSwitchCase="'House'" class="property-details__grid">
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('bedrooms')">
-                  <span>Bedrooms</span>
-                  <input
-                    type="number"
-                    name="bedrooms"
-                    step="1"
-                    min="0"
-                    [(ngModel)]="propertyData.bedrooms"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('bathrooms')">
-                  <span>Bathrooms</span>
-                  <input
-                    type="number"
-                    name="bathrooms"
-                    step="1"
-                    min="0"
-                    [(ngModel)]="propertyData.bathrooms"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('houseSquareMeters')">
-                  <span>House size (sqm)</span>
-                  <input
-                    type="number"
-                    name="houseSquareMeters"
-                    [(ngModel)]="propertyData.houseSquareMeters"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('landSquareMeters')">
-                  <span>Land size (sqm)</span>
-                  <input
-                    type="number"
-                    name="landSquareMeters"
-                    [(ngModel)]="propertyData.landSquareMeters"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('constructionYear')">
-                  <span>Construction year</span>
-                  <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
-                    <option value="" disabled>Select option</option>
-                    <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
-                      {{ yearOption }}
-                    </option>
-                  </select>
-                </label>
-              </div>
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
-                  <span>Price</span>
-                  <input
-                    type="text"
-                    name="desiredPrice"
-                    placeholder="$485,000"
-                    [(ngModel)]="propertyData.desiredPrice"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('houseType')">
-                  <span>House type</span>
-                  <select name="houseType" [(ngModel)]="propertyData.houseType">
-                    <option value="" disabled>Select type</option>
-                    <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('levelsAboveParter')">
-                  <span>Number of levels above Parter</span>
-                  <input
-                    type="number"
-                    name="levelsAboveParter"
-                    step="1"
-                    min="0"
-                    [(ngModel)]="propertyData.levelsAboveParter"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('propertyCondition')">
-                  <span>Property condition</span>
-                  <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
-                    <option value="" disabled>Select condition</option>
-                    <option value="Move-in ready">Move-in ready</option>
-                    <option value="Renovated">Renovated</option>
-                    <option value="Needs updates">Needs updates</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-            <div *ngSwitchDefault class="property-details__grid">
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('bedrooms')">
-                  <span>Bedrooms</span>
-                  <input
-                    type="number"
-                    name="bedrooms"
-                    step="1"
-                    min="0"
-                    [(ngModel)]="propertyData.bedrooms"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('bathrooms')">
-                  <span>Bathrooms</span>
-                  <input
-                    type="number"
-                    name="bathrooms"
-                    step="1"
-                    min="0"
-                    [(ngModel)]="propertyData.bathrooms"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('squareFeet')">
-                  <span>Square feet</span>
-                  <input
-                    type="number"
-                    name="squareFeet"
-                    [(ngModel)]="propertyData.squareFeet"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('constructionYear')">
-                  <span>Construction year</span>
-                  <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
-                    <option value="" disabled>Select option</option>
-                    <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
-                      {{ yearOption }}
-                    </option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('level')">
-                  <span>Level</span>
-                  <select name="level" [(ngModel)]="propertyData.level">
-                    <option value="" disabled>Select option</option>
-                    <option *ngFor="let level of levelOptions" [value]="level">
-                      {{ level }}
-                    </option>
-                  </select>
-                </label>
-              </div>
-              <div class="property-details__column">
-                <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
-                  <span>Price</span>
-                  <input
-                    type="text"
-                    name="desiredPrice"
-                    placeholder="$485,000"
-                    [(ngModel)]="propertyData.desiredPrice"
-                  />
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('compartmentalization')">
-                  <span>Compartmentalization</span>
-                  <select name="compartmentalization" [(ngModel)]="propertyData.compartmentalization">
-                    <option value="" disabled>Select option</option>
-                    <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
-                      {{ compartmentalization }}
-                    </option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('confort')">
-                  <span>Comfort</span>
-                  <select name="confort" [(ngModel)]="propertyData.confort">
-                    <option value="" disabled>Select option</option>
-                    <option *ngFor="let confort of confortOptions" [value]="confort">
-                      {{ confort }}
-                    </option>
-                  </select>
-                </label>
-                <label class="field" [class.field--error]="shouldShowFieldError('propertyCondition')">
-                  <span>Property condition</span>
-                  <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
-                    <option value="" disabled>Select condition</option>
-                    <option value="Move-in ready">Move-in ready</option>
-                    <option value="Renovated">Renovated</option>
-                    <option value="Needs updates">Needs updates</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="panel" [class.panel--error]="shouldShowFieldError('latitude') || shouldShowFieldError('longitude')">
-          <h2>Location</h2>
-          <div class="panel__row">
-            <div>
-              <p class="panel__helper">Pin the exact spot on the map instead of typing the address.</p>
+          <section class="panel">
+            <h2>Property type</h2>
+            <div class="chip-grid">
+              <button
+                class="chip"
+                type="button"
+                [class.chip--active]="propertyData.propertyType === 'Apartment'"
+                [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Apartment'"
+                (click)="setPropertyType('Apartment')"
+              >
+                Apartment
+              </button>
+              <button
+                class="chip"
+                type="button"
+                [class.chip--active]="propertyData.propertyType === 'House'"
+                [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'House'"
+                (click)="setPropertyType('House')"
+              >
+                House
+              </button>
+              <button
+                class="chip"
+                type="button"
+                [class.chip--active]="propertyData.propertyType === 'Commercial Space'"
+                [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Commercial Space'"
+                (click)="setPropertyType('Commercial Space')"
+              >
+                Commercial Space
+              </button>
+              <button
+                class="chip"
+                type="button"
+                [class.chip--active]="propertyData.propertyType === 'Land'"
+                [class.chip--inactive]="propertyData.propertyType && propertyData.propertyType !== 'Land'"
+                (click)="setPropertyType('Land')"
+              >
+                Land
+              </button>
             </div>
-            <button class="btn btn-neutral" type="button" (click)="openMapPicker()">Choose on map</button>
-          </div>
-          <p class="panel__helper" *ngIf="propertyData.latitude && propertyData.longitude">
-            Location selected. You can reopen the map to adjust the pin.
-          </p>
-          <div class="map-shell map-shell--preview" *ngIf="propertyData.latitude && propertyData.longitude">
-            <div #mapPreviewCanvas class="map-shell__canvas map-shell__canvas--preview"></div>
-          </div>
-        </section>
-
-        <section class="panel">
-          <h2>Description</h2>
-          <label class="field" [class.field--error]="shouldShowFieldError('description')">
-            <span>Description</span>
-            <textarea
-              rows="5"
-              name="description"
-              placeholder="Tell us about the ambiance, finishes, and lifestyle."
-              [(ngModel)]="propertyData.description"
-            ></textarea>
-          </label>
-        </section>
-
-        <section class="panel panel--upload">
-          <h2>Photos &amp; media</h2>
-          <div class="upload-area" [class.upload-area--error]="shouldShowFieldError('mediaFiles')">
-            <div>
-              <strong>Drag &amp; drop</strong>
-              <p>Upload high-resolution photos, floor plans, or a video walkthrough.</p>
-            </div>
-            <input
-              class="upload-input"
-              id="property-media"
-              type="file"
-              multiple
-              (change)="onMediaSelected($event)"
-            />
-            <label class="btn btn-neutral" for="property-media">Select files</label>
-          </div>
-          <div class="upload-summary" *ngIf="mediaPreviews.length">
-            <p>Selected files</p>
-            <div class="upload-preview-grid">
-              <div class="upload-preview-card" *ngFor="let preview of mediaPreviews; let index = index">
-                <div class="upload-preview-thumb">
-                  <img
-                    *ngIf="isImageFile(preview.file)"
-                    [src]="preview.url"
-                    [alt]="preview.file.name"
-                  />
-                  <div class="upload-preview-fallback" *ngIf="!isImageFile(preview.file)">No preview</div>
+            <div class="property-details" [ngSwitch]="propertyData.propertyType">
+              <div *ngSwitchCase="'Land'" class="property-details__grid">
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('landType')">
+                    <span>Type of land</span>
+                    <select name="landType" [(ngModel)]="propertyData.landType">
+                      <option value="" disabled>Select type</option>
+                      <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('landClassification')">
+                    <span>Land classification</span>
+                    <select name="landClassification" [(ngModel)]="propertyData.landClassification">
+                      <option value="" disabled>Select classification</option>
+                      <option *ngFor="let classification of landClassifications" [value]="classification">
+                        {{ classification }}
+                      </option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('landSquareMeters')">
+                    <span>Land size (mp)</span>
+                    <input
+                      type="number"
+                      name="landSquareMeters"
+                      [(ngModel)]="propertyData.landSquareMeters"
+                    />
+                  </label>
                 </div>
-                <div class="upload-preview-meta">
-                  <span class="upload-preview-name">{{ preview.file.name }}</span>
-                  <button
-                    class="upload-preview-remove"
-                    type="button"
-                    (click)="removeMediaFile(index)"
-                    aria-label="Remove {{ preview.file.name }}"
-                  >
-                    Remove
-                  </button>
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('landFrontage')">
+                    <span>Front stradal (m)</span>
+                    <input
+                      type="number"
+                      name="landFrontage"
+                      [(ngModel)]="propertyData.landFrontage"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
+                    <span>Price</span>
+                    <input
+                      type="text"
+                      name="desiredPrice"
+                      placeholder="$485,000"
+                      [(ngModel)]="propertyData.desiredPrice"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div *ngSwitchCase="'Commercial Space'" class="property-details__grid">
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('commercialCategory')">
+                    <span>Category</span>
+                    <select name="commercialCategory" [(ngModel)]="propertyData.commercialCategory">
+                      <option value="" disabled>Select category</option>
+                      <option *ngFor="let category of commercialCategories" [value]="category">{{ category }}</option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('squareFeet')">
+                    <span>Square feet</span>
+                    <input
+                      type="number"
+                      name="squareFeet"
+                      [(ngModel)]="propertyData.squareFeet"
+                    />
+                  </label>
+                </div>
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
+                    <span>Price</span>
+                    <input
+                      type="text"
+                      name="desiredPrice"
+                      placeholder="$485,000"
+                      [(ngModel)]="propertyData.desiredPrice"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div *ngSwitchCase="'House'" class="property-details__grid">
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('bedrooms')">
+                    <span>Bedrooms</span>
+                    <input
+                      type="number"
+                      name="bedrooms"
+                      step="1"
+                      min="0"
+                      [(ngModel)]="propertyData.bedrooms"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('bathrooms')">
+                    <span>Bathrooms</span>
+                    <input
+                      type="number"
+                      name="bathrooms"
+                      step="1"
+                      min="0"
+                      [(ngModel)]="propertyData.bathrooms"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('houseSquareMeters')">
+                    <span>House size (sqm)</span>
+                    <input
+                      type="number"
+                      name="houseSquareMeters"
+                      [(ngModel)]="propertyData.houseSquareMeters"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('landSquareMeters')">
+                    <span>Land size (sqm)</span>
+                    <input
+                      type="number"
+                      name="landSquareMeters"
+                      [(ngModel)]="propertyData.landSquareMeters"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('constructionYear')">
+                    <span>Construction year</span>
+                    <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
+                      <option value="" disabled>Select option</option>
+                      <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
+                        {{ yearOption }}
+                      </option>
+                    </select>
+                  </label>
+                </div>
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
+                    <span>Price</span>
+                    <input
+                      type="text"
+                      name="desiredPrice"
+                      placeholder="$485,000"
+                      [(ngModel)]="propertyData.desiredPrice"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('houseType')">
+                    <span>House type</span>
+                    <select name="houseType" [(ngModel)]="propertyData.houseType">
+                      <option value="" disabled>Select type</option>
+                      <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('levelsAboveParter')">
+                    <span>Number of levels above Parter</span>
+                    <input
+                      type="number"
+                      name="levelsAboveParter"
+                      step="1"
+                      min="0"
+                      [(ngModel)]="propertyData.levelsAboveParter"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('propertyCondition')">
+                    <span>Property condition</span>
+                    <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
+                      <option value="" disabled>Select condition</option>
+                      <option value="Move-in ready">Move-in ready</option>
+                      <option value="Renovated">Renovated</option>
+                      <option value="Needs updates">Needs updates</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div *ngSwitchDefault class="property-details__grid">
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('bedrooms')">
+                    <span>Bedrooms</span>
+                    <input
+                      type="number"
+                      name="bedrooms"
+                      step="1"
+                      min="0"
+                      [(ngModel)]="propertyData.bedrooms"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('bathrooms')">
+                    <span>Bathrooms</span>
+                    <input
+                      type="number"
+                      name="bathrooms"
+                      step="1"
+                      min="0"
+                      [(ngModel)]="propertyData.bathrooms"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('squareFeet')">
+                    <span>Square feet</span>
+                    <input
+                      type="number"
+                      name="squareFeet"
+                      [(ngModel)]="propertyData.squareFeet"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('constructionYear')">
+                    <span>Construction year</span>
+                    <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
+                      <option value="" disabled>Select option</option>
+                      <option *ngFor="let yearOption of constructionYearOptions" [value]="yearOption">
+                        {{ yearOption }}
+                      </option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('level')">
+                    <span>Level</span>
+                    <select name="level" [(ngModel)]="propertyData.level">
+                      <option value="" disabled>Select option</option>
+                      <option *ngFor="let level of levelOptions" [value]="level">
+                        {{ level }}
+                      </option>
+                    </select>
+                  </label>
+                </div>
+                <div class="property-details__column">
+                  <label class="field" [class.field--error]="shouldShowFieldError('desiredPrice')">
+                    <span>Price</span>
+                    <input
+                      type="text"
+                      name="desiredPrice"
+                      placeholder="$485,000"
+                      [(ngModel)]="propertyData.desiredPrice"
+                    />
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('compartmentalization')">
+                    <span>Compartmentalization</span>
+                    <select name="compartmentalization" [(ngModel)]="propertyData.compartmentalization">
+                      <option value="" disabled>Select option</option>
+                      <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
+                        {{ compartmentalization }}
+                      </option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('confort')">
+                    <span>Comfort</span>
+                    <select name="confort" [(ngModel)]="propertyData.confort">
+                      <option value="" disabled>Select option</option>
+                      <option *ngFor="let confort of confortOptions" [value]="confort">
+                        {{ confort }}
+                      </option>
+                    </select>
+                  </label>
+                  <label class="field" [class.field--error]="shouldShowFieldError('propertyCondition')">
+                    <span>Property condition</span>
+                    <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
+                      <option value="" disabled>Select condition</option>
+                      <option value="Move-in ready">Move-in ready</option>
+                      <option value="Renovated">Renovated</option>
+                      <option value="Needs updates">Needs updates</option>
+                    </select>
+                  </label>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="panel panel--contact">
-          <h2>Contact details</h2>
-          <div class="field-row">
-            <label class="field" [class.field--error]="shouldShowFieldError('contactName')">
-              <span>Full name</span>
-              <input
-                type="text"
-                name="contactName"
-                placeholder="Jamie Reynolds"
-                [(ngModel)]="propertyData.contactName"
-              />
+          <section class="panel" [class.panel--error]="shouldShowFieldError('latitude') || shouldShowFieldError('longitude')">
+            <h2>Location</h2>
+            <div class="panel__row">
+              <div>
+                <p class="panel__helper">Pin the exact spot on the map instead of typing the address.</p>
+              </div>
+              <button class="btn btn-neutral" type="button" (click)="openMapPicker()">Choose on map</button>
+            </div>
+            <p class="panel__helper" *ngIf="propertyData.latitude && propertyData.longitude">
+              Location selected. You can reopen the map to adjust the pin.
+            </p>
+            <div class="map-shell map-shell--preview" *ngIf="propertyData.latitude && propertyData.longitude">
+              <div #mapPreviewCanvas class="map-shell__canvas map-shell__canvas--preview"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Description</h2>
+            <label class="field" [class.field--error]="shouldShowFieldError('description')">
+              <span>Description</span>
+              <textarea
+                rows="5"
+                name="description"
+                placeholder="Tell us about the ambiance, finishes, and lifestyle."
+                [(ngModel)]="propertyData.description"
+              ></textarea>
             </label>
-            <label class="field" [class.field--error]="shouldShowFieldError('contactEmail')">
-              <span>Email</span>
+          </section>
+
+          <section class="panel panel--upload">
+            <h2>Photos &amp; media</h2>
+            <div class="upload-area" [class.upload-area--error]="shouldShowFieldError('mediaFiles')">
+              <div>
+                <strong>Drag &amp; drop</strong>
+                <p>Upload high-resolution photos, floor plans, or a video walkthrough.</p>
+              </div>
               <input
-                type="email"
-                name="contactEmail"
-                placeholder="jamie@email.com"
-                [(ngModel)]="propertyData.contactEmail"
+                class="upload-input"
+                id="property-media"
+                type="file"
+                multiple
+                (change)="onMediaSelected($event)"
               />
-            </label>
-          </div>
-          <div class="field-row">
-            <label class="field" [class.field--error]="shouldShowFieldError('contactPhone')">
-              <span>Phone number</span>
-              <input
-                type="tel"
-                name="contactPhone"
-                placeholder="(555) 123-4567"
-                [(ngModel)]="propertyData.contactPhone"
-              />
-            </label>
-            <label class="field" [class.field--error]="shouldShowFieldError('contactAgency')">
-              <span>Agency</span>
-              <input
-                type="text"
-                name="contactAgency"
-                placeholder="Skyline Realty"
-                [(ngModel)]="propertyData.contactAgency"
-              />
-            </label>
-          </div>
-          <div class="cta-row">
-            <button
-              class="btn btn-primary"
-              type="button"
-              (click)="submitProperty()"
-              [disabled]="isSubmitting || (hasAttemptedSubmit && !isFormComplete())"
-            >
-              {{ isSubmitting ? 'Saving...' : 'Continue' }}
-            </button>
-            <span class="helper" *ngIf="!submitSuccess">You can save and finish later.</span>
-            <span class="helper helper--success" *ngIf="submitSuccess">Listing saved! We'll move you to the next step.</span>
-          </div>
-          <p class="form-error" *ngIf="hasAttemptedSubmit && !isFormComplete()">
-            Please fill out all required fields before continuing.
-          </p>
-          <p class="form-error" *ngIf="submitError && isFormComplete()">{{ submitError }}</p>
-        </section>
-      </form>
+              <label class="btn btn-neutral" for="property-media">Select files</label>
+            </div>
+            <div class="upload-summary" *ngIf="mediaPreviews.length">
+              <p>Selected files</p>
+              <div class="upload-preview-grid">
+                <div class="upload-preview-card" *ngFor="let preview of mediaPreviews; let index = index">
+                  <div class="upload-preview-thumb">
+                    <img
+                      *ngIf="isImageFile(preview.file)"
+                      [src]="preview.url"
+                      [alt]="preview.file.name"
+                    />
+                    <div class="upload-preview-fallback" *ngIf="!isImageFile(preview.file)">No preview</div>
+                  </div>
+                  <div class="upload-preview-meta">
+                    <span class="upload-preview-name">{{ preview.file.name }}</span>
+                    <button
+                      class="upload-preview-remove"
+                      type="button"
+                      (click)="removeMediaFile(index)"
+                      aria-label="Remove {{ preview.file.name }}"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel--contact">
+            <h2>Contact details</h2>
+            <div class="field-row">
+              <label class="field" [class.field--error]="shouldShowFieldError('contactName')">
+                <span>Full name</span>
+                <input
+                  type="text"
+                  name="contactName"
+                  placeholder="Jamie Reynolds"
+                  [(ngModel)]="propertyData.contactName"
+                />
+              </label>
+              <label class="field" [class.field--error]="shouldShowFieldError('contactEmail')">
+                <span>Email</span>
+                <input
+                  type="email"
+                  name="contactEmail"
+                  placeholder="jamie@email.com"
+                  [(ngModel)]="propertyData.contactEmail"
+                />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field" [class.field--error]="shouldShowFieldError('contactPhone')">
+                <span>Phone number</span>
+                <input
+                  type="tel"
+                  name="contactPhone"
+                  placeholder="(555) 123-4567"
+                  [(ngModel)]="propertyData.contactPhone"
+                />
+              </label>
+              <label class="field" [class.field--error]="shouldShowFieldError('contactAgency')">
+                <span>Agency</span>
+                <input
+                  type="text"
+                  name="contactAgency"
+                  placeholder="Skyline Realty"
+                  [(ngModel)]="propertyData.contactAgency"
+                />
+              </label>
+            </div>
+            <div class="cta-row">
+              <button
+                class="btn btn-primary"
+                type="button"
+                (click)="submitProperty()"
+                [disabled]="isSubmitting || (hasAttemptedSubmit && !isFormComplete())"
+              >
+                {{ isSubmitting ? 'Saving...' : 'Continue' }}
+              </button>
+              <span class="helper" *ngIf="!submitSuccess">You can save and finish later.</span>
+              <span class="helper helper--success" *ngIf="submitSuccess">Listing saved! We'll move you to the next step.</span>
+            </div>
+            <p class="form-error" *ngIf="hasAttemptedSubmit && !isFormComplete()">
+              Please fill out all required fields before continuing.
+            </p>
+            <p class="form-error" *ngIf="submitError && isFormComplete()">{{ submitError }}</p>
+          </section>
+        </form>
+      </div>
+
+      <div class="add-property__tab-panel" *ngIf="activeTab === 'media'">
+        <div class="panel add-property__placeholder">
+          <h2>Media &amp; pricing</h2>
+          <p>Continue here once the media and pricing step is ready.</p>
+        </div>
+      </div>
+
+      <div class="add-property__tab-panel" *ngIf="activeTab === 'publish'">
+        <div class="panel add-property__placeholder">
+          <h2>Publish</h2>
+          <p>Review your listing and publish when you're ready.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
