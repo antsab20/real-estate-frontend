@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, forkJoin, Observable, of } from 'rxjs';
@@ -23,16 +23,15 @@ interface StatItem {
   templateUrl: './property-details.html',
   styleUrls: ['./property-details.scss']
 })
-export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PropertyDetailsComponent implements OnInit, OnDestroy {
   property: PropertyResponse | null = null;
   isLoading = true;
   hasError = false;
 
   images: string[] = [];
   selectedImageIndex = 0;
-  thumbnailStart = 0;
-  readonly thumbnailsToShow = 6;
   isImageModalOpen = false;
+  isMapOpen = false;
 
   stats: StatItem[] = [];
   details: DetailItem[] = [];
@@ -50,11 +49,11 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
   private map?: maplibregl.Map;
   private mapMarker?: maplibregl.Marker;
-  private pendingCoordinates?: { lat: number; lng: number };
+  private currentCoordinates?: { lat: number; lng: number };
   private readonly maptilerKey = 'BXcXJaLdS37XRX5LFpHl';
   private readonly useMockData = true;
 
-  @ViewChild('mapCanvas') mapCanvas?: ElementRef<HTMLDivElement>;
+  @ViewChild('fullMapCanvas') fullMapCanvas?: ElementRef<HTMLDivElement>;
 
   constructor(private propertiesService: PropertiesService, private route: ActivatedRoute) {}
 
@@ -71,12 +70,6 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     });
   }
 
-  ngAfterViewInit(): void {
-    if (this.pendingCoordinates) {
-      this.initMap(this.pendingCoordinates);
-    }
-  }
-
   ngOnDestroy(): void {
     this.map?.remove();
   }
@@ -88,21 +81,16 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     return this.images[this.selectedImageIndex] ?? this.images[0];
   }
 
-  get visibleImages(): string[] {
-    return this.images.slice(this.thumbnailStart, this.thumbnailStart + this.thumbnailsToShow);
+  get sideImages(): string[] {
+    return this.images.slice(1, 3);
   }
 
-  get canScrollPrev(): boolean {
-    return this.thumbnailStart > 0;
-  }
-
-  get canScrollNext(): boolean {
-    return this.thumbnailStart + this.thumbnailsToShow < this.images.length;
+  get remainingPhotos(): number {
+    return Math.max(this.images.length - 3, 0);
   }
 
   selectImage(index: number): void {
     this.selectedImageIndex = index;
-    this.ensureThumbnailWindow(index);
   }
 
   openImageModal(): void {
@@ -113,18 +101,21 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     this.isImageModalOpen = false;
   }
 
-  scrollThumbnails(direction: 'prev' | 'next'): void {
-    if (direction === 'prev' && this.canScrollPrev) {
-      this.thumbnailStart = Math.max(0, this.thumbnailStart - 1);
+  openMap(): void {
+    if (!this.currentCoordinates) {
       return;
     }
+    this.isMapOpen = true;
+    setTimeout(() => {
+      this.mountMap();
+    }, 0);
+  }
 
-    if (direction === 'next' && this.canScrollNext) {
-      this.thumbnailStart = Math.min(
-        this.images.length - this.thumbnailsToShow,
-        this.thumbnailStart + 1
-      );
-    }
+  closeMap(): void {
+    this.isMapOpen = false;
+    this.map?.remove();
+    this.map = undefined;
+    this.mapMarker = undefined;
   }
 
   private fetchProperty(id: string): void {
@@ -206,35 +197,14 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     this.contactDetails = this.buildContactDetails(data);
 
     const coords = this.resolveCoordinates(data);
-    if (coords) {
-      this.hasCoordinates = true;
-      if (this.mapCanvas) {
-        this.initMap(coords);
-      } else {
-        this.pendingCoordinates = coords;
-      }
-    } else {
-      this.hasCoordinates = false;
-    }
+    this.currentCoordinates = coords ?? undefined;
+    this.hasCoordinates = Boolean(coords);
 
     const mediaFiles = data.media_files ?? data.mediaFiles ?? [];
     this.resolveMediaUrls(mediaFiles).subscribe((urls) => {
       this.images = urls.length ? urls : ['/homes/home1.png'];
       this.selectedImageIndex = 0;
-      this.thumbnailStart = 0;
     });
-  }
-
-  private ensureThumbnailWindow(index: number): void {
-    if (index < this.thumbnailStart) {
-      this.thumbnailStart = index;
-      return;
-    }
-
-    const end = this.thumbnailStart + this.thumbnailsToShow - 1;
-    if (index > end) {
-      this.thumbnailStart = Math.min(index - this.thumbnailsToShow + 1, this.images.length - 1);
-    }
   }
 
   private resolveMediaUrls(mediaFiles: string[]): Observable<string[]> {
@@ -289,20 +259,20 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     return { lat, lng };
   }
 
-  private initMap(coords: { lat: number; lng: number }): void {
-    if (!this.mapCanvas || this.map) {
+  private mountMap(): void {
+    if (!this.fullMapCanvas || this.map || !this.currentCoordinates) {
       return;
     }
 
     this.map = new maplibregl.Map({
-      container: this.mapCanvas.nativeElement,
+      container: this.fullMapCanvas.nativeElement,
       style: `https://api.maptiler.com/maps/hybrid-v4/style.json?key=${this.maptilerKey}`,
-      center: [coords.lng, coords.lat],
+      center: [this.currentCoordinates.lng, this.currentCoordinates.lat],
       zoom: 13
     });
 
     this.mapMarker = new maplibregl.Marker({ color: '#ff4d4f' })
-      .setLngLat([coords.lng, coords.lat])
+      .setLngLat([this.currentCoordinates.lng, this.currentCoordinates.lat])
       .addTo(this.map);
   }
 
