@@ -106,29 +106,9 @@
   </section>
 
   <div class="property-details__content" *ngIf="!isLoading && !hasError && property">
-    <section class="content__panel" *ngIf="listingDetails.length">
-      <h2>Listing Details</h2>
-      <div class="details-grid details-grid--cards">
-        <div class="details-card" *ngFor="let detail of listingDetails">
-          <span class="details-label">{{ detail.label }}</span>
-          <span class="details-value">{{ detail.value }}</span>
-        </div>
-      </div>
-    </section>
-
     <section class="content__panel" *ngIf="property.description">
       <h2>Overview</h2>
       <p>{{ property.description }}</p>
-    </section>
-
-    <section class="content__panel content__panel--full" *ngIf="locationDetails.length">
-      <h2>Location</h2>
-      <div class="details-grid details-grid--cards">
-        <div class="details-card" *ngFor="let detail of locationDetails">
-          <span class="details-label">{{ detail.label }}</span>
-          <span class="details-value">{{ detail.value }}</span>
-        </div>
-      </div>
     </section>
   </div>
 </section>
