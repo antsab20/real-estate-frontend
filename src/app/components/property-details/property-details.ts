@@ -1,59 +1,10 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, forkJoin, map, Observable, of } from 'rxjs';
+import { catchError, forkJoin, Observable, of } from 'rxjs';
 import * as maplibregl from 'maplibre-gl';
-
-interface PropertyApi {
-  id: number | string;
-  listing_title?: string;
-  listingTitle?: string;
-  listing_intent?: string;
-  listingIntent?: string;
-  desired_price?: number | string;
-  desiredPrice?: number | string;
-  price?: number | string;
-  property_type?: string;
-  propertyType?: string;
-  address?: string;
-  city?: string;
-  neighborhood?: string;
-  postalCode?: string;
-  description?: string;
-  latitude?: number | string;
-  longitude?: number | string;
-  rooms?: number | string | null;
-  bedrooms?: number | string | null;
-  bathrooms?: number | string | null;
-  square_feet?: number | string | null;
-  squareFeet?: number | string | null;
-  house_square_meters?: number | string | null;
-  houseSquareMeters?: number | string | null;
-  land_square_meters?: number | string | null;
-  landSquareMeters?: number | string | null;
-  land_type?: string;
-  landType?: string;
-  land_classification?: string;
-  landClassification?: string;
-  land_frontage?: number | string | null;
-  landFrontage?: number | string | null;
-  house_type?: string;
-  houseType?: string;
-  levels_above_parter?: number | string | null;
-  levelsAboveParter?: number | string | null;
-  commercial_category?: string;
-  commercialCategory?: string;
-  compartmentalization?: string;
-  confort?: string;
-  level?: string;
-  construction_year?: string;
-  constructionYear?: string;
-  property_condition?: string;
-  propertyCondition?: string;
-  media_files?: string[] | null;
-  mediaFiles?: string[] | null;
-}
+import { PropertyApi } from '../../../api/model/model';
+import { PropertiesService } from '../../../api/service/properties.service';
 
 interface DetailItem {
   label: string;
@@ -99,7 +50,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
   @ViewChild('mapCanvas') mapCanvas?: ElementRef<HTMLDivElement>;
 
-  constructor(private http: HttpClient, private route: ActivatedRoute) {}
+  constructor(private propertiesService: PropertiesService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
@@ -174,8 +125,8 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     this.isLoading = true;
     this.hasError = false;
 
-    this.http
-      .get<PropertyApi>(`http://localhost:3000/api/properties/${id}`)
+    this.propertiesService
+      .getProperty(id)
       .pipe(
         catchError(() => {
           this.hasError = true;
@@ -246,14 +197,9 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
           return of(key);
         }
 
-        return this.http
-          .get<{ url: string }>('http://localhost:3000/api/properties/presigned-url', {
-            params: { key }
-          })
-          .pipe(
-            map((response) => response.url),
-            catchError(() => of('/homes/home1.png'))
-          );
+        return this.propertiesService
+          .getPresignedUrl(key)
+          .pipe(catchError(() => of('/homes/home1.png')));
       })
     );
   }
