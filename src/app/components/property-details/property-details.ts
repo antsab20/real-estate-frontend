@@ -24,6 +24,60 @@ interface StatItem {
   styleUrls: ['./property-details.scss']
 })
 export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly useMockData = true;
+  private readonly mockProperty = {
+    id: '20',
+    owner_id: '1',
+    listing_intent: 'Sell',
+    listing_title: 'fdfdsfdsfsd',
+    desired_price: '200000.00',
+    property_type: 'Apartment',
+    use_map_location: true,
+    rooms: 0,
+    bedrooms: 3,
+    bathrooms: 3,
+    square_feet: 4535434,
+    house_square_meters: '0.00',
+    land_square_meters: '0.00',
+    land_type: null,
+    land_classification: null,
+    land_frontage: '0.00',
+    house_type: null,
+    levels_above_parter: 0,
+    house_levels: [],
+    commercial_category: null,
+    compartmentalization: 'Nedecomandat',
+    confort: '3',
+    level: '12',
+    construction_year: '1941-1977',
+    property_condition: 'Renovated',
+    address: null,
+    city: null,
+    neighborhood: null,
+    postal_code: null,
+    highlights: [],
+    description: 'fdsdddda\nfds\nsd\nd\nfd\nfsd',
+    contact_name: 'SABIN ANTOHE',
+    contact_email: 'antohe.sabin@yahoo.com',
+    contact_phone: '0743693283',
+    contact_agency: null,
+    lat: 44.43083,
+    lng: 26.12227,
+    created_at: '2026-01-25T17:40:55.161Z',
+    updated_at: '2026-01-25T17:40:55.161Z',
+    latitude: 44.43083,
+    longitude: 26.12227
+  } as unknown as PropertyResponse & { lat?: number; lng?: number };
+  private readonly mockImages = [
+    '/homes/home1.png',
+    '/homes/home2.png',
+    '/homes/home3.png',
+    '/homes/home4.png',
+    '/homes/home5.png',
+    '/homes/home6.png',
+    '/homes/home7.png',
+    '/homes/home8.png'
+  ];
   property: PropertyResponse | null = null;
   isLoading = true;
   hasError = false;
@@ -217,6 +271,13 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
       this.hasCoordinates = false;
     }
 
+    if (this.useMockData) {
+      this.images = this.mockImages;
+      this.selectedImageIndex = 0;
+      this.thumbnailStart = 0;
+      return;
+    }
+
     const mediaFiles = data.media_files ?? data.mediaFiles ?? [];
     this.resolveMediaUrls(mediaFiles).subscribe((urls) => {
       this.images = urls.length ? urls : ['/homes/home1.png'];
@@ -273,8 +334,9 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   private resolveCoordinates(data: PropertyResponse): { lat: number; lng: number } | null {
-    const latRaw = data.latitude;
-    const lngRaw = data.longitude;
+    const legacyCoords = data as PropertyResponse & { lat?: number | string; lng?: number | string };
+    const latRaw = data.latitude ?? legacyCoords.lat;
+    const lngRaw = data.longitude ?? legacyCoords.lng;
     if (latRaw === undefined || lngRaw === undefined || latRaw === null || lngRaw === null) {
       return null;
     }
@@ -397,13 +459,14 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
       }
       details.push({ label, value: String(value) });
     };
+    const legacyCoords = data as PropertyResponse & { lat?: number | string; lng?: number | string };
 
     pushDetail('Address', data.address);
     pushDetail('Neighborhood', data.neighborhood);
     pushDetail('City', data.city);
     pushDetail('Postal code', data.postalCode);
-    pushDetail('Latitude', data.latitude ?? null);
-    pushDetail('Longitude', data.longitude ?? null);
+    pushDetail('Latitude', data.latitude ?? legacyCoords.lat ?? null);
+    pushDetail('Longitude', data.longitude ?? legacyCoords.lng ?? null);
 
     return details;
   }
