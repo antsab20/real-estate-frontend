@@ -35,8 +35,6 @@ export class PropertyDetailsComponent implements OnInit, OnDestroy {
 
   stats: StatItem[] = [];
   details: DetailItem[] = [];
-  listingDetails: DetailItem[] = [];
-  locationDetails: DetailItem[] = [];
   contactDetails: DetailItem[] = [];
 
   hasCoordinates = false;
@@ -192,8 +190,6 @@ export class PropertyDetailsComponent implements OnInit, OnDestroy {
     );
     this.stats = this.buildStats(data);
     this.details = this.buildDetails(data);
-    this.listingDetails = this.buildListingDetails(data);
-    this.locationDetails = this.buildLocationDetails(data);
     this.contactDetails = this.buildContactDetails(data);
 
     const coords = this.resolveCoordinates(data);
@@ -229,9 +225,9 @@ export class PropertyDetailsComponent implements OnInit, OnDestroy {
   private resolvePropertyType(data: PropertyResponse): string {
     const raw = (data.property_type ?? data.propertyType ?? '').toLowerCase();
     if (raw.includes('apartment')) return 'Apartment';
-    if (raw.includes('house')) return 'House';
+    if (raw.includes('house') || raw.includes('home')) return 'Home';
     if (raw.includes('land')) return 'Land';
-    if (raw.includes('commercial')) return 'Commercial';
+    if (raw.includes('commercial')) return 'Commercial Space';
     return data.property_type ?? data.propertyType ?? 'Property';
   }
 
@@ -278,15 +274,37 @@ export class PropertyDetailsComponent implements OnInit, OnDestroy {
 
   private buildStats(data: PropertyResponse): StatItem[] {
     const stats: StatItem[] = [];
+    const propertyType = this.resolvePropertyType(data).toLowerCase();
     const bedrooms = this.formatNumber(data.bedrooms);
-    const bathrooms = this.formatNumber(data.bathrooms);
-    const rooms = this.formatNumber(data.rooms);
-    const squareFeet = this.formatNumber(data.square_feet ?? data.squareFeet, 'Sq ft');
+    const squareFeet = this.formatNumber(data.square_feet ?? data.squareFeet, 'sq ft');
+    const houseSize = this.formatNumber(data.house_square_meters ?? data.houseSquareMeters, 'm²');
+    const landSize = this.formatNumber(data.land_square_meters ?? data.landSquareMeters, 'm²');
+    const landType = data.land_type ?? data.landType ?? null;
 
-    if (bedrooms) stats.push({ label: 'Bedrooms', value: bedrooms });
-    if (bathrooms) stats.push({ label: 'Bathrooms', value: bathrooms });
-    if (rooms) stats.push({ label: 'Rooms', value: rooms });
-    if (squareFeet) stats.push({ label: 'Square feet', value: squareFeet });
+    const pushStat = (label: string, value?: string | null) => {
+      if (!value) {
+        return;
+      }
+      stats.push({ label, value });
+    };
+
+    if (propertyType.includes('apartment') || propertyType.includes('home')) {
+      pushStat('Price', this.priceText);
+      pushStat('Square feet', squareFeet ?? houseSize ?? undefined);
+      pushStat('Bedroom', bedrooms);
+    } else if (propertyType.includes('land')) {
+      pushStat('Price', this.priceText);
+      pushStat('Land size', landSize);
+      pushStat('Type of land', landType ?? undefined);
+    } else if (propertyType.includes('commercial')) {
+      pushStat('Price', this.priceText);
+      pushStat('Square feet', squareFeet);
+      pushStat('Type of land', landType ?? undefined);
+    } else {
+      pushStat('Price', this.priceText);
+      pushStat('Square feet', squareFeet);
+      pushStat('Bedroom', bedrooms);
+    }
 
     return stats;
   }
@@ -303,77 +321,20 @@ export class PropertyDetailsComponent implements OnInit, OnDestroy {
     };
 
     if (propertyType.includes('apartment')) {
-      pushDetail('Bedrooms', data.bedrooms ?? null);
-      pushDetail('Bathrooms', data.bathrooms ?? null);
-      pushDetail('Square feet', this.formatNumber(data.square_feet ?? data.squareFeet, 'sq ft'));
-      pushDetail('Compartmentalization', data.compartmentalization);
-      pushDetail('Comfort', data.confort);
       pushDetail('Level', data.level);
       pushDetail('Construction year', data.construction_year ?? data.constructionYear);
-      pushDetail('Property condition', data.property_condition ?? data.propertyCondition);
-      pushDetail('Price', this.priceText);
-    } else if (propertyType.includes('house')) {
-      pushDetail('Bedrooms', data.bedrooms ?? null);
-      pushDetail('Bathrooms', data.bathrooms ?? null);
-      pushDetail('House size', this.formatNumber(data.house_square_meters ?? data.houseSquareMeters, 'm²'));
-      pushDetail('House type', data.house_type ?? data.houseType);
+    } else if (propertyType.includes('home')) {
       pushDetail('Land size', this.formatNumber(data.land_square_meters ?? data.landSquareMeters, 'm²'));
-      pushDetail('Price', this.priceText);
       pushDetail('Construction year', data.construction_year ?? data.constructionYear);
-      pushDetail('Levels above Parter', data.levels_above_parter ?? data.levelsAboveParter);
-      pushDetail('Property condition', data.property_condition ?? data.propertyCondition);
     } else if (propertyType.includes('commercial')) {
+      pushDetail('Square feet', this.formatNumber(data.square_feet ?? data.squareFeet, 'sq ft'));
       pushDetail('Category', data.commercial_category ?? data.commercialCategory);
-      pushDetail('Square feet', this.formatNumber(data.square_feet ?? data.squareFeet, 'sq ft'));
-      pushDetail('Price', this.priceText);
     } else if (propertyType.includes('land')) {
-      pushDetail('Type of land', data.land_type ?? data.landType);
-      pushDetail('Land classification', data.land_classification ?? data.landClassification);
-      pushDetail('Land size', this.formatNumber(data.land_square_meters ?? data.landSquareMeters, 'm²'));
       pushDetail('Front stradal', this.formatNumber(data.land_frontage ?? data.landFrontage, 'm'));
-      pushDetail('Price', this.priceText);
+      pushDetail('Land classification', data.land_classification ?? data.landClassification);
     } else {
-      pushDetail('Bedrooms', data.bedrooms ?? null);
-      pushDetail('Bathrooms', data.bathrooms ?? null);
-      pushDetail('Square feet', this.formatNumber(data.square_feet ?? data.squareFeet, 'sq ft'));
-      pushDetail('Price', this.priceText);
+      pushDetail('Construction year', data.construction_year ?? data.constructionYear);
     }
-
-    return details;
-  }
-
-  private buildListingDetails(data: PropertyResponse): DetailItem[] {
-    const details: DetailItem[] = [];
-    const pushDetail = (label: string, value?: string | number | null) => {
-      if (value === undefined || value === null || value === '') {
-        return;
-      }
-      details.push({ label, value: String(value) });
-    };
-
-    pushDetail('Listing title', data.listing_title ?? data.listingTitle ?? data.title);
-    pushDetail('Listing intent', data.listing_intent ?? data.listingIntent);
-    pushDetail('Property type', this.resolvePropertyType(data));
-    pushDetail('Desired price', this.priceText);
-
-    return details;
-  }
-
-  private buildLocationDetails(data: PropertyResponse): DetailItem[] {
-    const details: DetailItem[] = [];
-    const pushDetail = (label: string, value?: string | number | null) => {
-      if (value === undefined || value === null || value === '') {
-        return;
-      }
-      details.push({ label, value: String(value) });
-    };
-
-    pushDetail('Address', data.address);
-    pushDetail('Neighborhood', data.neighborhood);
-    pushDetail('City', data.city);
-    pushDetail('Postal code', data.postalCode);
-    pushDetail('Latitude', data.latitude ?? null);
-    pushDetail('Longitude', data.longitude ?? null);
 
     return details;
   }
@@ -387,10 +348,8 @@ export class PropertyDetailsComponent implements OnInit, OnDestroy {
       details.push({ label, value: String(value) });
     };
 
-    pushDetail('Full name', data.contactName ?? data.contact_name ?? null);
-    pushDetail('Email', data.contactEmail ?? data.contact_email ?? null);
-    pushDetail('Phone number', data.contactPhone ?? data.contact_phone ?? null);
-    pushDetail('Agency', data.contactAgency ?? data.contact_agency ?? null);
+    pushDetail('Contact name', data.contactName ?? data.contact_name ?? null);
+    pushDetail('Phone', data.contactPhone ?? data.contact_phone ?? null);
 
     return details;
   }
