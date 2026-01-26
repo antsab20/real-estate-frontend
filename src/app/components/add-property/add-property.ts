@@ -83,6 +83,7 @@ export class AddPropertyComponent implements OnDestroy {
   isSubmitting = false;
   submitError = '';
   submitSuccess = false;
+  hasAttemptedSubmit = false;
 
   isMapPickerOpen = false;
   private mapPicker?: maplibregl.Map;
@@ -127,6 +128,10 @@ export class AddPropertyComponent implements OnDestroy {
 
   isFormComplete(): boolean {
     return this.getRequiredFields().every((field) => !this.isFieldMissing(field));
+  }
+
+  shouldShowFieldError(field: string): boolean {
+    return this.hasAttemptedSubmit && this.isFieldMissing(field);
   }
 
   isFieldMissing(field: string): boolean {
@@ -416,9 +421,9 @@ export class AddPropertyComponent implements OnDestroy {
   async submitProperty(): Promise<void> {
     if (this.isSubmitting) return;
 
+    this.hasAttemptedSubmit = true;
+
     if (!this.isFormComplete()) {
-      this.submitError = 'Please fill out all required fields before continuing.';
-      this.submitSuccess = false;
       return;
     }
 
