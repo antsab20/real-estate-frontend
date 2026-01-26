@@ -36,6 +36,11 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
   stats: StatItem[] = [];
   details: DetailItem[] = [];
+  listingDetails: DetailItem[] = [];
+  locationDetails: DetailItem[] = [];
+  contactDetails: DetailItem[] = [];
+
+  hasCoordinates = false;
 
   locationText = '';
   titleText = '';
@@ -155,14 +160,20 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     );
     this.stats = this.buildStats(data);
     this.details = this.buildDetails(data);
+    this.listingDetails = this.buildListingDetails(data);
+    this.locationDetails = this.buildLocationDetails(data);
+    this.contactDetails = this.buildContactDetails(data);
 
     const coords = this.resolveCoordinates(data);
     if (coords) {
+      this.hasCoordinates = true;
       if (this.mapCanvas) {
         this.initMap(coords);
       } else {
         this.pendingCoordinates = coords;
       }
+    } else {
+      this.hasCoordinates = false;
     }
 
     const mediaFiles = data.media_files ?? data.mediaFiles ?? [];
@@ -316,6 +327,59 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
       pushDetail('Square feet', this.formatNumber(data.square_feet ?? data.squareFeet, 'sq ft'));
       pushDetail('Price', this.priceText);
     }
+
+    return details;
+  }
+
+  private buildListingDetails(data: PropertyResponse): DetailItem[] {
+    const details: DetailItem[] = [];
+    const pushDetail = (label: string, value?: string | number | null) => {
+      if (value === undefined || value === null || value === '') {
+        return;
+      }
+      details.push({ label, value: String(value) });
+    };
+
+    pushDetail('Listing title', data.listing_title ?? data.listingTitle ?? data.title);
+    pushDetail('Listing intent', data.listing_intent ?? data.listingIntent);
+    pushDetail('Property type', this.resolvePropertyType(data));
+    pushDetail('Desired price', this.priceText);
+
+    return details;
+  }
+
+  private buildLocationDetails(data: PropertyResponse): DetailItem[] {
+    const details: DetailItem[] = [];
+    const pushDetail = (label: string, value?: string | number | null) => {
+      if (value === undefined || value === null || value === '') {
+        return;
+      }
+      details.push({ label, value: String(value) });
+    };
+
+    pushDetail('Address', data.address);
+    pushDetail('Neighborhood', data.neighborhood);
+    pushDetail('City', data.city);
+    pushDetail('Postal code', data.postalCode);
+    pushDetail('Latitude', data.latitude ?? null);
+    pushDetail('Longitude', data.longitude ?? null);
+
+    return details;
+  }
+
+  private buildContactDetails(data: PropertyResponse): DetailItem[] {
+    const details: DetailItem[] = [];
+    const pushDetail = (label: string, value?: string | number | null) => {
+      if (value === undefined || value === null || value === '') {
+        return;
+      }
+      details.push({ label, value: String(value) });
+    };
+
+    pushDetail('Full name', data.contactName ?? data.contact_name ?? null);
+    pushDetail('Email', data.contactEmail ?? data.contact_email ?? null);
+    pushDetail('Phone number', data.contactPhone ?? data.contact_phone ?? null);
+    pushDetail('Agency', data.contactAgency ?? data.contact_agency ?? null);
 
     return details;
   }
