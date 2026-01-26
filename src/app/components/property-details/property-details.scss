@@ -235,6 +235,11 @@
   font-weight: 600;
 }
 
+.panel-stack {
+  display: grid;
+  gap: 20px;
+}
+
 .map-shell {
   border-radius: 18px;
   overflow: hidden;

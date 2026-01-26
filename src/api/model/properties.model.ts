@@ -62,6 +62,14 @@ export interface PropertyResponse {
   propertyCondition?: string;
   media_files?: string[] | null;
   mediaFiles?: string[] | null;
+  contact_name?: string;
+  contactName?: string;
+  contact_email?: string;
+  contactEmail?: string;
+  contact_phone?: string;
+  contactPhone?: string;
+  contact_agency?: string;
+  contactAgency?: string;
   actionType?: 'BUY' | 'RENT' | string;
 }
 
