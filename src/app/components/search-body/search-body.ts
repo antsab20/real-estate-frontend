@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { MapComponent } from '../map/map';
 import { PropertiesService } from '../../../api/service/properties.service';
-import { PropertyListing } from '../../../api/model/model';
+import { PropertyApi, PropertyListing } from '../../../api/model/model';
 
 @Component({
   selector: 'app-search-body',
@@ -129,9 +130,70 @@ export class SearchBodyComponent {
   private fetchProperties(params: Params): void {
     this.propertiesService
       .searchProperties(params)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        switchMap((rows) => this.mapProperties(rows, params)),
+        catchError(() => of([])),
+        takeUntilDestroyed(this.destroyRef)
+      )
       .subscribe((properties) => {
         this.properties = properties;
       });
+  }
+
+  private mapProperties(rows: PropertyApi[], params: Params): Observable<PropertyListing[]> {
+    if (!rows.length) {
+      return of([]);
+    }
+    const fallbackLocation = (params['location'] as string) ?? 'Barcelona';
+    return forkJoin(rows.map((property) => this.mapProperty(property, fallbackLocation)));
+  }
+
+  private mapProperty(property: PropertyApi, fallbackLocation: string): Observable<PropertyListing> {
+    const location =
+      property.location ?? property.address ?? property.city ?? property.neighborhood ?? fallbackLocation;
+    const propertyType = property.property_type ?? property.propertyType ?? 'Home';
+    const actionTypeRaw = (property.listing_intent ?? property.actionType ?? 'BUY').toString();
+    const actionType: 'BUY' | 'RENT' = actionTypeRaw.toUpperCase() === 'RENT' ? 'RENT' : 'BUY';
+    const price = this.parsePrice(property.desired_price ?? property.price);
+    const title = property.listing_title ?? property.title ?? `${propertyType} in ${location}`;
+    const rooms = property.rooms ?? 0;
+    const bedrooms = property.bedrooms ?? 0;
+    const bathrooms = property.bathrooms ?? 0;
+
+    return this.resolvePrimaryImage(property.media_files).pipe(
+      map((image) => ({
+        id: property.id,
+        title,
+        location,
+        price,
+        rooms,
+        bedrooms,
+        bathrooms,
+        image,
+        propertyType,
+        actionType
+      }))
+    );
+  }
+
+  private resolvePrimaryImage(mediaFiles?: string[] | null): Observable<string> {
+    const candidate = mediaFiles?.[0];
+    if (!candidate) {
+      return of('/homes/home1.png');
+    }
+    if (candidate.startsWith('http')) {
+      return of(candidate);
+    }
+    return this.propertiesService
+      .getPresignedUrl(candidate)
+      .pipe(catchError(() => of('/homes/home1.png')));
+  }
+
+  private parsePrice(value?: number | string): number {
+    if (value === undefined || value === null) {
+      return 0;
+    }
+    const parsed = typeof value === 'string' ? Number(value) : value;
+    return Number.isNaN(parsed) ? 0 : parsed;
   }
 }
