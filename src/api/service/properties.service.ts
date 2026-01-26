@@ -18,6 +18,10 @@ export class PropertiesService {
       .pipe(map((response) => response.url));
   }
 
+  public getProperty(id: string): Observable<PropertyApi> {
+    return this.httpClient.get<PropertyApi>(`${this.basePath}/properties/${id}`);
+  }
+
   public searchProperties(params: Record<string, string | number | null | undefined>): Observable<PropertyApi[]> {
     return this.httpClient.get<PropertyApi[]>(`${this.basePath}/properties/search`, {
       params: this.buildParams(params)
