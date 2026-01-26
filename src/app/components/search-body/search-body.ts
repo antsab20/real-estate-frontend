@@ -156,9 +156,9 @@ export class SearchBodyComponent {
     const actionType: 'BUY' | 'RENT' = actionTypeRaw.toUpperCase() === 'RENT' ? 'RENT' : 'BUY';
     const price = this.parsePrice(property.desired_price ?? property.price);
     const title = property.listing_title ?? property.title ?? `${propertyType} in ${location}`;
-    const rooms = property.rooms ?? 0;
-    const bedrooms = property.bedrooms ?? 0;
-    const bathrooms = property.bathrooms ?? 0;
+    const rooms = this.parseCount(property.rooms);
+    const bedrooms = this.parseCount(property.bedrooms);
+    const bathrooms = this.parseCount(property.bathrooms);
 
     return this.resolvePrimaryImage(property.media_files).pipe(
       map((image) => ({
@@ -190,6 +190,14 @@ export class SearchBodyComponent {
   }
 
   private parsePrice(value?: number | string): number {
+    if (value === undefined || value === null) {
+      return 0;
+    }
+    const parsed = typeof value === 'string' ? Number(value) : value;
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
+  private parseCount(value?: number | string | null): number {
     if (value === undefined || value === null) {
       return 0;
     }
