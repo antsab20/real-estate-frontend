@@ -1,9 +1,19 @@
 <section class="property-details">
   <div class="property-details__hero" *ngIf="!isLoading && !hasError && property">
     <div class="property-details__gallery">
-      <button class="property-details__main-image" type="button" (click)="openImageModal()">
+      <button
+        class="property-details__main-image"
+        type="button"
+        (click)="openImageModal()"
+        *ngIf="selectedImage; else noImage"
+      >
         <img [src]="selectedImage" [alt]="titleText" />
       </button>
+      <ng-template #noImage>
+        <div class="property-details__main-image property-details__main-image--empty">
+          <span>No photos available</span>
+        </div>
+      </ng-template>
       <div class="property-details__thumbnails" *ngIf="images.length > 1">
         <button
           class="thumbnail-nav"

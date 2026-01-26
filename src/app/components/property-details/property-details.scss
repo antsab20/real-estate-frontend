@@ -41,6 +41,15 @@
   }
 }
 
+.property-details__main-image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
 .property-details__main-image img {
   width: 100%;
   height: 100%;
