@@ -112,6 +112,10 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 16px 28px rgba(15, 23, 42, 0.06);
 }
 
 .summary__eyebrow {
@@ -174,23 +178,43 @@
   color: #64748b;
 }
 
-.summary__details {
-  background: #f8fafc;
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: inset 0 0 0 1px #e2e8f0;
-}
-
-.summary__details h2 {
-  margin-bottom: 12px;
-  font-size: 1.1rem;
-  color: #111827;
-}
-
 .property-details__content {
   display: grid;
   gap: 24px;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.property-details__details {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 16px 28px rgba(15, 23, 42, 0.06);
+}
+
+.property-details__details h2 {
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+  color: #111827;
+}
+
+.property-details__map {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.property-details__map--empty {
+  border-radius: 20px;
+  border: 1px dashed #cbd5f5;
+  padding: 24px;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.property-details__map--empty h3 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  color: #111827;
 }
 
 .content__panel {
@@ -251,6 +275,10 @@
   height: 300px;
 }
 
+.map-shell--hero .map-shell__canvas {
+  height: clamp(260px, 34vw, 420px);
+}
+
 .property-details__loading,
 .property-details__error {
   background: #fff;
@@ -305,12 +333,16 @@
     grid-template-columns: 1fr;
   }
 
-  .summary__details {
-    padding: 18px;
+  .property-details__summary {
+    padding: 24px;
   }
 
   .property-details__main-image {
     height: clamp(320px, 58vw, 520px);
+  }
+
+  .map-shell--hero .map-shell__canvas {
+    height: clamp(240px, 44vw, 360px);
   }
 
   .thumbnail-track {
@@ -327,6 +359,15 @@
     padding: 24px;
   }
 
+  .property-details__summary {
+    padding: 24px;
+  }
+
+  .property-details__details,
+  .content__panel {
+    padding: 24px;
+  }
+
   .property-details__content {
     gap: 20px;
   }
@@ -334,6 +375,10 @@
   .property-details__main-image {
     min-height: 280px;
     height: clamp(280px, 68vw, 440px);
+  }
+
+  .map-shell--hero .map-shell__canvas {
+    height: clamp(220px, 58vw, 320px);
   }
 
   .thumbnail-track {
