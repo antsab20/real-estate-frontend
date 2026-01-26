@@ -37,34 +37,17 @@
         </button>
       </div>
     </div>
-
-    <div class="property-details__summary">
-      <div class="summary__eyebrow">{{ intentText }}</div>
-      <h1>{{ titleText }}</h1>
-      <p class="summary__location">{{ locationText }}</p>
-      <div class="summary__price">{{ priceText }}</div>
-      <div class="summary__tags">
-        <span>{{ typeText }}</span>
-        <span *ngIf="property.listing_intent || property.listingIntent">
-          {{ property.listing_intent ?? property.listingIntent }}
-        </span>
-      </div>
-      <div class="summary__stats" *ngIf="stats.length">
-        <div class="summary__stat" *ngFor="let stat of stats">
-          <span class="stat__value">{{ stat.value }}</span>
-          <span class="stat__label">{{ stat.label }}</span>
-        </div>
-      </div>
-      <div class="summary__details" *ngIf="details.length">
-        <h2>Property details</h2>
-        <div class="details-grid">
-          <div class="details-row" *ngFor="let detail of details">
-            <span class="details-label">{{ detail.label }}</span>
-            <span class="details-value">{{ detail.value }}</span>
-          </div>
-        </div>
+    <div class="property-details__map" *ngIf="hasCoordinates; else noMap">
+      <div class="map-shell map-shell--hero">
+        <div #mapCanvas class="map-shell__canvas"></div>
       </div>
     </div>
+    <ng-template #noMap>
+      <div class="property-details__map property-details__map--empty">
+        <h3>Map unavailable</h3>
+        <p>We do not have coordinates for this listing yet.</p>
+      </div>
+    </ng-template>
   </div>
 
   <div
@@ -89,6 +72,35 @@
     <a routerLink="/">Back to home</a>
   </div>
 
+  <div class="property-details__summary" *ngIf="!isLoading && !hasError && property">
+    <div class="summary__eyebrow">{{ intentText }}</div>
+    <h1>{{ titleText }}</h1>
+    <p class="summary__location">{{ locationText }}</p>
+    <div class="summary__price">{{ priceText }}</div>
+    <div class="summary__tags">
+      <span>{{ typeText }}</span>
+      <span *ngIf="property.listing_intent || property.listingIntent">
+        {{ property.listing_intent ?? property.listingIntent }}
+      </span>
+    </div>
+    <div class="summary__stats" *ngIf="stats.length">
+      <div class="summary__stat" *ngFor="let stat of stats">
+        <span class="stat__value">{{ stat.value }}</span>
+        <span class="stat__label">{{ stat.label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="property-details__details" *ngIf="!isLoading && !hasError && details.length">
+    <h2>Property details</h2>
+    <div class="details-grid">
+      <div class="details-row" *ngFor="let detail of details">
+        <span class="details-label">{{ detail.label }}</span>
+        <span class="details-value">{{ detail.value }}</span>
+      </div>
+    </div>
+  </section>
+
   <div class="property-details__content" *ngIf="!isLoading && !hasError && property">
     <section class="content__panel" *ngIf="listingDetails.length">
       <h2>Listing details</h2>
@@ -105,20 +117,12 @@
       <p>{{ property.description }}</p>
     </section>
 
-    <section
-      class="content__panel"
-      *ngIf="locationDetails.length || hasCoordinates"
-    >
+    <section class="content__panel" *ngIf="locationDetails.length">
       <h2>Location</h2>
-      <div class="panel-stack">
-        <div class="details-grid" *ngIf="locationDetails.length">
-          <div class="details-row" *ngFor="let detail of locationDetails">
-            <span class="details-label">{{ detail.label }}</span>
-            <span class="details-value">{{ detail.value }}</span>
-          </div>
-        </div>
-        <div class="map-shell" *ngIf="hasCoordinates">
-          <div #mapCanvas class="map-shell__canvas"></div>
+      <div class="details-grid">
+        <div class="details-row" *ngFor="let detail of locationDetails">
+          <span class="details-label">{{ detail.label }}</span>
+          <span class="details-value">{{ detail.value }}</span>
         </div>
       </div>
     </section>
