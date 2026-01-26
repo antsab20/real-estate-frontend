@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import * as maplibregl from 'maplibre-gl';
 import { PropertiesService } from '../../../api/service/properties.service';
-import { PropertyCreatePayload } from '../../../api/model/model';
+import { PropertyCreateRequestBody } from '../../../api/model/model';
 
 @Component({
   selector: 'app-add-property',
@@ -41,7 +41,7 @@ export class AddPropertyComponent implements OnDestroy {
     'dupa 2011'
   ];
 
-  propertyData: PropertyCreatePayload & { mediaFiles: File[] } = {
+  propertyData: PropertyCreateRequestBody & { mediaFiles: File[] } = {
     listingIntent: 'Sell',
     listingTitle: '',
     desiredPrice: '',

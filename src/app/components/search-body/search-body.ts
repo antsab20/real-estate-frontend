@@ -6,7 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { MapComponent } from '../map/map';
 import { PropertiesService } from '../../../api/service/properties.service';
-import { PropertyApi, PropertyListing } from '../../../api/model/model';
+import { PropertyListing, PropertyResponse } from '../../../api/model/model';
 
 @Component({
   selector: 'app-search-body',
@@ -140,7 +140,7 @@ export class SearchBodyComponent {
       });
   }
 
-  private mapProperties(rows: PropertyApi[], params: Params): Observable<PropertyListing[]> {
+  private mapProperties(rows: PropertyResponse[], params: Params): Observable<PropertyListing[]> {
     if (!rows.length) {
       return of([]);
     }
@@ -148,7 +148,7 @@ export class SearchBodyComponent {
     return forkJoin(rows.map((property) => this.mapProperty(property, fallbackLocation)));
   }
 
-  private mapProperty(property: PropertyApi, fallbackLocation: string): Observable<PropertyListing> {
+  private mapProperty(property: PropertyResponse, fallbackLocation: string): Observable<PropertyListing> {
     const location =
       property.location ?? property.address ?? property.city ?? property.neighborhood ?? fallbackLocation;
     const propertyType = property.property_type ?? property.propertyType ?? 'Home';

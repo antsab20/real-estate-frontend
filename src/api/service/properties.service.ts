@@ -3,10 +3,10 @@ import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../environment/environment';
 import {
-  PropertyApi,
   PropertyCreateRequest,
   PropertyPresignRequest,
-  PropertyPresignResponse
+  PropertyPresignResponse,
+  PropertyResponse
 } from '../model/model';
 
 @Injectable({ providedIn: 'root' })
@@ -34,16 +34,18 @@ export class PropertiesService {
     });
   }
 
-  public createProperty(payload: PropertyCreateRequest): Observable<PropertyApi> {
-    return this.httpClient.post<PropertyApi>(`${this.basePath}/properties`, payload);
+  public createProperty(payload: PropertyCreateRequest): Observable<PropertyResponse> {
+    return this.httpClient.post<PropertyResponse>(`${this.basePath}/properties`, payload);
   }
 
-  public getProperty(id: string): Observable<PropertyApi> {
-    return this.httpClient.get<PropertyApi>(`${this.basePath}/properties/${id}`);
+  public getProperty(id: string): Observable<PropertyResponse> {
+    return this.httpClient.get<PropertyResponse>(`${this.basePath}/properties/${id}`);
   }
 
-  public searchProperties(params: Record<string, string | number | null | undefined>): Observable<PropertyApi[]> {
-    return this.httpClient.get<PropertyApi[]>(`${this.basePath}/properties/search`, {
+  public searchProperties(
+    params: Record<string, string | number | null | undefined>
+  ): Observable<PropertyResponse[]> {
+    return this.httpClient.get<PropertyResponse[]>(`${this.basePath}/properties/search`, {
       params: this.buildParams(params)
     });
   }
