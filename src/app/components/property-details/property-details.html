@@ -37,17 +37,6 @@
         </button>
       </div>
     </div>
-    <div class="property-details__map" *ngIf="hasCoordinates; else noMap">
-      <div class="map-shell map-shell--hero">
-        <div #mapCanvas class="map-shell__canvas"></div>
-      </div>
-    </div>
-    <ng-template #noMap>
-      <div class="property-details__map property-details__map--empty">
-        <h3>Map unavailable</h3>
-        <p>We do not have coordinates for this listing yet.</p>
-      </div>
-    </ng-template>
   </div>
 
   <div
@@ -93,7 +82,7 @@
 
   <section class="property-details__details" *ngIf="!isLoading && !hasError && details.length">
     <h2>Property details</h2>
-    <div class="details-grid">
+    <div class="details-grid details-grid--cards">
       <div class="details-card" *ngFor="let detail of details">
         <span class="details-label">{{ detail.label }}</span>
         <span class="details-value">{{ detail.value }}</span>
@@ -104,7 +93,7 @@
   <div class="property-details__content" *ngIf="!isLoading && !hasError && property">
     <section class="content__panel" *ngIf="listingDetails.length">
       <h2>Listing details</h2>
-      <div class="details-grid">
+      <div class="details-grid details-grid--cards">
         <div class="details-card" *ngFor="let detail of listingDetails">
           <span class="details-label">{{ detail.label }}</span>
           <span class="details-value">{{ detail.value }}</span>
@@ -117,9 +106,20 @@
       <p class="overview-text">{{ property.description }}</p>
     </section>
 
-    <section class="content__panel" *ngIf="locationDetails.length">
+    <section class="content__panel content__panel--full" *ngIf="locationDetails.length">
       <h2>Location</h2>
-      <div class="details-grid">
+      <div class="location-shell" *ngIf="hasCoordinates; else noMap">
+        <div class="map-shell map-shell--location">
+          <div #mapCanvas class="map-shell__canvas"></div>
+        </div>
+      </div>
+      <ng-template #noMap>
+        <div class="property-details__map property-details__map--empty">
+          <h3>Map unavailable</h3>
+          <p>We do not have coordinates for this listing yet.</p>
+        </div>
+      </ng-template>
+      <div class="details-grid details-grid--cards">
         <div class="details-card" *ngFor="let detail of locationDetails">
           <span class="details-label">{{ detail.label }}</span>
           <span class="details-value">{{ detail.value }}</span>
@@ -129,7 +129,7 @@
 
     <section class="content__panel" *ngIf="contactDetails.length">
       <h2>Contact details</h2>
-      <div class="details-grid">
+      <div class="details-grid details-grid--cards">
         <div class="details-card" *ngFor="let detail of contactDetails">
           <span class="details-label">{{ detail.label }}</span>
           <span class="details-value">{{ detail.value }}</span>
