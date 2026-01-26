@@ -15,6 +15,7 @@ import { PropertyCreateRequestBody } from '../../../api/model/model';
   styleUrls: ['./add-property.scss']
 })
 export class AddPropertyComponent implements OnDestroy {
+  activeTab: 'details' | 'media' | 'publish' = 'details';
   listingIntents = ['Sell', 'Rent'];
   propertyTypes = ['Apartment', 'House', 'Commercial Space', 'Land'];
   compartmentalizations = ['Decomandat', 'Semidecomandat', 'Nedecomandat', 'Circular'];
@@ -107,6 +108,10 @@ export class AddPropertyComponent implements OnDestroy {
   ngOnDestroy(): void {
     this.clearMediaPreviews();
     this.mapPreview?.remove();
+  }
+
+  setActiveTab(tab: 'details' | 'media' | 'publish'): void {
+    this.activeTab = tab;
   }
 
   setListingIntent(intent: string): void {
