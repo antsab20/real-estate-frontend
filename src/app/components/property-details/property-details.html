@@ -1,19 +1,9 @@
 <section class="property-details">
   <div class="property-details__hero" *ngIf="!isLoading && !hasError && property">
     <div class="property-details__gallery">
-      <button
-        class="property-details__main-image"
-        type="button"
-        (click)="openImageModal()"
-        *ngIf="selectedImage; else noImage"
-      >
+      <button class="property-details__main-image" type="button" (click)="openImageModal()">
         <img [src]="selectedImage" [alt]="titleText" />
       </button>
-      <ng-template #noImage>
-        <div class="property-details__main-image property-details__main-image--empty">
-          <span>No photos available</span>
-        </div>
-      </ng-template>
       <div class="property-details__thumbnails" *ngIf="images.length > 1">
         <button
           class="thumbnail-nav"
@@ -113,7 +103,7 @@
 
     <section class="content__panel" *ngIf="property.description">
       <h2>Overview</h2>
-      <p class="overview-text">{{ property.description }}</p>
+      <p>{{ property.description }}</p>
     </section>
 
     <section class="content__panel content__panel--full" *ngIf="locationDetails.length">

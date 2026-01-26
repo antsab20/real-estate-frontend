@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, forkJoin, map, Observable, of } from 'rxjs';
+import { catchError, forkJoin, Observable, of } from 'rxjs';
 import * as maplibregl from 'maplibre-gl';
 import { PropertyResponse } from '../../../api/model/model';
 import { PropertiesService } from '../../../api/service/properties.service';
@@ -52,6 +52,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   private mapMarker?: maplibregl.Marker;
   private pendingCoordinates?: { lat: number; lng: number };
   private readonly maptilerKey = 'BXcXJaLdS37XRX5LFpHl';
+  private readonly useMockData = true;
 
   @ViewChild('mapCanvas') mapCanvas?: ElementRef<HTMLDivElement>;
 
@@ -81,7 +82,10 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   get selectedImage(): string {
-    return this.images[this.selectedImageIndex] ?? this.images[0] ?? '';
+    if (!this.images.length) {
+      return '/homes/home1.png';
+    }
+    return this.images[this.selectedImageIndex] ?? this.images[0];
   }
 
   get visibleImages(): string[] {
@@ -102,9 +106,6 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   openImageModal(): void {
-    if (!this.selectedImage) {
-      return;
-    }
     this.isImageModalOpen = true;
   }
 
@@ -129,6 +130,46 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   private fetchProperty(id: string): void {
     this.isLoading = true;
     this.hasError = false;
+
+    if (this.useMockData) {
+      const mockProperty: PropertyResponse = {
+        id,
+        listing_intent: 'Sell',
+        listing_title: 'fdfdsfdsfsd',
+        desired_price: '200000.00',
+        property_type: 'Apartment',
+        rooms: 0,
+        bedrooms: 3,
+        bathrooms: 3,
+        square_feet: 4535434,
+        house_square_meters: '0.00',
+        land_square_meters: '0.00',
+        land_frontage: '0.00',
+        compartmentalization: 'Nedecomandat',
+        confort: '3',
+        level: '12',
+        construction_year: '1941-1977',
+        property_condition: 'Renovated',
+        description: 'fdsdddda\nfds\nsd\nd\nfd\nfsd',
+        contact_name: 'SABIN ANTOHE',
+        contact_email: 'antohe.sabin@yahoo.com',
+        contact_phone: '0743693283',
+        latitude: 44.43083,
+        longitude: 26.12227,
+        media_files: [
+          '/homes/home1.png',
+          '/homes/home2.png',
+          '/homes/home3.png',
+          '/homes/home4.png',
+          '/homes/home5.png',
+          '/homes/home6.png'
+        ]
+      };
+      this.property = mockProperty;
+      this.hydrateView(mockProperty);
+      this.isLoading = false;
+      return;
+    }
 
     this.propertiesService
       .getProperty(id)
@@ -178,7 +219,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
     const mediaFiles = data.media_files ?? data.mediaFiles ?? [];
     this.resolveMediaUrls(mediaFiles).subscribe((urls) => {
-      this.images = urls;
+      this.images = urls.length ? urls : ['/homes/home1.png'];
       this.selectedImageIndex = 0;
       this.thumbnailStart = 0;
     });
@@ -199,7 +240,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   private resolveMediaUrls(mediaFiles: string[]): Observable<string[]> {
     const keys = mediaFiles.filter((item) => Boolean(item));
     if (!keys.length) {
-      return of([]);
+      return of(['/homes/home1.png']);
     }
 
     return forkJoin(
@@ -210,11 +251,8 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
         return this.propertiesService
           .getPresignedUrl(key)
-          .pipe(catchError(() => of('')));
+          .pipe(catchError(() => of('/homes/home1.png')));
       })
-    ).pipe(
-      catchError(() => of([])),
-      map((urls) => urls.filter((url) => Boolean(url)))
     );
   }
 
@@ -235,9 +273,8 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   private resolveCoordinates(data: PropertyResponse): { lat: number; lng: number } | null {
-    const legacyCoords = data as PropertyResponse & { lat?: number | string; lng?: number | string };
-    const latRaw = data.latitude ?? legacyCoords.lat;
-    const lngRaw = data.longitude ?? legacyCoords.lng;
+    const latRaw = data.latitude;
+    const lngRaw = data.longitude;
     if (latRaw === undefined || lngRaw === undefined || latRaw === null || lngRaw === null) {
       return null;
     }
@@ -360,14 +397,13 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
       }
       details.push({ label, value: String(value) });
     };
-    const legacyCoords = data as PropertyResponse & { lat?: number | string; lng?: number | string };
 
     pushDetail('Address', data.address);
     pushDetail('Neighborhood', data.neighborhood);
     pushDetail('City', data.city);
     pushDetail('Postal code', data.postalCode);
-    pushDetail('Latitude', data.latitude ?? legacyCoords.lat ?? null);
-    pushDetail('Longitude', data.longitude ?? legacyCoords.lng ?? null);
+    pushDetail('Latitude', data.latitude ?? null);
+    pushDetail('Longitude', data.longitude ?? null);
 
     return details;
   }
