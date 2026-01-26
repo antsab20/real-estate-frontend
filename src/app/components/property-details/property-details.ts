@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, forkJoin, Observable, of } from 'rxjs';
 import * as maplibregl from 'maplibre-gl';
-import { PropertyApi } from '../../../api/model/model';
+import { PropertyResponse } from '../../../api/model/model';
 import { PropertiesService } from '../../../api/service/properties.service';
 
 interface DetailItem {
@@ -24,7 +24,7 @@ interface StatItem {
   styleUrls: ['./property-details.scss']
 })
 export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestroy {
-  property: PropertyApi | null = null;
+  property: PropertyResponse | null = null;
   isLoading = true;
   hasError = false;
 
@@ -144,7 +144,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
       });
   }
 
-  private hydrateView(data: PropertyApi): void {
+  private hydrateView(data: PropertyResponse): void {
     this.titleText =
       data.listing_title ?? data.listingTitle ?? `${this.resolvePropertyType(data)} in ${this.resolveLocation(data)}`;
     this.intentText = data.listing_intent ?? data.listingIntent ?? 'Listing';
@@ -204,7 +204,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     );
   }
 
-  private resolvePropertyType(data: PropertyApi): string {
+  private resolvePropertyType(data: PropertyResponse): string {
     const raw = (data.property_type ?? data.propertyType ?? '').toLowerCase();
     if (raw.includes('apartment')) return 'Apartment';
     if (raw.includes('house')) return 'House';
@@ -213,14 +213,14 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     return data.property_type ?? data.propertyType ?? 'Property';
   }
 
-  private resolveLocation(data: PropertyApi): string {
+  private resolveLocation(data: PropertyResponse): string {
     const parts = [data.address, data.neighborhood, data.city, data.postalCode].filter(
       (value): value is string => Boolean(value)
     );
     return parts.join(', ') || 'Location available on request';
   }
 
-  private resolveCoordinates(data: PropertyApi): { lat: number; lng: number } | null {
+  private resolveCoordinates(data: PropertyResponse): { lat: number; lng: number } | null {
     const latRaw = data.latitude;
     const lngRaw = data.longitude;
     if (latRaw === undefined || lngRaw === undefined || latRaw === null || lngRaw === null) {
@@ -254,7 +254,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
       .addTo(this.map);
   }
 
-  private buildStats(data: PropertyApi): StatItem[] {
+  private buildStats(data: PropertyResponse): StatItem[] {
     const stats: StatItem[] = [];
     const bedrooms = this.formatNumber(data.bedrooms);
     const bathrooms = this.formatNumber(data.bathrooms);
@@ -269,7 +269,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     return stats;
   }
 
-  private buildDetails(data: PropertyApi): DetailItem[] {
+  private buildDetails(data: PropertyResponse): DetailItem[] {
     const details: DetailItem[] = [];
     const propertyType = this.resolvePropertyType(data).toLowerCase();
 

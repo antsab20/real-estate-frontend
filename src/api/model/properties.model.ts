@@ -11,7 +11,8 @@ export interface PropertyListing {
   actionType: 'BUY' | 'RENT';
 }
 
-export interface PropertyApi {
+// API response shape for a property (normalized and raw API field names included).
+export interface PropertyResponse {
   id: string;
   title?: string;
   listing_title?: string;
@@ -78,7 +79,8 @@ export interface PropertyPresignResponse {
   expiresIn: string | number;
 }
 
-export interface PropertyCreatePayload {
+// API request body for creating a property (camelCase only, required fields).
+export interface PropertyCreateRequestBody {
   listingIntent: string;
   listingTitle: string;
   desiredPrice: string;
@@ -114,6 +116,6 @@ export interface PropertyCreatePayload {
   contactAgency: string;
 }
 
-export interface PropertyCreateRequest extends PropertyCreatePayload {
+export interface PropertyCreateRequest extends PropertyCreateRequestBody {
   mediaKeys: string[];
 }
