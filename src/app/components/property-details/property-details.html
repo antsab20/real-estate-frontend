@@ -94,7 +94,7 @@
   <section class="property-details__details" *ngIf="!isLoading && !hasError && details.length">
     <h2>Property details</h2>
     <div class="details-grid">
-      <div class="details-row" *ngFor="let detail of details">
+      <div class="details-card" *ngFor="let detail of details">
         <span class="details-label">{{ detail.label }}</span>
         <span class="details-value">{{ detail.value }}</span>
       </div>
@@ -105,7 +105,7 @@
     <section class="content__panel" *ngIf="listingDetails.length">
       <h2>Listing details</h2>
       <div class="details-grid">
-        <div class="details-row" *ngFor="let detail of listingDetails">
+        <div class="details-card" *ngFor="let detail of listingDetails">
           <span class="details-label">{{ detail.label }}</span>
           <span class="details-value">{{ detail.value }}</span>
         </div>
@@ -114,13 +114,13 @@
 
     <section class="content__panel" *ngIf="property.description">
       <h2>Overview</h2>
-      <p>{{ property.description }}</p>
+      <p class="overview-text">{{ property.description }}</p>
     </section>
 
     <section class="content__panel" *ngIf="locationDetails.length">
       <h2>Location</h2>
       <div class="details-grid">
-        <div class="details-row" *ngFor="let detail of locationDetails">
+        <div class="details-card" *ngFor="let detail of locationDetails">
           <span class="details-label">{{ detail.label }}</span>
           <span class="details-value">{{ detail.value }}</span>
         </div>
@@ -130,7 +130,7 @@
     <section class="content__panel" *ngIf="contactDetails.length">
       <h2>Contact details</h2>
       <div class="details-grid">
-        <div class="details-row" *ngFor="let detail of contactDetails">
+        <div class="details-card" *ngFor="let detail of contactDetails">
           <span class="details-label">{{ detail.label }}</span>
           <span class="details-value">{{ detail.value }}</span>
         </div>
