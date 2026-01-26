@@ -51,7 +51,7 @@
             </button>
           </div>
           <div class="field-row">
-            <label class="field">
+            <label class="field" [class.field--error]="isFieldMissing('listingTitle')">
               <span>Listing title</span>
               <input
                 type="text"
@@ -106,14 +106,14 @@
           <div class="property-details" [ngSwitch]="propertyData.propertyType">
             <div *ngSwitchCase="'Land'" class="property-details__grid">
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('landType')">
                   <span>Type of land</span>
                   <select name="landType" [(ngModel)]="propertyData.landType">
                     <option value="" disabled>Select type</option>
                     <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('landClassification')">
                   <span>Land classification</span>
                   <select name="landClassification" [(ngModel)]="propertyData.landClassification">
                     <option value="" disabled>Select classification</option>
@@ -122,7 +122,7 @@
                     </option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('landSquareMeters')">
                   <span>Land size (mp)</span>
                   <input
                     type="number"
@@ -132,7 +132,7 @@
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('landFrontage')">
                   <span>Front stradal (m)</span>
                   <input
                     type="number"
@@ -140,7 +140,7 @@
                     [(ngModel)]="propertyData.landFrontage"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('desiredPrice')">
                   <span>Price</span>
                   <input
                     type="text"
@@ -153,14 +153,14 @@
             </div>
             <div *ngSwitchCase="'Commercial Space'" class="property-details__grid">
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('commercialCategory')">
                   <span>Category</span>
                   <select name="commercialCategory" [(ngModel)]="propertyData.commercialCategory">
                     <option value="" disabled>Select category</option>
                     <option *ngFor="let category of commercialCategories" [value]="category">{{ category }}</option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('squareFeet')">
                   <span>Square feet</span>
                   <input
                     type="number"
@@ -170,7 +170,7 @@
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('desiredPrice')">
                   <span>Price</span>
                   <input
                     type="text"
@@ -183,7 +183,7 @@
             </div>
             <div *ngSwitchCase="'House'" class="property-details__grid">
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('bedrooms')">
                   <span>Bedrooms</span>
                   <input
                     type="number"
@@ -193,7 +193,7 @@
                     [(ngModel)]="propertyData.bedrooms"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('bathrooms')">
                   <span>Bathrooms</span>
                   <input
                     type="number"
@@ -203,7 +203,7 @@
                     [(ngModel)]="propertyData.bathrooms"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('houseSquareMeters')">
                   <span>House size (sqm)</span>
                   <input
                     type="number"
@@ -211,7 +211,7 @@
                     [(ngModel)]="propertyData.houseSquareMeters"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('landSquareMeters')">
                   <span>Land size (sqm)</span>
                   <input
                     type="number"
@@ -219,7 +219,7 @@
                     [(ngModel)]="propertyData.landSquareMeters"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('constructionYear')">
                   <span>Construction year</span>
                   <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
                     <option value="" disabled>Select option</option>
@@ -230,7 +230,7 @@
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('desiredPrice')">
                   <span>Price</span>
                   <input
                     type="text"
@@ -239,14 +239,14 @@
                     [(ngModel)]="propertyData.desiredPrice"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('houseType')">
                   <span>House type</span>
                   <select name="houseType" [(ngModel)]="propertyData.houseType">
                     <option value="" disabled>Select type</option>
                     <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('levelsAboveParter')">
                   <span>Number of levels above Parter</span>
                   <input
                     type="number"
@@ -256,7 +256,7 @@
                     [(ngModel)]="propertyData.levelsAboveParter"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('propertyCondition')">
                   <span>Property condition</span>
                   <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
                     <option value="" disabled>Select condition</option>
@@ -269,7 +269,7 @@
             </div>
             <div *ngSwitchDefault class="property-details__grid">
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('bedrooms')">
                   <span>Bedrooms</span>
                   <input
                     type="number"
@@ -279,7 +279,7 @@
                     [(ngModel)]="propertyData.bedrooms"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('bathrooms')">
                   <span>Bathrooms</span>
                   <input
                     type="number"
@@ -289,7 +289,7 @@
                     [(ngModel)]="propertyData.bathrooms"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('squareFeet')">
                   <span>Square feet</span>
                   <input
                     type="number"
@@ -297,7 +297,7 @@
                     [(ngModel)]="propertyData.squareFeet"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('constructionYear')">
                   <span>Construction year</span>
                   <select name="constructionYear" [(ngModel)]="propertyData.constructionYear">
                     <option value="" disabled>Select option</option>
@@ -306,7 +306,7 @@
                     </option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('level')">
                   <span>Level</span>
                   <select name="level" [(ngModel)]="propertyData.level">
                     <option value="" disabled>Select option</option>
@@ -317,7 +317,7 @@
                 </label>
               </div>
               <div class="property-details__column">
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('desiredPrice')">
                   <span>Price</span>
                   <input
                     type="text"
@@ -326,7 +326,7 @@
                     [(ngModel)]="propertyData.desiredPrice"
                   />
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('compartmentalization')">
                   <span>Compartmentalization</span>
                   <select name="compartmentalization" [(ngModel)]="propertyData.compartmentalization">
                     <option value="" disabled>Select option</option>
@@ -335,7 +335,7 @@
                     </option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('confort')">
                   <span>Comfort</span>
                   <select name="confort" [(ngModel)]="propertyData.confort">
                     <option value="" disabled>Select option</option>
@@ -344,7 +344,7 @@
                     </option>
                   </select>
                 </label>
-                <label class="field">
+                <label class="field" [class.field--error]="isFieldMissing('propertyCondition')">
                   <span>Property condition</span>
                   <select name="propertyCondition" [(ngModel)]="propertyData.propertyCondition">
                     <option value="" disabled>Select condition</option>
@@ -358,7 +358,7 @@
           </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" [class.panel--error]="isFieldMissing('latitude') || isFieldMissing('longitude')">
           <h2>Location</h2>
           <div class="panel__row">
             <div>
@@ -376,7 +376,7 @@
 
         <section class="panel">
           <h2>Description</h2>
-          <label class="field">
+          <label class="field" [class.field--error]="isFieldMissing('description')">
             <span>Description</span>
             <textarea
               rows="5"
@@ -389,7 +389,7 @@
 
         <section class="panel panel--upload">
           <h2>Photos &amp; media</h2>
-          <div class="upload-area">
+          <div class="upload-area" [class.upload-area--error]="isFieldMissing('mediaFiles')">
             <div>
               <strong>Drag &amp; drop</strong>
               <p>Upload high-resolution photos, floor plans, or a video walkthrough.</p>
@@ -434,7 +434,7 @@
         <section class="panel panel--contact">
           <h2>Contact details</h2>
           <div class="field-row">
-            <label class="field">
+            <label class="field" [class.field--error]="isFieldMissing('contactName')">
               <span>Full name</span>
               <input
                 type="text"
@@ -443,7 +443,7 @@
                 [(ngModel)]="propertyData.contactName"
               />
             </label>
-            <label class="field">
+            <label class="field" [class.field--error]="isFieldMissing('contactEmail')">
               <span>Email</span>
               <input
                 type="email"
@@ -454,7 +454,7 @@
             </label>
           </div>
           <div class="field-row">
-            <label class="field">
+            <label class="field" [class.field--error]="isFieldMissing('contactPhone')">
               <span>Phone number</span>
               <input
                 type="tel"
@@ -463,7 +463,7 @@
                 [(ngModel)]="propertyData.contactPhone"
               />
             </label>
-            <label class="field">
+            <label class="field" [class.field--error]="isFieldMissing('contactAgency')">
               <span>Agency</span>
               <input
                 type="text"
@@ -474,7 +474,12 @@
             </label>
           </div>
           <div class="cta-row">
-            <button class="btn btn-primary" type="button" (click)="submitProperty()" [disabled]="isSubmitting">
+            <button
+              class="btn btn-primary"
+              type="button"
+              (click)="submitProperty()"
+              [disabled]="isSubmitting || !isFormComplete()"
+            >
               {{ isSubmitting ? 'Saving...' : 'Continue' }}
             </button>
             <span class="helper" *ngIf="!submitSuccess">You can save and finish later.</span>
