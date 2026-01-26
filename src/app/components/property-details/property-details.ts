@@ -52,6 +52,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
   private mapMarker?: maplibregl.Marker;
   private pendingCoordinates?: { lat: number; lng: number };
   private readonly maptilerKey = 'BXcXJaLdS37XRX5LFpHl';
+  private readonly useMockData = true;
 
   @ViewChild('mapCanvas') mapCanvas?: ElementRef<HTMLDivElement>;
 
@@ -130,6 +131,46 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
     this.isLoading = true;
     this.hasError = false;
 
+    if (this.useMockData) {
+      const mockProperty: PropertyResponse = {
+        id,
+        listing_intent: 'Sell',
+        listing_title: 'fdfdsfdsfsd',
+        desired_price: '200000.00',
+        property_type: 'Apartment',
+        rooms: 0,
+        bedrooms: 3,
+        bathrooms: 3,
+        square_feet: 4535434,
+        house_square_meters: '0.00',
+        land_square_meters: '0.00',
+        land_frontage: '0.00',
+        compartmentalization: 'Nedecomandat',
+        confort: '3',
+        level: '12',
+        construction_year: '1941-1977',
+        property_condition: 'Renovated',
+        description: 'fdsdddda\nfds\nsd\nd\nfd\nfsd',
+        contact_name: 'SABIN ANTOHE',
+        contact_email: 'antohe.sabin@yahoo.com',
+        contact_phone: '0743693283',
+        latitude: 44.43083,
+        longitude: 26.12227,
+        media_files: [
+          '/homes/home1.png',
+          '/homes/home2.png',
+          '/homes/home3.png',
+          '/homes/home4.png',
+          '/homes/home5.png',
+          '/homes/home6.png'
+        ]
+      };
+      this.property = mockProperty;
+      this.hydrateView(mockProperty);
+      this.isLoading = false;
+      return;
+    }
+
     this.propertiesService
       .getProperty(id)
       .pipe(
@@ -204,7 +245,7 @@ export class PropertyDetailsComponent implements OnInit, AfterViewInit, OnDestro
 
     return forkJoin(
       keys.map((key) => {
-        if (key.startsWith('http')) {
+        if (key.startsWith('http') || key.startsWith('/')) {
           return of(key);
         }
 
