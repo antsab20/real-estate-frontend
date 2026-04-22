@@ -27,6 +27,7 @@ export class SearchBodyComponent {
     propertyType: '',
     minPrice: null as number | null,
     maxPrice: null as number | null,
+    rooms: null as number | null,
     bedrooms: null as number | null,
     bathrooms: null as number | null,
     squareFeet: null as number | null,
@@ -87,6 +88,7 @@ export class SearchBodyComponent {
         this.filters.propertyType = params['propertyType'] ?? '';
         this.filters.minPrice = this.parseNumberParam(params['minPrice'] ?? null);
         this.filters.maxPrice = this.parseNumberParam(params['maxPrice'] ?? null);
+        this.filters.rooms = this.parseNumberParam(params['rooms'] ?? null);
         this.filters.bedrooms = this.parseNumberParam(params['bedrooms'] ?? null);
         this.filters.bathrooms = this.parseNumberParam(params['bathrooms'] ?? null);
         this.filters.squareFeet = this.parseNumberParam(params['squareFeet'] ?? null);
@@ -129,6 +131,10 @@ export class SearchBodyComponent {
       }
 
       if (this.filters.maxPrice !== null && property.price > this.filters.maxPrice) {
+        return false;
+      }
+
+      if (this.filters.rooms !== null && property.rooms < this.filters.rooms) {
         return false;
       }
 
@@ -228,6 +234,35 @@ export class SearchBodyComponent {
     this.updateQueryParams();
   }
 
+  clearAllFilters(): void {
+    this.filters = {
+      ...this.filters,
+      location: '',
+      propertyType: '',
+      minPrice: null,
+      maxPrice: null,
+      rooms: null,
+      bedrooms: null,
+      bathrooms: null,
+      squareFeet: null,
+      houseSquareMeters: null,
+      landSquareMeters: null,
+      landFrontage: null,
+      constructionYear: '',
+      propertyCondition: '',
+      compartmentalization: '',
+      confort: '',
+      level: '',
+      houseType: '',
+      levelsAboveParter: null,
+      commercialCategory: '',
+      landType: '',
+      landClassification: ''
+    };
+    this.showMoreFilters = false;
+    this.updateQueryParams();
+  }
+
   updateQueryParams(): void {
     const currentParams = { ...this.route.snapshot.queryParams };
     const nextParams: Params = {
@@ -237,6 +272,7 @@ export class SearchBodyComponent {
       propertyType: this.filters.propertyType || null,
       minPrice: this.filters.minPrice ?? null,
       maxPrice: this.filters.maxPrice ?? null,
+      rooms: this.filters.rooms ?? null,
       bedrooms: this.filters.bedrooms ?? null,
       bathrooms: this.filters.bathrooms ?? null,
       squareFeet: this.filters.squareFeet ?? null,

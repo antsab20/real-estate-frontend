@@ -68,6 +68,18 @@
       </label>
 
       <label class="filter-field">
+        <span>Rooms</span>
+        <input
+          type="number"
+          name="rooms"
+          min="0"
+          placeholder="Any"
+          [(ngModel)]="filters.rooms"
+          (ngModelChange)="updateQueryParams()"
+        />
+      </label>
+
+      <label class="filter-field">
         <span>Bedrooms</span>
         <input
           type="number"
@@ -86,6 +98,10 @@
         [attr.aria-expanded]="showMoreFilters"
       >
         {{ showMoreFilters ? 'Show fewer filters' : 'Show more filters' }}
+      </button>
+
+      <button class="filter-clear" type="button" (click)="clearAllFilters()">
+        Reset filters
       </button>
 
       <div class="filter-advanced" *ngIf="showMoreFilters">

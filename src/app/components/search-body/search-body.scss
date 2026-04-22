@@ -51,7 +51,6 @@
 }
 
 .filter-toggle {
-  grid-column: 1 / -1;
   justify-self: start;
   border: 1px solid rgba(47, 102, 201, 0.32);
   background: rgba(47, 102, 201, 0.08);
@@ -64,9 +63,27 @@
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
+.filter-clear {
+  justify-self: start;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  color: #1d2a3b;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
 .filter-toggle:hover {
   background: rgba(47, 102, 201, 0.14);
   border-color: rgba(47, 102, 201, 0.48);
+}
+
+.filter-clear:hover {
+  background: #f2f4f8;
+  border-color: rgba(15, 23, 42, 0.3);
 }
 
 .filter-advanced {
