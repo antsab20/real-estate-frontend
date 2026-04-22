@@ -27,7 +27,22 @@ export class SearchBodyComponent {
     propertyType: '',
     minPrice: null as number | null,
     maxPrice: null as number | null,
-    bedrooms: null as number | null
+    bedrooms: null as number | null,
+    bathrooms: null as number | null,
+    squareFeet: null as number | null,
+    houseSquareMeters: null as number | null,
+    landSquareMeters: null as number | null,
+    landFrontage: null as number | null,
+    levelsAboveParter: null as number | null,
+    constructionYear: '',
+    level: '',
+    houseType: '',
+    landType: '',
+    landClassification: '',
+    commercialCategory: '',
+    compartmentalization: '',
+    confort: '',
+    propertyCondition: ''
   };
 
   actionTypes = [
@@ -35,7 +50,31 @@ export class SearchBodyComponent {
     { label: 'Rent', value: 'RENT' }
   ];
 
-  propertyTypes = ['Apartment', 'House', 'Townhouse', 'Villa', 'Studio'];
+  propertyTypes = ['Apartment', 'House', 'Commercial Space', 'Land'];
+  constructionYearOptions = [
+    'inainte 1941',
+    '1941-1977',
+    '1978-1990',
+    '1991-2000',
+    '2001-2010',
+    'dupa 2011'
+  ];
+  levelOptions = ['Demisol', 'Parter', 'Mansarda', ...Array.from({ length: 40 }, (_, index) => `${index + 1}`)];
+  houseTypes = ['Individuala', 'Duplex', 'Trilex', 'Insiruita', 'Altele'];
+  landTypes = ['Constructii', 'Agricol', 'Padure', 'Livada', 'Faneata', 'Pasune', 'Helesteu'];
+  landClassifications = ['Intravilan', 'Extravilan'];
+  commercialCategories = [
+    'Birou',
+    'Comercial',
+    'Industrial',
+    'Teren investitii',
+    'Hotel/Pensiune',
+    'Proprietati speciale'
+  ];
+  compartmentalizations = ['Decomandat', 'Semidecomandat', 'Nedecomandat', 'Circular'];
+  confortOptions = ['1', '2', '3', 'Lux'];
+  propertyConditionOptions = ['New', 'Good', 'Needs renovation'];
+  showMoreFilters = false;
 
   properties: PropertyListing[] = [];
 
@@ -49,6 +88,21 @@ export class SearchBodyComponent {
         this.filters.minPrice = this.parseNumberParam(params['minPrice'] ?? null);
         this.filters.maxPrice = this.parseNumberParam(params['maxPrice'] ?? null);
         this.filters.bedrooms = this.parseNumberParam(params['bedrooms'] ?? null);
+        this.filters.bathrooms = this.parseNumberParam(params['bathrooms'] ?? null);
+        this.filters.squareFeet = this.parseNumberParam(params['squareFeet'] ?? null);
+        this.filters.houseSquareMeters = this.parseNumberParam(params['houseSquareMeters'] ?? null);
+        this.filters.landSquareMeters = this.parseNumberParam(params['landSquareMeters'] ?? null);
+        this.filters.landFrontage = this.parseNumberParam(params['landFrontage'] ?? null);
+        this.filters.levelsAboveParter = this.parseNumberParam(params['levelsAboveParter'] ?? null);
+        this.filters.constructionYear = params['constructionYear'] ?? '';
+        this.filters.level = params['level'] ?? '';
+        this.filters.houseType = params['houseType'] ?? '';
+        this.filters.landType = params['landType'] ?? '';
+        this.filters.landClassification = params['landClassification'] ?? '';
+        this.filters.commercialCategory = params['commercialCategory'] ?? '';
+        this.filters.compartmentalization = params['compartmentalization'] ?? '';
+        this.filters.confort = params['confort'] ?? '';
+        this.filters.propertyCondition = params['propertyCondition'] ?? '';
         this.fetchProperties(params);
       });
   }
@@ -82,8 +136,20 @@ export class SearchBodyComponent {
         return false;
       }
 
+      if (this.filters.bathrooms !== null && property.bathrooms < this.filters.bathrooms) {
+        return false;
+      }
+
       return true;
     });
+  }
+
+  get hasExpandableFilters(): boolean {
+    return this.filters.propertyType.length > 0;
+  }
+
+  get toggleFiltersLabel(): string {
+    return this.showMoreFilters ? 'Hide filters' : 'Show more filters';
   }
 
   updateQueryParams(): void {
@@ -95,7 +161,22 @@ export class SearchBodyComponent {
       propertyType: this.filters.propertyType || null,
       minPrice: this.filters.minPrice ?? null,
       maxPrice: this.filters.maxPrice ?? null,
-      bedrooms: this.filters.bedrooms ?? null
+      bedrooms: this.filters.bedrooms ?? null,
+      bathrooms: this.filters.bathrooms ?? null,
+      squareFeet: this.filters.squareFeet ?? null,
+      houseSquareMeters: this.filters.houseSquareMeters ?? null,
+      landSquareMeters: this.filters.landSquareMeters ?? null,
+      landFrontage: this.filters.landFrontage ?? null,
+      levelsAboveParter: this.filters.levelsAboveParter ?? null,
+      constructionYear: this.filters.constructionYear || null,
+      level: this.filters.level || null,
+      houseType: this.filters.houseType || null,
+      landType: this.filters.landType || null,
+      landClassification: this.filters.landClassification || null,
+      commercialCategory: this.filters.commercialCategory || null,
+      compartmentalization: this.filters.compartmentalization || null,
+      confort: this.filters.confort || null,
+      propertyCondition: this.filters.propertyCondition || null
     };
 
     Object.keys(nextParams).forEach((key) => {
@@ -109,6 +190,19 @@ export class SearchBodyComponent {
       queryParams: nextParams,
       replaceUrl: true
     });
+  }
+
+  onPropertyTypeChange(): void {
+    this.showMoreFilters = false;
+    this.resetTypeSpecificFilters();
+    this.updateQueryParams();
+  }
+
+  toggleMoreFilters(): void {
+    if (!this.hasExpandableFilters) {
+      return;
+    }
+    this.showMoreFilters = !this.showMoreFilters;
   }
 
   trackByPropertyId(_: number, property: PropertyListing): string {
@@ -125,6 +219,23 @@ export class SearchBodyComponent {
     }
     const parsed = Number(value);
     return Number.isNaN(parsed) ? null : parsed;
+  }
+
+  private resetTypeSpecificFilters(): void {
+    this.filters.squareFeet = null;
+    this.filters.houseSquareMeters = null;
+    this.filters.landSquareMeters = null;
+    this.filters.landFrontage = null;
+    this.filters.levelsAboveParter = null;
+    this.filters.constructionYear = '';
+    this.filters.level = '';
+    this.filters.houseType = '';
+    this.filters.landType = '';
+    this.filters.landClassification = '';
+    this.filters.commercialCategory = '';
+    this.filters.compartmentalization = '';
+    this.filters.confort = '';
+    this.filters.propertyCondition = '';
   }
 
   private fetchProperties(params: Params): void {
