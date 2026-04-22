@@ -9,20 +9,6 @@ export interface PropertyListing {
   image: string;
   propertyType: string;
   actionType: 'BUY' | 'RENT';
-  squareFeet?: number | null;
-  houseSquareMeters?: number | null;
-  landSquareMeters?: number | null;
-  landFrontage?: number | null;
-  commercialCategory?: string;
-  landType?: string;
-  landClassification?: string;
-  houseType?: string;
-  levelsAboveParter?: number | null;
-  compartmentalization?: string;
-  confort?: string;
-  level?: string;
-  constructionYear?: string;
-  propertyCondition?: string;
 }
 
 // API response shape for a property (normalized and raw API field names included).
