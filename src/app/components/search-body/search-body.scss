@@ -50,6 +50,33 @@
   border: 1px solid rgba(47, 102, 201, 0.12);
 }
 
+.filter-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  border: 1px solid rgba(47, 102, 201, 0.32);
+  background: rgba(47, 102, 201, 0.08);
+  color: #1d2a3b;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.filter-toggle:hover {
+  background: rgba(47, 102, 201, 0.14);
+  border-color: rgba(47, 102, 201, 0.48);
+}
+
+.filter-advanced {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  padding-top: 4px;
+}
+
 .filter-field {
   display: flex;
   flex-direction: column;
