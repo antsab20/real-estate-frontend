@@ -1,11 +1,18 @@
 <section class="search-wrapper">
   <header class="search-controls">
     <div class="search-controls__intro">
-      <p class="search-controls__eyebrow">Search results</p>
-      <h1 class="search-controls__title">Find the right home</h1>
-      <p class="search-controls__count">
-        {{ filteredProperties.length }} listings matching your filters
-      </p>
+      <div>
+        <p class="search-controls__eyebrow">Curated search</p>
+        <h1 class="search-controls__title">Find a home that feels right.</h1>
+        <p class="search-controls__count">
+          Browse {{ filteredProperties.length }} matching {{ filteredProperties.length === 1 ? 'listing' : 'listings' }} with filters, results, and map in one workspace.
+        </p>
+      </div>
+      <div class="search-controls__stats" aria-label="Search summary">
+        <span><strong>{{ filteredProperties.length }}</strong> homes</span>
+        <span><strong>{{ activeFilterCount }}</strong> filters</span>
+        <span><strong>{{ filters.actionType === 'BUY' ? 'Buy' : 'Rent' }}</strong> mode</span>
+      </div>
     </div>
 
     <form class="filter-panel" (submit)="$event.preventDefault()">
@@ -429,6 +436,14 @@
 
   <div class="search-layout">
     <div class="results-column">
+      <div class="results-toolbar">
+        <div>
+          <p class="results-toolbar__eyebrow">Available homes</p>
+          <h2>{{ filteredProperties.length }} {{ filteredProperties.length === 1 ? 'property' : 'properties' }} found</h2>
+        </div>
+        <p>Updated as you refine the search</p>
+      </div>
+
       <div class="results-list" *ngIf="filteredProperties.length; else emptyResults">
         <article *ngFor="let property of filteredProperties; trackBy: trackByPropertyId">
           <button
@@ -457,6 +472,7 @@
                 <span>{{ property.bedrooms }} bed</span>
                 <span>{{ property.bathrooms }} bath</span>
               </div>
+              <span class="result-card__cta">View home <span aria-hidden="true">→</span></span>
             </div>
           </button>
         </article>
