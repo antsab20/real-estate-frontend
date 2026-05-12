@@ -103,6 +103,11 @@ export class SearchBodyComponent {
         this.filters.compartmentalization = params['compartmentalization'] ?? '';
         this.filters.confort = params['confort'] ?? '';
         this.filters.propertyCondition = params['propertyCondition'] ?? '';
+        if (!this.hasExpandableFilters) {
+          this.showMoreFilters = false;
+        } else if (this.hasTypeSpecificFilterParams(params)) {
+          this.showMoreFilters = true;
+        }
         this.fetchProperties(params);
       });
   }
@@ -149,7 +154,33 @@ export class SearchBodyComponent {
   }
 
   get toggleFiltersLabel(): string {
-    return this.showMoreFilters ? 'Hide filters' : 'Show more filters';
+    return this.showMoreFilters ? 'Hide advanced filters' : 'Show advanced filters';
+  }
+
+  get activeFilterCount(): number {
+    return [
+      this.filters.actionType !== 'BUY' ? this.filters.actionType : '',
+      this.filters.location,
+      this.filters.propertyType,
+      this.filters.minPrice,
+      this.filters.maxPrice,
+      this.filters.bedrooms,
+      this.filters.bathrooms,
+      this.filters.squareFeet,
+      this.filters.houseSquareMeters,
+      this.filters.landSquareMeters,
+      this.filters.landFrontage,
+      this.filters.levelsAboveParter,
+      this.filters.constructionYear,
+      this.filters.level,
+      this.filters.houseType,
+      this.filters.landType,
+      this.filters.landClassification,
+      this.filters.commercialCategory,
+      this.filters.compartmentalization,
+      this.filters.confort,
+      this.filters.propertyCondition
+    ].filter((value) => value !== null && value !== '').length;
   }
 
   updateQueryParams(): void {
@@ -198,6 +229,27 @@ export class SearchBodyComponent {
     this.updateQueryParams();
   }
 
+  setActionType(actionType: string): void {
+    if (this.filters.actionType === actionType) {
+      return;
+    }
+    this.filters.actionType = actionType;
+    this.updateQueryParams();
+  }
+
+  clearFilters(): void {
+    this.filters.actionType = 'BUY';
+    this.filters.location = '';
+    this.filters.propertyType = '';
+    this.filters.minPrice = null;
+    this.filters.maxPrice = null;
+    this.filters.bedrooms = null;
+    this.filters.bathrooms = null;
+    this.resetTypeSpecificFilters();
+    this.showMoreFilters = false;
+    this.updateQueryParams();
+  }
+
   toggleMoreFilters(): void {
     if (!this.hasExpandableFilters) {
       return;
@@ -219,6 +271,26 @@ export class SearchBodyComponent {
     }
     const parsed = Number(value);
     return Number.isNaN(parsed) ? null : parsed;
+  }
+
+  private hasTypeSpecificFilterParams(params: Params): boolean {
+    return [
+      'bathrooms',
+      'squareFeet',
+      'houseSquareMeters',
+      'landSquareMeters',
+      'landFrontage',
+      'levelsAboveParter',
+      'constructionYear',
+      'level',
+      'houseType',
+      'landType',
+      'landClassification',
+      'commercialCategory',
+      'compartmentalization',
+      'confort',
+      'propertyCondition'
+    ].some((key) => params[key] !== undefined && params[key] !== null && params[key] !== '');
   }
 
   private resetTypeSpecificFilters(): void {

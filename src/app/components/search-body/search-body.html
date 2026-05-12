@@ -8,326 +8,422 @@
       </p>
     </div>
 
-    <form class="filter-bar" (submit)="$event.preventDefault()">
-      <label class="filter-field">
-        <span>Intent</span>
-        <select
-          name="actionType"
-          [(ngModel)]="filters.actionType"
-          (ngModelChange)="updateQueryParams()"
-        >
-          <option *ngFor="let action of actionTypes" [value]="action.value">
-            {{ action.label }}
-          </option>
-        </select>
-      </label>
-
-      <label class="filter-field">
-        <span>Location</span>
-        <input
-          type="search"
-          name="location"
-          placeholder="City or district"
-          [(ngModel)]="filters.location"
-          (ngModelChange)="updateQueryParams()"
-        />
-      </label>
-
-      <label class="filter-field">
-        <span>Property type</span>
-        <select
-          name="propertyType"
-          [(ngModel)]="filters.propertyType"
-          (ngModelChange)="onPropertyTypeChange()"
-        >
-          <option value="">All types</option>
-          <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
-        </select>
-      </label>
-
-      <label class="filter-field">
-        <span>Min price</span>
-        <input
-          type="number"
-          name="minPrice"
-          placeholder="0"
-          [(ngModel)]="filters.minPrice"
-          (ngModelChange)="updateQueryParams()"
-        />
-      </label>
-
-      <label class="filter-field">
-        <span>Max price</span>
-        <input
-          type="number"
-          name="maxPrice"
-          placeholder="Any"
-          [(ngModel)]="filters.maxPrice"
-          (ngModelChange)="updateQueryParams()"
-        />
-      </label>
-
-      <label class="filter-field">
-        <span>Bedrooms</span>
-        <input
-          type="number"
-          name="bedrooms"
-          min="0"
-          placeholder="Any"
-          [(ngModel)]="filters.bedrooms"
-          (ngModelChange)="updateQueryParams()"
-        />
-      </label>
-
-      <div class="filter-toggle" *ngIf="hasExpandableFilters">
-        <button type="button" class="toggle-button" (click)="toggleMoreFilters()">
-          {{ toggleFiltersLabel }}
+    <form class="filter-panel" (submit)="$event.preventDefault()">
+      <div class="filter-panel__header">
+        <div>
+          <p class="filter-panel__eyebrow">Smart filters</p>
+          <h2>Refine your search</h2>
+        </div>
+        <button type="button" class="reset-button" (click)="clearFilters()" [disabled]="activeFilterCount === 0">
+          Clear all
         </button>
       </div>
 
-      <ng-container *ngIf="showMoreFilters && filters.propertyType === 'Apartment'">
-        <label class="filter-field">
-          <span>Bathrooms</span>
-          <input
-            type="number"
-            name="bathrooms"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.bathrooms"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
-
-        <label class="filter-field">
-          <span>Square feet</span>
-          <input
-            type="number"
-            name="squareFeet"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.squareFeet"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
-
-        <label class="filter-field">
-          <span>Compartmentalization</span>
-          <select
-            name="compartmentalization"
-            [(ngModel)]="filters.compartmentalization"
-            (ngModelChange)="updateQueryParams()"
+      <div class="filter-panel__body">
+        <div class="intent-switch" role="group" aria-label="Listing intent">
+          <button
+            *ngFor="let action of actionTypes"
+            type="button"
+            class="intent-switch__option"
+            [class.intent-switch__option--active]="filters.actionType === action.value"
+            (click)="setActionType(action.value)"
           >
-            <option value="">Any</option>
-            <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
-              {{ compartmentalization }}
-            </option>
-          </select>
-        </label>
+            {{ action.label }}
+          </button>
+        </div>
 
-        <label class="filter-field">
-          <span>Confort</span>
-          <select name="confort" [(ngModel)]="filters.confort" (ngModelChange)="updateQueryParams()">
-            <option value="">Any</option>
-            <option *ngFor="let confort of confortOptions" [value]="confort">{{ confort }}</option>
-          </select>
-        </label>
+        <div class="filter-grid filter-grid--primary">
+          <label class="filter-field filter-field--location">
+            <span class="filter-field__label">Location</span>
+            <span class="filter-field__control filter-field__control--with-icon">
+              <span class="filter-field__icon" aria-hidden="true">⌖</span>
+              <input
+                type="search"
+                name="location"
+                placeholder="City, area, or neighbourhood"
+                [(ngModel)]="filters.location"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>Construction year</span>
-          <select
-            name="constructionYear"
-            [(ngModel)]="filters.constructionYear"
-            (ngModelChange)="updateQueryParams()"
-          >
-            <option value="">Any</option>
-            <option *ngFor="let constructionYear of constructionYearOptions" [value]="constructionYear">
-              {{ constructionYear }}
-            </option>
-          </select>
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Property type</span>
+            <span class="filter-field__control">
+              <select
+                name="propertyType"
+                [(ngModel)]="filters.propertyType"
+                (ngModelChange)="onPropertyTypeChange()"
+              >
+                <option value="">All homes</option>
+                <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+              </select>
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>Level</span>
-          <select name="level" [(ngModel)]="filters.level" (ngModelChange)="updateQueryParams()">
-            <option value="">Any</option>
-            <option *ngFor="let level of levelOptions" [value]="level">{{ level }}</option>
-          </select>
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Bedrooms</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="bedrooms"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.bedrooms"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+        </div>
 
-        <label class="filter-field">
-          <span>Property condition</span>
-          <select
-            name="propertyCondition"
-            [(ngModel)]="filters.propertyCondition"
-            (ngModelChange)="updateQueryParams()"
-          >
-            <option value="">Any</option>
-            <option *ngFor="let condition of propertyConditionOptions" [value]="condition">
-              {{ condition }}
-            </option>
-          </select>
-        </label>
-      </ng-container>
+        <div class="filter-grid filter-grid--pricing">
+          <label class="filter-field">
+            <span class="filter-field__label">Min price</span>
+            <span class="filter-field__control filter-field__control--with-prefix">
+              <span class="filter-field__prefix">€</span>
+              <input
+                type="number"
+                name="minPrice"
+                placeholder="No minimum"
+                [(ngModel)]="filters.minPrice"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
 
-      <ng-container *ngIf="showMoreFilters && filters.propertyType === 'House'">
-        <label class="filter-field">
-          <span>Bathrooms</span>
-          <input
-            type="number"
-            name="bathrooms"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.bathrooms"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Max price</span>
+            <span class="filter-field__control filter-field__control--with-prefix">
+              <span class="filter-field__prefix">€</span>
+              <input
+                type="number"
+                name="maxPrice"
+                placeholder="No maximum"
+                [(ngModel)]="filters.maxPrice"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>House size (sqm)</span>
-          <input
-            type="number"
-            name="houseSquareMeters"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.houseSquareMeters"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
+          <div class="filter-summary" aria-live="polite">
+            <span class="filter-summary__count">{{ activeFilterCount }}</span>
+            <span>{{ activeFilterCount === 1 ? 'active filter' : 'active filters' }}</span>
+          </div>
+        </div>
+      </div>
 
-        <label class="filter-field">
-          <span>Land size (sqm)</span>
-          <input
-            type="number"
-            name="landSquareMeters"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.landSquareMeters"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
+      <div class="filter-actions">
+        <p class="filter-actions__hint" *ngIf="hasExpandableFilters; else chooseTypeHint">
+          Fine-tune {{ filters.propertyType | lowercase }} details for more accurate matches.
+        </p>
+        <ng-template #chooseTypeHint>
+          <p class="filter-actions__hint">Choose a property type to unlock tailored filters.</p>
+        </ng-template>
 
-        <label class="filter-field">
-          <span>House type</span>
-          <select name="houseType" [(ngModel)]="filters.houseType" (ngModelChange)="updateQueryParams()">
-            <option value="">Any</option>
-            <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
-          </select>
-        </label>
+        <button
+          type="button"
+          class="toggle-button"
+          (click)="toggleMoreFilters()"
+          [disabled]="!hasExpandableFilters"
+          [attr.aria-expanded]="showMoreFilters"
+        >
+          <span>{{ toggleFiltersLabel }}</span>
+          <span class="toggle-button__chevron" aria-hidden="true">⌄</span>
+        </button>
+      </div>
 
-        <label class="filter-field">
-          <span>Levels above parter</span>
-          <input
-            type="number"
-            name="levelsAboveParter"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.levelsAboveParter"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
+      <div class="advanced-filters" *ngIf="showMoreFilters && hasExpandableFilters">
+        <div class="advanced-filters__header">
+          <div>
+            <p>Advanced filters</p>
+            <h3>{{ filters.propertyType }} details</h3>
+          </div>
+        </div>
 
-        <label class="filter-field">
-          <span>Construction year</span>
-          <select
-            name="constructionYear"
-            [(ngModel)]="filters.constructionYear"
-            (ngModelChange)="updateQueryParams()"
-          >
-            <option value="">Any</option>
-            <option *ngFor="let constructionYear of constructionYearOptions" [value]="constructionYear">
-              {{ constructionYear }}
-            </option>
-          </select>
-        </label>
+        <div class="advanced-filters__grid" *ngIf="filters.propertyType === 'Apartment'">
+          <label class="filter-field">
+            <span class="filter-field__label">Bathrooms</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="bathrooms"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.bathrooms"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>Property condition</span>
-          <select
-            name="propertyCondition"
-            [(ngModel)]="filters.propertyCondition"
-            (ngModelChange)="updateQueryParams()"
-          >
-            <option value="">Any</option>
-            <option *ngFor="let condition of propertyConditionOptions" [value]="condition">
-              {{ condition }}
-            </option>
-          </select>
-        </label>
-      </ng-container>
+          <label class="filter-field">
+            <span class="filter-field__label">Square feet</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="squareFeet"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.squareFeet"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
 
-      <ng-container *ngIf="showMoreFilters && filters.propertyType === 'Commercial Space'">
-        <label class="filter-field">
-          <span>Category</span>
-          <select
-            name="commercialCategory"
-            [(ngModel)]="filters.commercialCategory"
-            (ngModelChange)="updateQueryParams()"
-          >
-            <option value="">Any</option>
-            <option *ngFor="let category of commercialCategories" [value]="category">{{ category }}</option>
-          </select>
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Layout</span>
+            <span class="filter-field__control">
+              <select
+                name="compartmentalization"
+                [(ngModel)]="filters.compartmentalization"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let compartmentalization of compartmentalizations" [value]="compartmentalization">
+                  {{ compartmentalization }}
+                </option>
+              </select>
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>Square feet</span>
-          <input
-            type="number"
-            name="squareFeet"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.squareFeet"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
-      </ng-container>
+          <label class="filter-field">
+            <span class="filter-field__label">Comfort</span>
+            <span class="filter-field__control">
+              <select name="confort" [(ngModel)]="filters.confort" (ngModelChange)="updateQueryParams()">
+                <option value="">Any</option>
+                <option *ngFor="let confort of confortOptions" [value]="confort">{{ confort }}</option>
+              </select>
+            </span>
+          </label>
 
-      <ng-container *ngIf="showMoreFilters && filters.propertyType === 'Land'">
-        <label class="filter-field">
-          <span>Type of land</span>
-          <select name="landType" [(ngModel)]="filters.landType" (ngModelChange)="updateQueryParams()">
-            <option value="">Any</option>
-            <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
-          </select>
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Construction year</span>
+            <span class="filter-field__control">
+              <select
+                name="constructionYear"
+                [(ngModel)]="filters.constructionYear"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let constructionYear of constructionYearOptions" [value]="constructionYear">
+                  {{ constructionYear }}
+                </option>
+              </select>
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>Land classification</span>
-          <select
-            name="landClassification"
-            [(ngModel)]="filters.landClassification"
-            (ngModelChange)="updateQueryParams()"
-          >
-            <option value="">Any</option>
-            <option *ngFor="let classification of landClassifications" [value]="classification">
-              {{ classification }}
-            </option>
-          </select>
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Level</span>
+            <span class="filter-field__control">
+              <select name="level" [(ngModel)]="filters.level" (ngModelChange)="updateQueryParams()">
+                <option value="">Any</option>
+                <option *ngFor="let level of levelOptions" [value]="level">{{ level }}</option>
+              </select>
+            </span>
+          </label>
 
-        <label class="filter-field">
-          <span>Land size (sqm)</span>
-          <input
-            type="number"
-            name="landSquareMeters"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.landSquareMeters"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
+          <label class="filter-field">
+            <span class="filter-field__label">Condition</span>
+            <span class="filter-field__control">
+              <select
+                name="propertyCondition"
+                [(ngModel)]="filters.propertyCondition"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let condition of propertyConditionOptions" [value]="condition">
+                  {{ condition }}
+                </option>
+              </select>
+            </span>
+          </label>
+        </div>
 
-        <label class="filter-field">
-          <span>Front stradal (m)</span>
-          <input
-            type="number"
-            name="landFrontage"
-            min="0"
-            placeholder="Any"
-            [(ngModel)]="filters.landFrontage"
-            (ngModelChange)="updateQueryParams()"
-          />
-        </label>
-      </ng-container>
+        <div class="advanced-filters__grid" *ngIf="filters.propertyType === 'House'">
+          <label class="filter-field">
+            <span class="filter-field__label">Bathrooms</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="bathrooms"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.bathrooms"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">House size (sqm)</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="houseSquareMeters"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.houseSquareMeters"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Land size (sqm)</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="landSquareMeters"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.landSquareMeters"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">House type</span>
+            <span class="filter-field__control">
+              <select name="houseType" [(ngModel)]="filters.houseType" (ngModelChange)="updateQueryParams()">
+                <option value="">Any</option>
+                <option *ngFor="let houseType of houseTypes" [value]="houseType">{{ houseType }}</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Levels above parter</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="levelsAboveParter"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.levelsAboveParter"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Construction year</span>
+            <span class="filter-field__control">
+              <select
+                name="constructionYear"
+                [(ngModel)]="filters.constructionYear"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let constructionYear of constructionYearOptions" [value]="constructionYear">
+                  {{ constructionYear }}
+                </option>
+              </select>
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Condition</span>
+            <span class="filter-field__control">
+              <select
+                name="propertyCondition"
+                [(ngModel)]="filters.propertyCondition"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let condition of propertyConditionOptions" [value]="condition">
+                  {{ condition }}
+                </option>
+              </select>
+            </span>
+          </label>
+        </div>
+
+        <div class="advanced-filters__grid advanced-filters__grid--compact" *ngIf="filters.propertyType === 'Commercial Space'">
+          <label class="filter-field">
+            <span class="filter-field__label">Category</span>
+            <span class="filter-field__control">
+              <select
+                name="commercialCategory"
+                [(ngModel)]="filters.commercialCategory"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let category of commercialCategories" [value]="category">{{ category }}</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Square feet</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="squareFeet"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.squareFeet"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+        </div>
+
+        <div class="advanced-filters__grid advanced-filters__grid--compact" *ngIf="filters.propertyType === 'Land'">
+          <label class="filter-field">
+            <span class="filter-field__label">Type of land</span>
+            <span class="filter-field__control">
+              <select name="landType" [(ngModel)]="filters.landType" (ngModelChange)="updateQueryParams()">
+                <option value="">Any</option>
+                <option *ngFor="let landType of landTypes" [value]="landType">{{ landType }}</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Land classification</span>
+            <span class="filter-field__control">
+              <select
+                name="landClassification"
+                [(ngModel)]="filters.landClassification"
+                (ngModelChange)="updateQueryParams()"
+              >
+                <option value="">Any</option>
+                <option *ngFor="let classification of landClassifications" [value]="classification">
+                  {{ classification }}
+                </option>
+              </select>
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Land size (sqm)</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="landSquareMeters"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.landSquareMeters"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Street frontage (m)</span>
+            <span class="filter-field__control">
+              <input
+                type="number"
+                name="landFrontage"
+                min="0"
+                placeholder="Any"
+                [(ngModel)]="filters.landFrontage"
+                (ngModelChange)="updateQueryParams()"
+              />
+            </span>
+          </label>
+        </div>
+      </div>
     </form>
   </header>
 
